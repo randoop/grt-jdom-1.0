@@ -56,6 +56,7 @@
 
 package org.jdom.adapters;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.*;
 import java.lang.reflect.*;
 
@@ -86,6 +87,7 @@ public abstract class AbstractDOMAdapter implements DOMAdapter {
      * @throws IOException when I/O error occurs.
      * @throws JDOMException when errors occur in parsing.
      */
+    @Impure
     public Document getDocument(File filename, boolean validate)
         throws IOException, JDOMException {
 
@@ -103,6 +105,7 @@ public abstract class AbstractDOMAdapter implements DOMAdapter {
      * @throws IOException when I/O error occurs.
      * @throws JDOMException when errors occur in parsing.
      */
+    @Impure
     public abstract Document getDocument(InputStream in, boolean validate)
         throws IOException, JDOMException;
 
@@ -113,6 +116,7 @@ public abstract class AbstractDOMAdapter implements DOMAdapter {
      * @return <code>Document</code> - created DOM Document.
      * @throws JDOMException when errors occur.
      */
+    @Impure
     public abstract Document createDocument() throws JDOMException;
 
     /**
@@ -125,6 +129,7 @@ public abstract class AbstractDOMAdapter implements DOMAdapter {
      * @return <code>Document</code> - created DOM Document.
      * @throws JDOMException when errors occur.
      */
+    @Impure
     public Document createDocument(DocType doctype) throws JDOMException {
         if (doctype == null) {
             return createDocument();
@@ -153,6 +158,7 @@ public abstract class AbstractDOMAdapter implements DOMAdapter {
      * @param dt DocumentType to be altered
      * @param s String to use as the internal DTD subset
      */
+    @Impure
     protected void setInternalSubset(DocumentType dt, String s) {
         if (dt == null || s == null) return;
 

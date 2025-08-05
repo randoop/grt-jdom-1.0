@@ -56,6 +56,9 @@
 
 package org.jdom;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.*;
 
 /**
@@ -78,6 +81,7 @@ public abstract class Content implements Cloneable, Serializable {
 
     protected Parent parent = null;
 
+    @SideEffectFree
     protected Content() {}
 
     /**
@@ -86,6 +90,7 @@ public abstract class Content implements Cloneable, Serializable {
      *
      * @return this child detached
      */
+    @Impure
     public Content detach() {
         if (parent != null) {
             parent.removeContent(this);
@@ -100,6 +105,7 @@ public abstract class Content implements Cloneable, Serializable {
      *
      * @return this child's parent or null if none
      */
+    @Pure
     public Parent getParent() {
         return parent;
     }
@@ -113,6 +119,8 @@ public abstract class Content implements Cloneable, Serializable {
      *
      * @return the containing Element or null if unattached or a root element
      */
+    @Pure
+    @Impure
     public Element getParentElement() {
         Parent parent = getParent();
         return (Element) ((parent instanceof Element) ? parent : null);
@@ -125,6 +133,7 @@ public abstract class Content implements Cloneable, Serializable {
      * @param  parent              new parent element
      * @return                     the target element
      */
+    @Impure
     protected Content setParent(Parent parent) {
         this.parent = parent;
         return this;
@@ -136,6 +145,8 @@ public abstract class Content implements Cloneable, Serializable {
      *
      * @return this child's owning document or null if none
      */
+    @Pure
+    @Impure
     public Document getDocument() {
         if (parent == null) return null;
         return parent.getDocument();
@@ -147,6 +158,7 @@ public abstract class Content implements Cloneable, Serializable {
      *
      * @return xpath string value of this child.
      */
+    @Impure
     public abstract String getValue();
 
     /**
@@ -155,6 +167,7 @@ public abstract class Content implements Cloneable, Serializable {
      *
      * @return a detached deep copy of this child and descendants
      */
+    @Impure
     public Object clone() {
         try {
             Content c = (Content)super.clone();
@@ -177,6 +190,7 @@ public abstract class Content implements Cloneable, Serializable {
      * @return <code>boolean</code> - whether the <code>Content</code> is
      *         equal to the supplied <code>Object</code>.
      */
+    @Pure
     public final boolean equals(Object ob) {
         return (ob == this);
     }
@@ -186,6 +200,7 @@ public abstract class Content implements Cloneable, Serializable {
      *
      * @return <code>int</code> - hash code.
      */
+    @Pure
     public final int hashCode() {
         return super.hashCode();
     }

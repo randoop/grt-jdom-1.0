@@ -56,6 +56,8 @@
 
 package org.jdom.input;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.*;
 
 import javax.xml.parsers.*;
@@ -86,6 +88,7 @@ class JAXPParserFactory {               // package protected
      * Private constructor to forbid allocating instances of this utility
      * class.
      */
+    @SideEffectFree
     private JAXPParserFactory() {
         // Never called.
     }
@@ -116,6 +119,7 @@ class JAXPParserFactory {               // package protected
      * @throws JDOMException if any error occurred when allocating or
      *                       configuring the JAXP SAX parser.
      */
+    @Impure
     public static XMLReader createParser(boolean validating,
                           Map features, Map properties) throws JDOMException {
         try {
@@ -157,6 +161,7 @@ class JAXPParserFactory {               // package protected
      * @throws JDOMException if any error occurred while configuring
      *                       the property.
      */
+    @Impure
     private static void setProperty(SAXParser parser,
                         Map properties, String name) throws JDOMException {
         try {

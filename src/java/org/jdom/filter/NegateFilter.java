@@ -55,6 +55,8 @@
  */
 
 package org.jdom.filter;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 
 /**
  * Filter that is the logical <b>negation</b> operation of another filter.
@@ -76,18 +78,22 @@ final class NegateFilter extends AbstractFilter {
      *
      * @param filter filter to use.
      */
+    @Impure
     public NegateFilter(Filter filter) {
         this.filter = filter;
     }
 
+    @Impure
     public boolean matches(Object obj) {
         return !filter.matches(obj);
     }
 
+    @Pure
     public Filter negate() {
         return filter;
     }
 
+    @Pure
     public boolean equals(Object obj) {
         if (this == obj) {
             return true;
@@ -99,10 +105,12 @@ final class NegateFilter extends AbstractFilter {
         return false;
     }
 
+    @Pure
     public int hashCode() {
         return ~filter.hashCode();
     }
 
+    @Impure
     public String toString() {
         return new StringBuffer(64)
                    .append("[NegateFilter: ")

@@ -56,6 +56,7 @@
 
 package org.jdom.transform;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.*;
 import java.io.*;
 import javax.xml.transform.*;
@@ -121,6 +122,7 @@ public class XSLTransformer {
     private Templates templates;
 
     // Internal constructor to support the other constructors
+    @Impure
     private XSLTransformer(Source stylesheet) throws XSLTransformException {
         try {
             templates = TransformerFactory.newInstance()
@@ -137,6 +139,7 @@ public class XSLTransformer {
      * @param  stylesheetSystemId  source stylesheet as a Source object
      * @throws XSLTransformException       if there's a problem in the TrAX back-end
      */
+    @Impure
     public XSLTransformer(String stylesheetSystemId) throws XSLTransformException {
         this(new StreamSource(stylesheetSystemId));
     }
@@ -152,6 +155,7 @@ public class XSLTransformer {
      * @throws XSLTransformException when an IOException, format error, or
      * something else prevents the stylesheet from being compiled
      */
+    @Impure
     public XSLTransformer(InputStream stylesheet) throws XSLTransformException {
         this(new StreamSource(stylesheet));
     }
@@ -167,6 +171,7 @@ public class XSLTransformer {
      * @throws XSLTransformException when an IOException, format error, or
      * something else prevents the stylesheet from being compiled
      */
+    @Impure
     public XSLTransformer(Reader stylesheet) throws XSLTransformException {
         this(new StreamSource(stylesheet));
     }
@@ -182,6 +187,7 @@ public class XSLTransformer {
      * @throws XSLTransformException when an IOException, format error, or
      * something else prevents the stylesheet from being compiled
      */
+    @Impure
     public XSLTransformer(File stylesheet) throws XSLTransformException {
         this(new StreamSource(stylesheet));
     }
@@ -197,6 +203,7 @@ public class XSLTransformer {
      * @throws XSLTransformException when the supplied <code>Document</code>
      *  is not syntactically correct XSLT
      */
+    @Impure
     public XSLTransformer(Document stylesheet) throws XSLTransformException {
         this(new JDOMSource(stylesheet));
     }
@@ -208,6 +215,7 @@ public class XSLTransformer {
      * @return                     transformed output nodes
      * @throws XSLTransformException       if there's a problem in the transformation
      */
+    @Impure
     public List transform(List inputNodes) throws XSLTransformException {
         JDOMSource source = new JDOMSource(inputNodes);
         JDOMResult result = new JDOMResult();
@@ -227,6 +235,7 @@ public class XSLTransformer {
      * @return                     transformed output document
      * @throws XSLTransformException       if there's a problem in the transformation
      */
+    @Impure
     public Document transform(Document inputDoc) throws XSLTransformException {
         JDOMSource source = new JDOMSource(inputDoc);
         JDOMResult result = new JDOMResult();

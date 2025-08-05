@@ -55,6 +55,8 @@
  */
 package org.jdom.output;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.*;
 
 import org.jdom.Namespace;
@@ -83,6 +85,7 @@ class NamespaceStack {
     /**
      * This creates the needed storage.
      */
+    @Impure
     NamespaceStack() {
         prefixes = new Stack();
         uris = new Stack();
@@ -94,6 +97,7 @@ class NamespaceStack {
      * 
      * @param ns <code>Namespace</code> to add.
      */
+    @Impure
     public void push(Namespace ns) {
         prefixes.push(ns.getPrefix());
         uris.push(ns.getURI());
@@ -105,6 +109,7 @@ class NamespaceStack {
      *
      * @return <code>String</code> - the popped namespace prefix.
      */
+    @Impure
     public String pop() {
         String prefix = (String)prefixes.pop();
         uris.pop();
@@ -117,6 +122,7 @@ class NamespaceStack {
      *
      * @return <code>int</code> - size of the namespace stack.
      */
+    @Pure
     public int size() {
         return prefixes.size();     
     }    
@@ -128,6 +134,7 @@ class NamespaceStack {
      * @param prefix <code>String</code> namespace prefix.
      * @return <code>String</code> - the namespace URI for that prefix.
      */
+    @Impure
     public String getURI(String prefix) {
         int index = prefixes.lastIndexOf(prefix);
         if (index == -1) {
@@ -142,6 +149,7 @@ class NamespaceStack {
      * most recently added <code>{@link Namespace}</code> to
      * the "oldest," all to <code>System.out</code>.
      */
+    @Impure
     public String toString() {
         StringBuffer buf = new StringBuffer();
         String sep = System.getProperty("line.separator");

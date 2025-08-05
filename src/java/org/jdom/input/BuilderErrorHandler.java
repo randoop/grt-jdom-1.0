@@ -56,6 +56,7 @@
 
 package org.jdom.input;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.xml.sax.*;
 
 /**
@@ -79,6 +80,7 @@ public class BuilderErrorHandler implements ErrorHandler {
      * @param exception <code>SAXParseException</code> that occurred.
      * @throws SAXException when things go wrong
      */
+    @SideEffectFree
     public void warning(SAXParseException exception) throws SAXException {
         // nothing
     }
@@ -92,6 +94,7 @@ public class BuilderErrorHandler implements ErrorHandler {
      * @param exception <code>SAXParseException</code> that occurred.
      * @throws SAXException when things go wrong
      */
+    @SideEffectFree
     public void error(SAXParseException exception) throws SAXException {
         throw exception;
     }
@@ -105,6 +108,7 @@ public class BuilderErrorHandler implements ErrorHandler {
      * @param exception <code>SAXParseException</code> that occurred.
      * @throws SAXException when things go wrong
      */
+    @SideEffectFree
     public void fatalError(SAXParseException exception) throws SAXException {
         throw exception;
     }

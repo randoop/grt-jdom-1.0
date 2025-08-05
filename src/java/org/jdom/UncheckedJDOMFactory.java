@@ -1,5 +1,6 @@
 package org.jdom;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.*;
 
 /**
@@ -15,6 +16,7 @@ public class UncheckedJDOMFactory implements JDOMFactory {
     // Element Factory
     // =====================================================================
 
+    @Impure
     public Element element(String name, Namespace namespace) {
         Element e = new Element();
         e.name = name;
@@ -25,6 +27,7 @@ public class UncheckedJDOMFactory implements JDOMFactory {
         return e;
     }
 
+    @Impure
     public Element element(String name) {
         Element e = new Element();
         e.name = name;
@@ -32,10 +35,12 @@ public class UncheckedJDOMFactory implements JDOMFactory {
         return e;
     }
 
+    @Impure
     public Element element(String name, String uri) {
         return element(name, Namespace.getNamespace("", uri));
     }
 
+    @Impure
     public Element element(String name, String prefix, String uri) {
         return element(name, Namespace.getNamespace(prefix, uri));
     }
@@ -44,6 +49,7 @@ public class UncheckedJDOMFactory implements JDOMFactory {
     // Attribute Factory
     // =====================================================================
 
+    @Impure
     public Attribute attribute(String name, String value, Namespace namespace) {
         Attribute a = new Attribute();
         a.name = name;
@@ -55,6 +61,7 @@ public class UncheckedJDOMFactory implements JDOMFactory {
         return a;
     }
 
+    @Impure
     public Attribute attribute(String name, String value, int type, Namespace namespace) {
         Attribute a = new Attribute();
         a.name = name;
@@ -67,6 +74,7 @@ public class UncheckedJDOMFactory implements JDOMFactory {
         return a;
     }
 
+    @Impure
     public Attribute attribute(String name, String value) {
         Attribute a = new Attribute();
         a.name = name;
@@ -75,6 +83,7 @@ public class UncheckedJDOMFactory implements JDOMFactory {
         return a;
     }
 
+    @Impure
     public Attribute attribute(String name, String value, int type) {
         Attribute a = new Attribute();
         a.name = name;
@@ -88,6 +97,7 @@ public class UncheckedJDOMFactory implements JDOMFactory {
     // Text Factory
     // =====================================================================
 
+    @Impure
     public Text text(String str) {
         Text t = new Text();
         t.value = str;
@@ -98,6 +108,7 @@ public class UncheckedJDOMFactory implements JDOMFactory {
     // CDATA Factory
     // =====================================================================
 
+    @Impure
     public CDATA cdata(String str) {
         CDATA c = new CDATA();
         c.value = str;
@@ -108,6 +119,7 @@ public class UncheckedJDOMFactory implements JDOMFactory {
     // Comment Factory
     // =====================================================================
 
+    @Impure
     public Comment comment(String str) {
         Comment c = new Comment();
         c.text = str;
@@ -118,6 +130,7 @@ public class UncheckedJDOMFactory implements JDOMFactory {
     // Processing Instruction Factory
     // =====================================================================
 
+    @Impure
     public ProcessingInstruction processingInstruction(String target, Map data) {
         ProcessingInstruction p = new ProcessingInstruction();
         p.target = target;
@@ -125,6 +138,7 @@ public class UncheckedJDOMFactory implements JDOMFactory {
         return p;
     }
 
+    @Impure
     public ProcessingInstruction processingInstruction(String target, String data) {
         ProcessingInstruction p = new ProcessingInstruction();
         p.target = target;
@@ -136,12 +150,14 @@ public class UncheckedJDOMFactory implements JDOMFactory {
     // Entity Ref Factory
     // =====================================================================
 
+    @Impure
     public EntityRef entityRef(String name) {
         EntityRef e = new org.jdom.EntityRef();
         e.name = name;
         return e;
     }
 
+    @Impure
     public EntityRef entityRef(String name, String systemID) {
         EntityRef e = new EntityRef();
         e.name = name;
@@ -149,6 +165,7 @@ public class UncheckedJDOMFactory implements JDOMFactory {
         return e;
     }
 
+    @Impure
     public EntityRef entityRef(String name, String publicID, String systemID) {
         EntityRef e = new EntityRef();
         e.name = name;
@@ -161,6 +178,7 @@ public class UncheckedJDOMFactory implements JDOMFactory {
     // DocType Factory
     // =====================================================================
 
+    @Impure
     public DocType docType(String elementName, String publicID, String systemID) {
         DocType d = new DocType();
         d.elementName = elementName;
@@ -169,10 +187,12 @@ public class UncheckedJDOMFactory implements JDOMFactory {
         return d;
     }
 
+    @Impure
     public DocType docType(String elementName, String systemID) {
         return docType(elementName, null, systemID);
     }
 
+    @Impure
     public DocType docType(String elementName) {
         return docType(elementName, null, null);
     }
@@ -181,6 +201,7 @@ public class UncheckedJDOMFactory implements JDOMFactory {
     // Document Factory
     // =====================================================================
 
+    @Impure
     public Document document(Element rootElement, DocType docType, String baseURI) {
         Document d = new Document();
         if (docType != null) {
@@ -195,10 +216,12 @@ public class UncheckedJDOMFactory implements JDOMFactory {
         return d;
     }
 
+    @Impure
     public Document document(Element rootElement, DocType docType) {
         return document(rootElement, docType, null);
     }
 
+    @Impure
     public Document document(Element rootElement) {
         return document(rootElement, null, null);
     }
@@ -207,6 +230,7 @@ public class UncheckedJDOMFactory implements JDOMFactory {
     // List manipulation
     // =====================================================================
 
+    @Impure
     public void addContent(Parent parent, Content child) {
         if (parent instanceof Element) {
             Element elt = (Element) parent;
@@ -218,10 +242,12 @@ public class UncheckedJDOMFactory implements JDOMFactory {
         }
     }
 
+    @Impure
     public void setAttribute(Element parent, Attribute a) {
         parent.attributes.uncheckedAddAttribute(a);
     }
 
+    @Impure
     public void addNamespaceDeclaration(Element parent, Namespace additional) {
         if (parent.additionalNamespaces == null) {
             parent.additionalNamespaces = new ArrayList(5); //Element.INITIAL_ARRAY_SIZE

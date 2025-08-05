@@ -57,6 +57,9 @@
 package org.jdom.xpath;
 
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.*;
 
 import org.jaxen.*;
@@ -95,6 +98,7 @@ class JaxenXPath extends    XPath {             // package protected
     *
     * @throws JDOMException   if the XPath expression is invalid.
     */
+   @Impure
    public JaxenXPath(String expr) throws JDOMException {
       setXPath(expr);
    }
@@ -115,6 +119,7 @@ class JaxenXPath extends    XPath {             // package protected
     *                         expression on the specified context
     *                         failed.
     */
+   @Impure
    public List selectNodes(Object context) throws JDOMException {
       try {
          currentContext = context;
@@ -146,6 +151,7 @@ class JaxenXPath extends    XPath {             // package protected
     *                         expression on the specified context
     *                         failed.
     */
+   @Impure
    public Object selectSingleNode(Object context) throws JDOMException {
       try {
          currentContext = context;
@@ -175,6 +181,7 @@ class JaxenXPath extends    XPath {             // package protected
     *                         its evaluation on the specified context
     *                         failed.
     */
+   @Impure
    public String valueOf(Object context) throws JDOMException {
       try {
          currentContext = context;
@@ -208,6 +215,7 @@ class JaxenXPath extends    XPath {             // package protected
     *                         its evaluation on the specified context
     *                         failed.
     */
+   @Impure
    public Number numberValueOf(Object context) throws JDOMException {
       try {
          currentContext = context;
@@ -235,6 +243,7 @@ class JaxenXPath extends    XPath {             // package protected
     *                                    supported by the underlying
     *                                    implementation
     */
+   @Impure
    public void setVariable(String name, Object value)
                                         throws IllegalArgumentException {
       Object o = xPath.getVariableContext();
@@ -253,6 +262,7 @@ class JaxenXPath extends    XPath {             // package protected
     *
     * @param  namespace   the namespace.
     */
+   @Impure
    public void addNamespace(Namespace namespace) {
       try {
          xPath.addNamespace(namespace.getPrefix(), namespace.getURI());
@@ -265,6 +275,7 @@ class JaxenXPath extends    XPath {             // package protected
     *
     * @return the wrapped XPath expression as a string.
     */
+   @SideEffectFree
    public String getXPath() {
       return (xPath.toString());
    }
@@ -276,6 +287,7 @@ class JaxenXPath extends    XPath {             // package protected
     *
     * @throws JDOMException   if the XPath expression is invalid.
     */
+   @Impure
    private void setXPath(String expr) throws JDOMException {
       try {
          xPath = new JDOMXPath(expr);
@@ -287,10 +299,12 @@ class JaxenXPath extends    XPath {             // package protected
       }
    }
 
+   @SideEffectFree
    public String toString() {
       return (xPath.toString());
    }
 
+   @SideEffectFree
    public boolean equals(Object o) {
       if (o instanceof JaxenXPath) {
          JaxenXPath x = (JaxenXPath)o;
@@ -301,11 +315,13 @@ class JaxenXPath extends    XPath {             // package protected
       return false;
    }
 
+   @Pure
    public int hashCode() {
       return xPath.hashCode();
    }
 
    private class NSContext extends SimpleNamespaceContext {
+      @Impure
       public NSContext() {
          super();
       }
@@ -319,6 +335,7 @@ class JaxenXPath extends    XPath {             // package protected
        *
        * @return the namespace URI matching the prefix.
        */
+      @Impure
       public String translateNamespacePrefixToUri(String prefix) {
          if ((prefix == null) || (prefix.length() == 0)) {
             return null;

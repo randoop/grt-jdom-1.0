@@ -56,6 +56,9 @@
 
 package org.jdom;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.*;
 import java.util.*;
 
@@ -125,6 +128,8 @@ public class Element extends Content implements Parent {
      * should call one of the public constructors so variable initialization is
      * handled automatically.
      */
+    @SideEffectFree
+    @Impure
     protected Element() { }
 
     /**
@@ -136,6 +141,7 @@ public class Element extends Content implements Parent {
      * @throws IllegalNameException if the given name is illegal as an element
      *                              name
      */
+    @Impure
     public Element(String name, Namespace namespace) {
         setName(name);
         setNamespace(namespace);
@@ -148,6 +154,7 @@ public class Element extends Content implements Parent {
      * @throws IllegalNameException if the given name is illegal as an element
      *                              name.
      */
+    @Impure
     public Element(String name) {
         this(name, (Namespace) null);
     }
@@ -163,6 +170,7 @@ public class Element extends Content implements Parent {
      *                              name or the given URI is illegal as a
      *                              namespace URI
      */
+    @Impure
     public Element(String name, String uri) {
         this(name, Namespace.getNamespace("", uri));
     }
@@ -179,6 +187,7 @@ public class Element extends Content implements Parent {
      *                              namespace prefix, or the given URI is
      *                              illegal as a namespace URI
      */
+    @Impure
     public Element(String name, String prefix, String uri) {
         this(name, Namespace.getNamespace(prefix, uri));
     }
@@ -188,6 +197,7 @@ public class Element extends Content implements Parent {
      *
      * @return                     local element name
      */
+    @Pure
     public String getName() {
         return name;
     }
@@ -200,6 +210,7 @@ public class Element extends Content implements Parent {
      * @throws IllegalNameException if the given name is illegal as an Element
      *                              name
      */
+    @Impure
     public Element setName(String name) {
         String reason = Verifier.checkElementName(name);
         if (reason != null) {
@@ -214,6 +225,7 @@ public class Element extends Content implements Parent {
      *
      * @return                     the element's namespace
      */
+    @Pure
     public Namespace getNamespace() {
         return namespace;
     }
@@ -225,6 +237,7 @@ public class Element extends Content implements Parent {
      * @param  namespace           the new namespace
      * @return                     the target element
      */
+    @Impure
     public Element setNamespace(Namespace namespace) {
         if (namespace == null) {
             namespace = Namespace.NO_NAMESPACE;
@@ -240,6 +253,8 @@ public class Element extends Content implements Parent {
      *
      * @return                     the namespace prefix
      */
+    @Pure
+    @Impure
     public String getNamespacePrefix() {
         return namespace.getPrefix();
     }
@@ -251,6 +266,8 @@ public class Element extends Content implements Parent {
      *
      * @return                     the namespace URI for this element
      */
+    @Pure
+    @Impure
     public String getNamespaceURI() {
         return namespace.getURI();
     }
@@ -266,6 +283,7 @@ public class Element extends Content implements Parent {
      * @return                     the Namespace for this prefix at this
      *                             location, or null if none
      */
+    @Impure
     public Namespace getNamespace(String prefix) {
         if (prefix == null) {
             return null;
@@ -307,6 +325,7 @@ public class Element extends Content implements Parent {
      * @return                     qualified name of the element (including
      *                             namespace prefix)
      */
+    @Impure
     public String getQualifiedName() {
         // Note: Any changes here should be reflected in
         // XMLOutputter.printQualifiedName()
@@ -332,6 +351,7 @@ public class Element extends Content implements Parent {
      * @throws IllegalAddException if the namespace prefix collides with another
      *                             namespace prefix on the element
      */
+    @Impure
     public void addNamespaceDeclaration(Namespace additional) {
 
         // Verify the new namespace prefix doesn't collide with another
@@ -358,6 +378,7 @@ public class Element extends Content implements Parent {
      *
      * @param additionalNamespace namespace to remove
      */
+    @Impure
     public void removeNamespaceDeclaration(Namespace additionalNamespace) {
         if (additionalNamespaces == null) {
             return;
@@ -375,6 +396,7 @@ public class Element extends Content implements Parent {
      * @return                     a List of the additional namespace
      *                             declarations
      */
+    @Impure
     public List getAdditionalNamespaces() {
         // Not having the returned list be live allows us to avoid creating a
         // new list object when XMLOutputter calls this method on an element
@@ -393,6 +415,7 @@ public class Element extends Content implements Parent {
      *
      * @return a concatentation of all text node descendants
      */
+    @Impure
     public String getValue() {
         StringBuffer buffer = new StringBuffer();
 
@@ -413,14 +436,17 @@ public class Element extends Content implements Parent {
      *
      * @return                     whether this is a root element
      */
+    @Pure
     public boolean isRootElement() {
         return parent instanceof Document;
     }
 
+    @Pure
     public int getContentSize() {
         return content.size();
     }
 
+    @Pure
     public int indexOf(Content child) {
         return content.indexOf(child);
     }
@@ -447,6 +473,7 @@ public class Element extends Content implements Parent {
      * @return                     text content for this element, or empty
      *                             string if none
      */
+    @Impure
     public String getText() {
         if (content.size() == 0) {
             return "";
@@ -490,6 +517,7 @@ public class Element extends Content implements Parent {
      * @return                     trimmed text content for this element, or
      *                             empty string if none
      */
+    @Impure
     public String getTextTrim() {
         return getText().trim();
     }
@@ -503,6 +531,7 @@ public class Element extends Content implements Parent {
      * @return                     normalized text content for this element, or
      *                             empty string if none
      */
+    @Impure
     public String getTextNormalize() {
         return Text.normalizeString(getText());
     }
@@ -516,6 +545,7 @@ public class Element extends Content implements Parent {
      * @return                     text content for the named child, or null if
      *                             no such child
      */
+    @Impure
     public String getChildText(String name) {
         Element child = getChild(name);
         if (child == null) {
@@ -533,6 +563,7 @@ public class Element extends Content implements Parent {
      * @return                     trimmed text content for the named child, or
      *                             null if no such child
      */
+    @Impure
     public String getChildTextTrim(String name) {
         Element child = getChild(name);
         if (child == null) {
@@ -550,6 +581,7 @@ public class Element extends Content implements Parent {
      * @return                     normalized text content for the named child,
      *                             or null if no such child
      */
+    @Impure
     public String getChildTextNormalize(String name) {
         Element child = getChild(name);
         if (child == null) {
@@ -567,6 +599,7 @@ public class Element extends Content implements Parent {
      * @return                     text content for the named child, or null if
      *                             no such child
      */
+    @Impure
     public String getChildText(String name, Namespace ns) {
         Element child = getChild(name, ns);
         if (child == null) {
@@ -584,6 +617,7 @@ public class Element extends Content implements Parent {
      * @return                     trimmed text content for the named child, or
      *                             null if no such child
      */
+    @Impure
     public String getChildTextTrim(String name, Namespace ns) {
         Element child = getChild(name, ns);
         if (child == null) {
@@ -601,6 +635,7 @@ public class Element extends Content implements Parent {
      * @return                     normalized text content for the named child,
      *                             or null if no such child
      */
+    @Impure
     public String getChildTextNormalize(String name, Namespace ns) {
         Element child = getChild(name, ns);
         if (child == null) {
@@ -623,6 +658,7 @@ public class Element extends Content implements Parent {
      *                              determined by {@link
      *                              org.jdom.Verifier#checkCharacterData})
      */
+    @Impure
     public Element setText(String text) {
         content.clear();
 
@@ -655,6 +691,7 @@ public class Element extends Content implements Parent {
      *         <code>{@link CDATA}</code>, and
      *         <code>{@link EntityRef}</code> objects.
      */
+    @Pure
     public List getContent() {
         return content;
     }
@@ -671,6 +708,8 @@ public class Element extends Content implements Parent {
      * @param filter <code>Filter</code> to apply
      * @return <code>List</code> - filtered Element content
      */
+    @SideEffectFree
+    @Impure
     public List getContent(Filter filter) {
         return content.getView(filter);
     }
@@ -680,6 +719,7 @@ public class Element extends Content implements Parent {
      *
      * @return list of the old children detached from this parent
      */
+    @Impure
     public List removeContent() {
         List old = new ArrayList(content);
         content.clear();
@@ -692,6 +732,7 @@ public class Element extends Content implements Parent {
      * @param filter filter to select which content to remove
      * @return list of the old children detached from this parent
      */
+    @Impure
     public List removeContent(Filter filter) {
         List old = new ArrayList();
         Iterator itr = content.getView(filter).iterator();
@@ -738,6 +779,7 @@ public class Element extends Content implements Parent {
      * @throws IllegalAddException if the List contains objects of
      *         illegal types or with existing parentage.
      */
+    @Impure
     public Element setContent(Collection newContent) {
         content.clearAndSet(newContent);
         return this;
@@ -758,6 +800,7 @@ public class Element extends Content implements Parent {
      * @throws IndexOutOfBoundsException if index is negative or greater
      *         than the current number of children.
      */
+    @Impure
     public Element setContent(int index, Content child) {
         content.set(index, child);
         return this;
@@ -779,6 +822,7 @@ public class Element extends Content implements Parent {
      * @throws IndexOutOfBoundsException if index is negative or greater
      *         than the current number of children.
      */
+    @Impure
     public Parent setContent(int index, Collection collection) {
         content.remove(index);
         content.addAll(index, collection);
@@ -795,6 +839,7 @@ public class Element extends Content implements Parent {
      *         illegal character such as a vertical tab (as determined
      *         by {@link org.jdom.Verifier#checkCharacterData})
      */
+    @Impure
     public Element addContent(String str) {
         return addContent(new Text(str));
     }
@@ -805,6 +850,7 @@ public class Element extends Content implements Parent {
      * @param child   child to append to end of content list
      * @return        the element on which the method was called
      * @throws IllegalAddException if the given child already has a parent.     */
+    @Impure
     public Element addContent(Content child) {
         content.add(child);
         return this;
@@ -821,6 +867,7 @@ public class Element extends Content implements Parent {
      * @throws IllegalAddException if any item in the collection
      *         already has a parent or is of an inappropriate type.
      */
+    @Impure
     public Element addContent(Collection collection) {
         content.addAll(collection);
         return this;
@@ -836,6 +883,7 @@ public class Element extends Content implements Parent {
      *         the current number of children
      * @throws IllegalAddException if the given child already has a parent.
      */
+    @Impure
     public Element addContent(int index, Content child) {
         content.add(index, child);
         return this;
@@ -855,11 +903,13 @@ public class Element extends Content implements Parent {
      * @throws IllegalAddException if any item in the collection
      *         already has a parent or is of an inappropriate type.
      */
+    @Impure
     public Element addContent(int index, Collection c) {
         content.addAll(index, c);
         return this;
     }
 
+    @Impure
     public List cloneContent() {
         int size = getContentSize();
         List list = new ArrayList(size);
@@ -870,6 +920,7 @@ public class Element extends Content implements Parent {
         return list;
     }
 
+    @Pure
     public Content getContent(int index) {
         return (Content) content.get(index);
     }
@@ -879,10 +930,12 @@ public class Element extends Content implements Parent {
 //        return (i < 0) ? null : getContent(i);
 //    }
 
+    @Impure
     public boolean removeContent(Content child) {
         return content.remove(child);
     }
 
+    @Impure
     public Content removeContent(int index) {
         return (Content) content.remove(index);
     }
@@ -914,6 +967,7 @@ public class Element extends Content implements Parent {
      * @throws IllegalAddException if the supplied child is already attached
      *                             or not legal content for an Element
      */
+    @Impure
     public Element setContent(Content child) {
         content.clear();
         content.add(child);
@@ -928,6 +982,8 @@ public class Element extends Content implements Parent {
      * @return <code>true</code> if this element is the ancestor of the
      *         supplied element
      */
+    @Pure
+    @Impure
     public boolean isAncestor(Element element) {
         Object p = element.getParent();
         while (p instanceof Element) {
@@ -950,6 +1006,7 @@ public class Element extends Content implements Parent {
      *
      * @return attributes for the element
      */
+    @Pure
     public List getAttributes() {
         return attributes;
     }
@@ -963,6 +1020,8 @@ public class Element extends Content implements Parent {
      * @param name name of the attribute to return
      * @return attribute for the element
      */
+    @Pure
+    @Impure
     public Attribute getAttribute(String name) {
         return getAttribute(name, Namespace.NO_NAMESPACE);
     }
@@ -977,6 +1036,8 @@ public class Element extends Content implements Parent {
      * @param ns <code>Namespace</code> to search within
      * @return attribute for the element
      */
+    @Pure
+    @Impure
     public Attribute getAttribute(String name, Namespace ns) {
         return (Attribute) attributes.get(name, ns);
     }
@@ -991,6 +1052,8 @@ public class Element extends Content implements Parent {
      * @param name name of the attribute whose value to be returned
      * @return the named attribute's value, or null if no such attribute
      */
+    @Pure
+    @Impure
     public String getAttributeValue(String name) {
         return getAttributeValue(name, Namespace.NO_NAMESPACE);
     }
@@ -1006,6 +1069,8 @@ public class Element extends Content implements Parent {
      * @param def a default value to return if the attribute does not exist
      * @return the named attribute's value, or the default if no such attribute
      */
+    @Pure
+    @Impure
     public String getAttributeValue(String name, String def) {
         return getAttributeValue(name, Namespace.NO_NAMESPACE, def);
     }
@@ -1021,6 +1086,8 @@ public class Element extends Content implements Parent {
      * @param ns <code>Namespace</code> to search within
      * @return the named attribute's value, or null if no such attribute
      */
+    @Pure
+    @Impure
     public String getAttributeValue(String name, Namespace ns) {
         return getAttributeValue(name, ns, null);
     }
@@ -1037,6 +1104,8 @@ public class Element extends Content implements Parent {
      * @param def a default value to return if the attribute does not exist
      * @return the named attribute's value, or the default if no such attribute
      */
+    @Pure
+    @Impure
     public String getAttributeValue(String name, Namespace ns, String def) {
         Attribute attribute = (Attribute) attributes.get(name, ns);
         return (attribute == null) ? def : attribute.getValue();
@@ -1085,6 +1154,7 @@ public class Element extends Content implements Parent {
      *         or if any of the <code>Attribute</code> objects have
      *         conflicting namespace prefixes.
      */
+    @Impure
     public Element setAttributes(List newAttributes) {
         attributes.clearAndSet(newAttributes);
         return this;
@@ -1105,6 +1175,7 @@ public class Element extends Content implements Parent {
      *         illegal character data (as determined by
      *         {@link org.jdom.Verifier#checkCharacterData}).
      */
+    @Impure
     public Element setAttribute(String name, String value) {
         return setAttribute(new Attribute(name, value));
     }
@@ -1128,6 +1199,7 @@ public class Element extends Content implements Parent {
      * @throws IllegalAddException if the attribute namespace prefix
      *         collides with another namespace prefix on the element.
      */
+    @Impure
     public Element setAttribute(String name, String value, Namespace ns) {
         return setAttribute(new Attribute(name, value, ns));
     }
@@ -1144,6 +1216,7 @@ public class Element extends Content implements Parent {
      *   parent or if the attribute namespace prefix collides with another
      *   namespace prefix on the element.
      */
+    @Impure
     public Element setAttribute(Attribute attribute) {
         attributes.add(attribute);
         return this;
@@ -1158,6 +1231,7 @@ public class Element extends Content implements Parent {
      * @param name name of attribute to remove
      * @return whether the attribute was removed
      */
+    @Impure
     public boolean removeAttribute(String name) {
         return removeAttribute(name, Namespace.NO_NAMESPACE);
     }
@@ -1173,6 +1247,7 @@ public class Element extends Content implements Parent {
      * @param ns namespace URI of attribute to remove
      * @return whether the attribute was removed
      */
+    @Impure
     public boolean removeAttribute(String name, Namespace ns) {
         return attributes.remove(name, ns);
     }
@@ -1185,6 +1260,7 @@ public class Element extends Content implements Parent {
      * @param attribute Reference to the attribute to be removed.
      * @return whether the attribute was removed
      */
+    @Impure
     public boolean removeAttribute(Attribute attribute) {
         return attributes.remove(attribute);
     }
@@ -1201,6 +1277,7 @@ public class Element extends Content implements Parent {
      * @return <code>String</code> - information about the
      *         <code>Element</code>
      */
+    @Impure
     public String toString() {
         StringBuffer stringForm = new StringBuffer(64)
             .append("[Element: <")
@@ -1227,6 +1304,7 @@ public class Element extends Content implements Parent {
      *
      * @return the clone of this element
      */
+    @Impure
     public Object clone() {
 
         // Ken Rune Helland <kenh@csc.no> is our local clone() guru
@@ -1306,6 +1384,7 @@ public class Element extends Content implements Parent {
 
     // Support a custom Namespace serialization so no two namespace
     // object instances may exist for the same prefix/uri pair
+    @Impure
     private void writeObject(ObjectOutputStream out) throws IOException {
 
         out.defaultWriteObject();
@@ -1329,6 +1408,7 @@ public class Element extends Content implements Parent {
         }
     }
 
+    @Impure
     private void readObject(ObjectInputStream in)
         throws IOException, ClassNotFoundException {
 
@@ -1354,6 +1434,8 @@ public class Element extends Content implements Parent {
      *
      * @return an iterator to walk descendants
      */
+    @SideEffectFree
+    @Impure
     public Iterator getDescendants() {
         return new DescendantIterator(this);
     }
@@ -1367,6 +1449,8 @@ public class Element extends Content implements Parent {
      * @param filter filter to select which descendants to see
      * @return an iterator to walk descendants within a filter
      */
+    @SideEffectFree
+    @Impure
     public Iterator getDescendants(Filter filter) {
         return new FilterIterator(new DescendantIterator(this), filter);
     }
@@ -1404,6 +1488,7 @@ public class Element extends Content implements Parent {
      *
      * @return list of child <code>Element</code> objects for this element
      */
+    @Impure
     public List getChildren() {
         return content.getView(new ElementFilter());
     }
@@ -1424,6 +1509,7 @@ public class Element extends Content implements Parent {
      * @param name local name for the children to match
      * @return all matching child elements
      */
+    @Impure
     public List getChildren(String name) {
         return getChildren(name, Namespace.NO_NAMESPACE);
     }
@@ -1445,6 +1531,7 @@ public class Element extends Content implements Parent {
      * @param ns <code>Namespace</code> to search within
      * @return all matching child elements
      */
+    @Impure
     public List getChildren(String name, Namespace ns) {
         return content.getView(new ElementFilter(name, ns));
     }
@@ -1459,6 +1546,7 @@ public class Element extends Content implements Parent {
      * @param ns <code>Namespace</code> to search within
      * @return the first matching child element, or null if not found
      */
+    @Impure
     public Element getChild(String name, Namespace ns) {
         List elements = content.getView(new ElementFilter(name, ns));
         Iterator i = elements.iterator();
@@ -1477,6 +1565,7 @@ public class Element extends Content implements Parent {
      * @param name local name of child element to match
      * @return the first matching child element, or null if not found
      */
+    @Impure
     public Element getChild(String name) {
         return getChild(name, Namespace.NO_NAMESPACE);
     }
@@ -1491,6 +1580,7 @@ public class Element extends Content implements Parent {
      * @param name the name of child elements to remove
      * @return whether deletion occurred
      */
+    @Impure
     public boolean removeChild(String name) {
         return removeChild(name, Namespace.NO_NAMESPACE);
     }
@@ -1506,6 +1596,7 @@ public class Element extends Content implements Parent {
      * @param ns <code>Namespace</code> to search within
      * @return whether deletion occurred
      */
+    @Impure
     public boolean removeChild(String name, Namespace ns) {
         List old = content.getView(new ElementFilter(name, ns));
         Iterator i = old.iterator();
@@ -1528,6 +1619,7 @@ public class Element extends Content implements Parent {
      * @param name the name of child elements to remove
      * @return whether deletion occurred
      */
+    @Impure
     public boolean removeChildren(String name) {
         return removeChildren(name, Namespace.NO_NAMESPACE);
     }
@@ -1543,6 +1635,7 @@ public class Element extends Content implements Parent {
      * @param ns <code>Namespace</code> to search within
      * @return whether deletion occurred
      */
+    @Impure
     public boolean removeChildren(String name, Namespace ns) {
         boolean deletedSome = false;
 

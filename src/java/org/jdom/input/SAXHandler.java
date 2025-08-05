@@ -56,6 +56,9 @@
 
 package org.jdom.input;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Deterministic;
 import java.util.*;
 
 import org.jdom.*;
@@ -182,6 +185,7 @@ public class SAXHandler extends DefaultHandler implements LexicalHandler,
      * events and creates a JDOM Document.  The objects will be constructed
      * using the default factory.
      */
+    @Impure
     public SAXHandler() {
         this(null);
     }
@@ -194,6 +198,7 @@ public class SAXHandler extends DefaultHandler implements LexicalHandler,
      * @param factory <code>JDOMFactory</code> to be used for constructing
      * objects
      */
+    @Impure
     public SAXHandler(JDOMFactory factory) {
         if (factory != null) {
             this.factory = factory;
@@ -215,6 +220,7 @@ public class SAXHandler extends DefaultHandler implements LexicalHandler,
      *
      * @param element root element under which content will be built
      */
+    @Impure
     protected void pushElement(Element element) {
         if (atRoot) {
             document.setRootElement(element);  // XXX should we use a factory call?
@@ -231,6 +237,7 @@ public class SAXHandler extends DefaultHandler implements LexicalHandler,
      *
      * @return <code>Document</code> - Document that was built
      */
+    @Pure
     public Document getDocument() {
         return document;
     }
@@ -243,6 +250,7 @@ public class SAXHandler extends DefaultHandler implements LexicalHandler,
      *
      * @see #SAXHandler(org.jdom.JDOMFactory)
      */
+    @Pure
     public JDOMFactory getFactory() {
         return factory;
     }
@@ -256,6 +264,7 @@ public class SAXHandler extends DefaultHandler implements LexicalHandler,
      * @param expand <code>boolean</code> indicating whether entity expansion
      * should occur.
      */
+    @Impure
     public void setExpandEntities(boolean expand) {
         this.expand = expand;
     }
@@ -269,6 +278,7 @@ public class SAXHandler extends DefaultHandler implements LexicalHandler,
      *
      * @see #setExpandEntities
      */
+    @Pure
     public boolean getExpandEntities() {
         return expand;
     }
@@ -284,6 +294,7 @@ public class SAXHandler extends DefaultHandler implements LexicalHandler,
      *
      * @param ignoringWhite Whether to ignore ignorable whitespace
      */
+    @Impure
     public void setIgnoringElementContentWhitespace(boolean ignoringWhite) {
         this.ignoringWhite = ignoringWhite;
     }
@@ -298,10 +309,12 @@ public class SAXHandler extends DefaultHandler implements LexicalHandler,
      *
      * @see #setIgnoringElementContentWhitespace
      */
+    @Pure
     public boolean getIgnoringElementContentWhitespace() {
         return ignoringWhite;
     }
 
+    @Impure
     public void startDocument() {
         if (locator != null) {
             document.setBaseURI(locator.getSystemId());
@@ -317,6 +330,7 @@ public class SAXHandler extends DefaultHandler implements LexicalHandler,
      * @param systemID system id
      * @throws SAXException when things go wrong
      */
+    @Impure
     public void externalEntityDecl(String name,
                                    String publicID, String systemID)
                                    throws SAXException {
@@ -341,6 +355,7 @@ public class SAXHandler extends DefaultHandler implements LexicalHandler,
      * @param value <code>String</code> value of attribute
      * @throws SAXException
      */
+    @Impure
     public void attributeDecl(String eName, String aName, String type,
                               String valueDefault, String value)
         throws SAXException {
@@ -376,6 +391,7 @@ public class SAXHandler extends DefaultHandler implements LexicalHandler,
      * @param model <code>String</code> model of the element in DTD syntax
      * @throws SAXException
      */
+    @Impure
     public void elementDecl(String name, String model) throws SAXException {
         // Skip elements that come from the external subset
         if (!inInternalSubset) return;
@@ -394,6 +410,7 @@ public class SAXHandler extends DefaultHandler implements LexicalHandler,
      * @param value <code>String</code> value of the entity
      * @throws SAXException
      */
+    @Impure
     public void internalEntityDecl(String name, String value)
         throws SAXException {
 
@@ -422,6 +439,7 @@ public class SAXHandler extends DefaultHandler implements LexicalHandler,
      *             pairs.
      * @throws SAXException when things go wrong
      */
+    @Impure
     public void processingInstruction(String target, String data)
         throws SAXException {
 
@@ -445,6 +463,7 @@ public class SAXHandler extends DefaultHandler implements LexicalHandler,
      * @param name <code>String</code> name of entity
      * @throws SAXException when things go wrong
      */
+    @Impure
     public void skippedEntity(String name)
         throws SAXException {
 
@@ -463,6 +482,7 @@ public class SAXHandler extends DefaultHandler implements LexicalHandler,
      * @param prefix <code>String</code> namespace prefix.
      * @param uri <code>String</code> namespace URI.
      */
+    @Impure
     public void startPrefixMapping(String prefix, String uri)
         throws SAXException {
 
@@ -489,6 +509,7 @@ public class SAXHandler extends DefaultHandler implements LexicalHandler,
      * @param atts <code>Attributes</code> list for this element
      * @throws SAXException when things go wrong
      */
+    @Impure
     public void startElement(String namespaceURI, String localName,
                              String qName, Attributes atts)
                              throws SAXException {
@@ -564,6 +585,7 @@ public class SAXHandler extends DefaultHandler implements LexicalHandler,
      *
      * @param element <code>Element</code> to read namespaces from.
      */
+    @Impure
     private void transferNamespaces(Element element) {
         Iterator i = declaredNamespaces.iterator();
         while (i.hasNext()) {
@@ -583,6 +605,7 @@ public class SAXHandler extends DefaultHandler implements LexicalHandler,
      * @param length <code>int</code> length of data.
      * @throws SAXException
      */
+    @Impure
     public void characters(char[] ch, int start, int length)
                     throws SAXException {
 
@@ -606,6 +629,7 @@ public class SAXHandler extends DefaultHandler implements LexicalHandler,
      * @param length <code>int</code> - length of whitespace after start
      * @throws SAXException when things go wrong
      */
+    @Impure
     public void ignorableWhitespace(char[] ch, int start, int length)
                                                      throws SAXException {
         if (!ignoringWhite) {
@@ -619,6 +643,7 @@ public class SAXHandler extends DefaultHandler implements LexicalHandler,
      *
      * @throws SAXException when things go wrong
      */
+    @Impure
     protected void flushCharacters() throws SAXException {
         flushCharacters(textBuffer.toString());
         textBuffer.clear();
@@ -631,6 +656,7 @@ public class SAXHandler extends DefaultHandler implements LexicalHandler,
      *
      * @param data string to flush
      */
+    @Impure
     protected void flushCharacters(String data) throws SAXException {
         if (data.length() == 0) {
             previousCDATA = inCDATA;
@@ -670,6 +696,7 @@ if (!inDTD) {
      * @param qName <code>String</code> name of element in XML 1.0 form
      * @throws SAXException when things go wrong
      */
+    @Impure
     public void endElement(String namespaceURI, String localName,
                            String qName) throws SAXException {
 
@@ -703,6 +730,7 @@ if (!inDTD) {
      * @param publicID <code>String</code> public ID of DTD
      * @param systemID <code>String</code> system ID of DTD
      */
+    @Impure
     public void startDTD(String name, String publicID, String systemID)
         throws SAXException {
 
@@ -718,6 +746,7 @@ if (!inDTD) {
      *
      * @throws SAXException
      */
+    @Impure
     public void endDTD() throws SAXException {
 
         document.getDocType().setInternalSubset(internalSubset.toString());
@@ -725,6 +754,7 @@ if (!inDTD) {
         inInternalSubset = false;
     }
 
+    @Impure
     public void startEntity(String name) throws SAXException {
         entityDepth++;
 
@@ -774,6 +804,7 @@ if (!inDTD) {
         }
     }
 
+    @Impure
     public void endEntity(String name) throws SAXException {
         entityDepth--;
         if (entityDepth == 0) {
@@ -791,6 +822,7 @@ if (!inDTD) {
      *
      * @throws SAXException
      */
+    @Impure
     public void startCDATA() throws SAXException {
         if (suppress) return;
 
@@ -800,6 +832,7 @@ if (!inDTD) {
     /**
      * Report a CDATA section
      */
+    @Impure
     public void endCDATA() throws SAXException {
         if (suppress) return;
 
@@ -818,6 +851,7 @@ if (!inDTD) {
      * @param length <code>int</code> length of data.
      * @throws SAXException
      */
+    @Impure
     public void comment(char[] ch, int start, int length)
         throws SAXException {
 
@@ -848,6 +882,7 @@ if (!inDTD) {
      * @param publicID the public ID of the notation
      * @param systemID the system ID of the notation
      */
+    @Impure
     public void notationDecl(String name, String publicID, String systemID)
         throws SAXException {
 
@@ -867,6 +902,7 @@ if (!inDTD) {
      * @param systemID <code>String</code> of the unparsed entity decl
      * @param notationName <code>String</code> of the unparsed entity decl
      */
+    @Impure
     public void unparsedEntityDecl(String name, String publicID,
                                    String systemID, String notationName)
         throws SAXException {
@@ -888,6 +924,7 @@ if (!inDTD) {
      * @param publicID the public ID
      * @param systemID the system ID
      */
+    @Impure
     private void appendExternalId(String publicID, String systemID) {
         if (publicID != null) {
             internalSubset.append(" PUBLIC \"")
@@ -913,6 +950,7 @@ if (!inDTD) {
      * @return <code>Element</code> - element being built.
      * @throws SAXException
      */
+    @Deterministic
     public Element getCurrentElement() throws SAXException {
         if (currentElement == null) {
             throw new SAXException(
@@ -933,6 +971,7 @@ if (!inDTD) {
      * @see Attribute#setAttributeType
      * @see Attributes#getType
      */
+    @Pure
     private static int getAttributeType(String typeName) {
         Integer type = (Integer)(attrNameToTypeMap.get(typeName));
         if (type == null) {
@@ -963,6 +1002,7 @@ if (!inDTD) {
      * @param locator <code>Locator</code> an object that can return
      * the location of any SAX document event.
      */
+    @Impure
     public void setDocumentLocator(Locator locator) {
         this.locator = locator;
     }
@@ -974,6 +1014,7 @@ if (!inDTD) {
      * @return <code>Locator</code> an object that can return
      * the location of any SAX document event.
      */
+    @Pure
     public Locator getDocumentLocator() {
         return locator;
     }

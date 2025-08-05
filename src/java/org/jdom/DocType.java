@@ -55,6 +55,9 @@
  */
 
 package org.jdom;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 
 /**
  * An XML DOCTYPE declaration.  Method allow the user to get and set the
@@ -84,6 +87,8 @@ public class DocType extends Content {
     /**
      * Default, no-args constructor for implementations to use if needed.
      */
+    @SideEffectFree
+    @Impure
     protected DocType() {}
 
     /*
@@ -107,6 +112,7 @@ public class DocType extends Content {
      * @throws IllegalNameException if the given root element name is not a
      *         legal XML element name.
      */
+    @Impure
     public DocType(String elementName, String publicID, String systemID) {
         setElementName(elementName);
         setPublicID(publicID);
@@ -127,6 +133,7 @@ public class DocType extends Content {
      * @throws IllegalNameException if the given root element name is not a
      *         legal XML element name.
      */
+    @Impure
     public DocType(String elementName, String systemID) {
         this(elementName, null, systemID);
     }
@@ -140,6 +147,7 @@ public class DocType extends Content {
      * @throws IllegalNameException if the given root element name is not a
      *         legal XML element name.
      */
+    @Impure
     public DocType(String elementName) {
         this(elementName, null, null);
     }
@@ -149,6 +157,7 @@ public class DocType extends Content {
      *
      * @return <code>String</code> - element name for DOCTYPE
      */
+    @Pure
     public String getElementName() {
         return elementName;
     }
@@ -163,6 +172,7 @@ public class DocType extends Content {
      * @throws IllegalNameException if the given root element name is not a
      *         legal XML element name.
      */
+    @Impure
     public DocType setElementName(String elementName) {
         // This can contain a colon so we use checkXMLName()
         // instead of checkElementName()
@@ -181,6 +191,7 @@ public class DocType extends Content {
      *
      * @return <code>String</code> - public ID of referenced DTD.
      */
+    @Pure
     public String getPublicID() {
         return publicID;
     }
@@ -194,6 +205,7 @@ public class DocType extends Content {
      * @throws IllegalDataException if the given public ID is not a legal
      *         public ID.
      */
+    @Impure
     public DocType setPublicID(String publicID) {
         String reason = Verifier.checkPublicID(publicID);
         if (reason != null) {
@@ -211,6 +223,7 @@ public class DocType extends Content {
      *
      * @return <code>String</code> - system ID of referenced DTD.
      */
+    @Pure
     public String getSystemID() {
         return systemID;
     }
@@ -225,6 +238,7 @@ public class DocType extends Content {
      * @throws IllegalDataException if the given system ID is not a legal
      *         system literal.
      */
+    @Impure
     public DocType setSystemID(String systemID) {
         String reason = Verifier.checkSystemLiteral(systemID);
         if (reason != null) {
@@ -240,6 +254,7 @@ public class DocType extends Content {
      * 1.0 string value.
      * @return the empty string
      */
+    @Pure
     public String getValue() {
         return "";  // doctypes don't have an XPath string value
     }
@@ -250,6 +265,7 @@ public class DocType extends Content {
      * @param newData data for the internal subset, as a
      *        <code>String</code>.
      */
+    @Impure
     public void setInternalSubset(String newData) {
         internalSubset = newData;
     }
@@ -259,6 +275,7 @@ public class DocType extends Content {
      *
      * @return <code>String</code> - the internal subset
      */
+    @Pure
     public String getInternalSubset() {
         return internalSubset;
     }
@@ -270,6 +287,7 @@ public class DocType extends Content {
      * @return <code>String</code> - information about the
      *         <code>DocType</code>
      */
+    @Impure
     public String toString() {
         return new StringBuffer()
             .append("[DocType: ")

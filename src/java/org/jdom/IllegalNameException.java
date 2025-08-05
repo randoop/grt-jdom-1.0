@@ -55,6 +55,8 @@
  */
 
 package org.jdom;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * Thrown when a name is supplied in construction of a JDOM construct whose
@@ -79,6 +81,7 @@ public class IllegalNameException extends IllegalArgumentException {
      *        that <code>name</code> was supplied to.
      * @param reason <code>String</code> message or reason name is illegal.
      */
+    @Impure
     IllegalNameException(String name, String construct, String reason) {
         super(new StringBuffer()
               .append("The name \"")
@@ -100,6 +103,7 @@ public class IllegalNameException extends IllegalArgumentException {
      * @param construct <code>String</code> name of JDOM construct
      *        that <code>name</code> was supplied to.
      */
+    @Impure
     IllegalNameException(String name, String construct) {
         super(new StringBuffer()
               .append("The name \"")
@@ -115,6 +119,7 @@ public class IllegalNameException extends IllegalArgumentException {
      *
      * @param reason cause of the problem
      */
+    @SideEffectFree
     public IllegalNameException(String reason) {
         super(reason);
     }

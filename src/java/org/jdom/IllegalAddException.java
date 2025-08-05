@@ -55,6 +55,8 @@
  */
 
 package org.jdom;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * Thrown when trying to add a illegal object to a JDOM construct.
@@ -78,6 +80,7 @@ public class IllegalAddException extends IllegalArgumentException {
      * @param added <code>Attribute</code> that could not be added
      * @param reason cause of the problem
      */
+    @Impure
     IllegalAddException(Element base, Attribute added, String reason) {
         super(new StringBuffer()
               .append("The attribute \"")
@@ -99,6 +102,7 @@ public class IllegalAddException extends IllegalArgumentException {
      * @param added <code>Element</code> that could not be added
      * @param reason cause of the problem
      */
+    @Impure
     IllegalAddException(Element base, Element added, String reason) {
         super(new StringBuffer()
               .append("The element \"")
@@ -118,6 +122,7 @@ public class IllegalAddException extends IllegalArgumentException {
      * @param added <code>Element</code> that could not be added
      * @param reason cause of the problem
      */
+    @Impure
     IllegalAddException(Element added, String reason) {
         super(new StringBuffer()
               .append("The element \"")
@@ -137,6 +142,7 @@ public class IllegalAddException extends IllegalArgumentException {
      * @param added <code>ProcessingInstruction</code> that could not be added
      * @param reason cause of the problem
      */
+    @Impure
     IllegalAddException(Element base, ProcessingInstruction added,
                                String reason) {
         super(new StringBuffer()
@@ -157,6 +163,7 @@ public class IllegalAddException extends IllegalArgumentException {
      * @param added <code>ProcessingInstruction</code> that could not be added
      * @param reason cause of the problem
      */
+    @Impure
     IllegalAddException(ProcessingInstruction added,
                                String reason) {
         super(new StringBuffer()
@@ -177,6 +184,7 @@ public class IllegalAddException extends IllegalArgumentException {
      * @param added <code>Comment</code> that could not be added
      * @param reason cause of the problem
      */
+    @Impure
     IllegalAddException(Element base, Comment added, String reason) {
         super(new StringBuffer()
               .append("The comment \"")
@@ -198,6 +206,7 @@ public class IllegalAddException extends IllegalArgumentException {
      * @param added <code>CDATA</code> that could not be added
      * @param reason cause of the problem
      */
+    @Impure
     IllegalAddException(Element base, CDATA added, String reason) {
         super(new StringBuffer()
               .append("The CDATA \"")
@@ -220,6 +229,7 @@ public class IllegalAddException extends IllegalArgumentException {
      * @param added <code>Text</code> that could not be added
      * @param reason cause of the problem
      */
+    @Impure
     IllegalAddException(Element base, Text added, String reason) {
         super(new StringBuffer()
               .append("The Text \"")
@@ -239,6 +249,7 @@ public class IllegalAddException extends IllegalArgumentException {
      * @param added <code>Comment</code> that could not be added
      * @param reason cause of the problem
      */
+    @Impure
     IllegalAddException(Comment added, String reason) {
         super(new StringBuffer()
               .append("The comment \"")
@@ -258,6 +269,7 @@ public class IllegalAddException extends IllegalArgumentException {
      * @param added <code>EntityRef</code> reference that could not be added
      * @param reason cause of the problem
      */
+    @Impure
     IllegalAddException(Element base, EntityRef added, String reason) {
         super(new StringBuffer()
               .append("The entity reference\"")
@@ -279,6 +291,7 @@ public class IllegalAddException extends IllegalArgumentException {
      * @param added <code>Namespace</code> that could not be added
      * @param reason cause of the problem
      */
+    @Impure
     IllegalAddException(Element base, Namespace added, String reason) {
         super(new StringBuffer()
               .append("The namespace xmlns")
@@ -302,6 +315,7 @@ public class IllegalAddException extends IllegalArgumentException {
      * @param added <code>DocType</code> that could not be added
      * @param reason cause of the problem
      */
+    @Impure
     IllegalAddException(DocType added, String reason) {
         super(new StringBuffer()
               .append("The DOCTYPE ")
@@ -317,6 +331,7 @@ public class IllegalAddException extends IllegalArgumentException {
      *
      * @param reason cause of the problem
      */
+    @SideEffectFree
     public IllegalAddException(String reason) {
         super(reason);
     }

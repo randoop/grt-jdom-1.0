@@ -55,6 +55,9 @@
  */
 
 package org.jdom;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 
 /**
  * Character-based XML content. Provides a modular, parentable method of
@@ -84,6 +87,8 @@ public class Text extends Content {
      * classes. It allows subclassers to get a raw instance with no
      * initialization.
      */
+    @SideEffectFree
+    @Impure
     protected Text() { }
 
     /**
@@ -95,6 +100,7 @@ public class Text extends Content {
      *         illegal character such as a vertical tab (as determined
      *         by {@link org.jdom.Verifier#checkCharacterData})
      */
+    @Impure
     public Text(String str) {
         setText(str);
     }
@@ -105,6 +111,7 @@ public class Text extends Content {
      *
      * @return <code>String</code> - character content of this node.
      */
+    @Pure
     public String getText() {
         return value;
     }
@@ -115,6 +122,8 @@ public class Text extends Content {
      *
      * @return trimmed text content or empty string
      */
+    @SideEffectFree
+    @Impure
     public String getTextTrim() {
         return getText().trim();
     }
@@ -126,6 +135,7 @@ public class Text extends Content {
      *
      * @return normalized text content or empty string
      */
+    @Impure
     public String getTextNormalize() {
         return normalizeString(getText());
     }
@@ -141,6 +151,7 @@ public class Text extends Content {
      * @param str string to be normalized.
      * @return normalized string or empty string
      */
+    @Impure
     public static String normalizeString(String str) {
         if (str == null)
             return EMPTY_STRING;
@@ -176,6 +187,7 @@ public class Text extends Content {
      *         illegal character such as a vertical tab (as determined
      *         by {@link org.jdom.Verifier#checkCharacterData})
      */
+    @Impure
     public Text setText(String str) {
         String reason;
 
@@ -200,6 +212,7 @@ public class Text extends Content {
      *         illegal character such as a vertical tab (as determined
      *         by {@link org.jdom.Verifier#checkCharacterData})
      */
+    @Impure
     public void append(String str) {
         String reason;
 
@@ -221,6 +234,7 @@ public class Text extends Content {
      *
      * @param text Text node to append.
      */
+    @Impure
     public void append(Text text) {
         if (text == null) {
             return;
@@ -234,6 +248,7 @@ public class Text extends Content {
      *
      * @return the text
      */
+    @Pure
     public String getValue() {
         return value;
     }
@@ -248,6 +263,7 @@ public class Text extends Content {
      *
      * @return <code>String</code> - information about this node.
      */
+    @Impure
     public String toString() {
         return new StringBuffer(64)
             .append("[Text: ")
@@ -262,6 +278,7 @@ public class Text extends Content {
      *
      * @return <code>Text</code> - cloned node.
      */
+    @Impure
     public Object clone() {
         Text text = (Text)super.clone();
         text.value = value;

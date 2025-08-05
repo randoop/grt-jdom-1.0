@@ -56,6 +56,9 @@
 
 package org.jdom;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.*;
 
 /**
@@ -183,6 +186,7 @@ public class Attribute implements Serializable, Cloneable {
     /**
      * Default, no-args constructor for implementations to use if needed.
      */
+    @SideEffectFree
     protected Attribute() {}
 
     /**
@@ -200,6 +204,7 @@ public class Attribute implements Serializable, Cloneable {
      *         illegal character data (as determined by
      *         {@link org.jdom.Verifier#checkCharacterData}).
      */
+    @Impure
     public Attribute(String name, String value, Namespace namespace) {
         setName(name);
         setValue(value);
@@ -224,6 +229,7 @@ public class Attribute implements Serializable, Cloneable {
      *         if the given attribute type is not one of the
      *         supported types.
      */
+    @Impure
     public Attribute(String name, String value, int type, Namespace namespace) {
         setName(name);
         setValue(value);
@@ -248,6 +254,7 @@ public class Attribute implements Serializable, Cloneable {
      *         illegal character data (as determined by
      *         {@link org.jdom.Verifier#checkCharacterData}).
      */
+    @Impure
     public Attribute(String name, String value) {
         this(name, value, UNDECLARED_TYPE, Namespace.NO_NAMESPACE);
     }
@@ -272,6 +279,7 @@ public class Attribute implements Serializable, Cloneable {
      *         if the given attribute type is not one of the
      *         supported types.
      */
+    @Impure
     public Attribute(String name, String value, int type) {
         this(name, value, type, Namespace.NO_NAMESPACE);
     }
@@ -282,6 +290,7 @@ public class Attribute implements Serializable, Cloneable {
      *
      * @return parent of this <code>Attribute</code>
      */
+    @Pure
     public Element getParent() {
         return (Element) parent;
     }
@@ -293,6 +302,8 @@ public class Attribute implements Serializable, Cloneable {
      *
      * @return <code>Document</code> owning this Attribute, or null.
      */
+    @Pure
+    @Impure
     public Document getDocument() {
         if (parent != null) {
             return ((Element)parent).getDocument();
@@ -306,6 +317,7 @@ public class Attribute implements Serializable, Cloneable {
      * @param parent <code>Element</code> to be new parent.
      * @return this <code>Attribute</code> modified.
      */
+    @Impure
     protected Attribute setParent(Element parent) {
         this.parent = parent;
         return this;
@@ -317,6 +329,7 @@ public class Attribute implements Serializable, Cloneable {
      *
      * @return <code>Attribute</code> - this <code>Attribute</code> modified.
      */
+    @Impure
     public Attribute detach() {
         Element p = getParent();
         if (p != null) {
@@ -343,6 +356,7 @@ public class Attribute implements Serializable, Cloneable {
      * @return <code>String</code> - name of this attribute,
      *                               without any namespace prefix.
      */
+    @Pure
     public String getName() {
         return name;
     }
@@ -355,6 +369,7 @@ public class Attribute implements Serializable, Cloneable {
      * @throws IllegalNameException if the given name is illegal as an
      *         attribute name.
      */
+    @Impure
     public Attribute setName(String name) {
         String reason;
         if ((reason = Verifier.checkAttributeName(name)) != null) {
@@ -383,6 +398,7 @@ public class Attribute implements Serializable, Cloneable {
      *
      * @return <code>String</code> - full name for this element.
      */
+    @Impure
     public String getQualifiedName() {
         // Note: Any changes here should be reflected in
         // XMLOutputter.printQualifiedName()
@@ -409,6 +425,8 @@ public class Attribute implements Serializable, Cloneable {
      * @return <code>String</code> - namespace prefix of this
      *                               attribute.
      */
+    @Pure
+    @Impure
     public String getNamespacePrefix() {
         return namespace.getPrefix();
     }
@@ -420,6 +438,8 @@ public class Attribute implements Serializable, Cloneable {
      *
      * @return <code>String</code> - namespace URI for this <code>Attribute</code>.
      */
+    @Pure
+    @Impure
     public String getNamespaceURI() {
         return namespace.getURI();
     }
@@ -430,6 +450,7 @@ public class Attribute implements Serializable, Cloneable {
      *
      * @return <code>Namespace</code> - Namespace object for this <code>Attribute</code>
      */
+    @Pure
     public Namespace getNamespace() {
         return namespace;
     }
@@ -444,6 +465,7 @@ public class Attribute implements Serializable, Cloneable {
      * @throws IllegalNameException if the new namespace is the default
      *         namespace. Attributes cannot be in a default namespace.
      */
+    @Impure
     public Attribute setNamespace(Namespace namespace) {
         if (namespace == null) {
             namespace = Namespace.NO_NAMESPACE;
@@ -467,6 +489,7 @@ public class Attribute implements Serializable, Cloneable {
      *
      * @return <code>String</code> - value for this attribute.
      */
+    @Pure
     public String getValue() {
         return value;
     }
@@ -480,6 +503,7 @@ public class Attribute implements Serializable, Cloneable {
      *         illegal character data (as determined by
      *         {@link org.jdom.Verifier#checkCharacterData}).
      */
+    @Impure
     public Attribute setValue(String value) {
         String reason = null;
         if ((reason = Verifier.checkCharacterData(value)) != null) {
@@ -495,6 +519,7 @@ public class Attribute implements Serializable, Cloneable {
      *
      * @return <code>int</code> - type for this attribute.
      */
+    @Pure
     public int getAttributeType() {
         return type;
     }
@@ -507,6 +532,7 @@ public class Attribute implements Serializable, Cloneable {
      * @throws IllegalDataException if the given attribute type is
      *         not one of the supported types.
      */
+    @Impure
     public Attribute setAttributeType(int type) {
         if ((type < UNDECLARED_TYPE) || (type > ENUMERATED_TYPE)) {
             throw new IllegalDataException(String.valueOf(type),
@@ -523,6 +549,7 @@ public class Attribute implements Serializable, Cloneable {
      * @return <code>String</code> - information about the
      *         <code>Attribute</code>
      */
+    @Impure
     public String toString() {
         return new StringBuffer()
             .append("[Attribute: ")
@@ -542,6 +569,7 @@ public class Attribute implements Serializable, Cloneable {
      * @return <code>boolean</code> - whether the <code>Attribute</code> is
      *         equal to the supplied <code>Object</code>.
      */
+    @Pure
     public final boolean equals(Object ob) {
         return (ob == this);
     }
@@ -551,6 +579,7 @@ public class Attribute implements Serializable, Cloneable {
      *
      * @return <code>int</code> - hash code.
      */
+    @Pure
     public final int hashCode() {
         return super.hashCode();
     }
@@ -560,6 +589,7 @@ public class Attribute implements Serializable, Cloneable {
      *
      * @return <code>Object</code> - clone of this <code>Attribute</code>.
      */
+    @Impure
     public Object clone() {
         Attribute attribute = null;
 
@@ -590,6 +620,7 @@ public class Attribute implements Serializable, Cloneable {
      * @return <code>int</code> value of attribute.
      * @throws DataConversionException when conversion fails.
      */
+    @Impure
     public int getIntValue() throws DataConversionException {
         try {
             return Integer.parseInt(value.trim());
@@ -607,6 +638,7 @@ public class Attribute implements Serializable, Cloneable {
      * @return <code>long</code> value of attribute.
      * @throws DataConversionException when conversion fails.
      */
+    @Impure
     public long getLongValue() throws DataConversionException {
         try {
             return Long.parseLong(value.trim());
@@ -624,6 +656,7 @@ public class Attribute implements Serializable, Cloneable {
      * @return <code>float</code> value of attribute.
      * @throws DataConversionException when conversion fails.
      */
+    @Impure
     public float getFloatValue() throws DataConversionException {
         try {
             // Avoid Float.parseFloat() to support JDK 1.1
@@ -642,6 +675,7 @@ public class Attribute implements Serializable, Cloneable {
      * @return <code>double</code> value of attribute.
      * @throws DataConversionException when conversion fails.
      */
+    @Impure
     public double getDoubleValue() throws DataConversionException {
         try {
             // Avoid Double.parseDouble() to support JDK 1.1
@@ -661,6 +695,7 @@ public class Attribute implements Serializable, Cloneable {
      * @return <code>boolean</code> value of attribute.
      * @throws DataConversionException when conversion fails.
      */
+    @Impure
     public boolean getBooleanValue() throws DataConversionException {
         String valueTrim = value.trim();
         if ((valueTrim.equalsIgnoreCase("true")) ||
@@ -680,6 +715,7 @@ public class Attribute implements Serializable, Cloneable {
 
     // Support a custom Namespace serialization so no two namespace
     // object instances may exist for the same prefix/uri pair
+    @Impure
     private void writeObject(ObjectOutputStream out) throws IOException {
 
         out.defaultWriteObject();
@@ -690,6 +726,7 @@ public class Attribute implements Serializable, Cloneable {
         out.writeObject(namespace.getURI());
     }
 
+    @Impure
     private void readObject(ObjectInputStream in)
         throws IOException, ClassNotFoundException {
 

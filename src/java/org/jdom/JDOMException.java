@@ -56,6 +56,9 @@
 
 package org.jdom;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.*;
 import java.lang.reflect.*;
 import java.rmi.*;
@@ -84,6 +87,7 @@ public class JDOMException extends Exception {
     /**
      * This will create an <code>Exception</code>.
      */
+    @SideEffectFree
     public JDOMException() {
         super("Error occurred in JDOM application.");
     }
@@ -94,6 +98,7 @@ public class JDOMException extends Exception {
      * @param message <code>String</code> message indicating
      *                the problem that occurred.
      */    
+    @SideEffectFree
     public JDOMException(String message)  {
         super(message);
     }
@@ -108,6 +113,7 @@ public class JDOMException extends Exception {
      * @param cause <code>Throwable</code> that caused this
      *                  to be thrown.
      */    
+    @SideEffectFree
     public JDOMException(String message, Throwable cause)  {
         super(message);    
         this.cause = cause;
@@ -121,6 +127,7 @@ public class JDOMException extends Exception {
      * @return a pointer to this throwable
      */
     // Created to match the JDK 1.4 Throwable method.
+    @Impure
     public Throwable initCause(Throwable cause)  {
         this.cause = cause;
         return this;
@@ -133,6 +140,7 @@ public class JDOMException extends Exception {
      *
      * @return <code>String</code> - message for <code>Exception</code>.
      */
+    @Impure
     public String getMessage() {
         // Get this exception's message.
         String msg = super.getMessage();
@@ -184,6 +192,7 @@ public class JDOMException extends Exception {
      * there is a root cause, the stack trace of the root
      * <code>Exception</code> is printed right after.
      */
+    @Impure
     public void printStackTrace() {
         // Print the stack trace for this exception.
         super.printStackTrace();
@@ -211,6 +220,7 @@ public class JDOMException extends Exception {
      *
      * @param s PrintStream to print to
      */
+    @Impure
     public void printStackTrace(PrintStream s) {
         // Print the stack trace for this exception.
         super.printStackTrace(s);
@@ -238,6 +248,7 @@ public class JDOMException extends Exception {
      *
      * @param w PrintWriter to print to
      */
+    @Impure
     public void printStackTrace(PrintWriter w) {
         // Print the stack trace for this exception.
         super.printStackTrace(w);
@@ -264,12 +275,14 @@ public class JDOMException extends Exception {
      * 
      * @return <code>Throwable</code> - the wrapped <code>Throwable</code>.
      */
+    @Pure
     public Throwable getCause()  {
         return cause;             
     }
 
     // If this Throwable has a nested (child) exception, then we return it.
     // Otherwise we return null.
+    @Impure
     private static Throwable getNestedException(Throwable parent) {
         if (parent instanceof JDOMException) {
             return ((JDOMException)parent).getCause();
@@ -313,6 +326,7 @@ public class JDOMException extends Exception {
 
     // This method uses reflection to obtain the nest exception of a Throwable. We use reflection
     // because the desired class may not exist in the currently-running VM.
+    @Impure
     private static Throwable getNestedException(
                                  Throwable parent, String className, String methodName) {
         try {

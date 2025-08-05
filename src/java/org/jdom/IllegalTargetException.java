@@ -55,6 +55,8 @@
  */
 
 package org.jdom;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * Thrown when a target is supplied in construction of a JDOM {@link
@@ -76,6 +78,7 @@ public class IllegalTargetException extends IllegalArgumentException {
      * @param target <code>String</code> target that breaks rules.
      * @param reason <code>String</code> message or reason target is illegal.
      */
+    @Impure
     IllegalTargetException(String target, String reason) {
         super(new StringBuffer()
               .append("The target \"")
@@ -91,6 +94,7 @@ public class IllegalTargetException extends IllegalArgumentException {
      *
      * @param reason cause of the problem
      */
+    @SideEffectFree
     public IllegalTargetException(String reason) {
         super(reason);
     }

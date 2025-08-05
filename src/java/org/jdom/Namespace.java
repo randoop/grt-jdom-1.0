@@ -56,6 +56,9 @@
 
 package org.jdom;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.*;
 
 /**
@@ -130,6 +133,7 @@ public final class Namespace {
      * @throws IllegalNameException if the given prefix and uri make up
      *         an illegal namespace name.
      */
+    @Impure
     public static Namespace getNamespace(String prefix, String uri) {
         // Sanity checking
         if ((prefix == null) || (prefix.trim().equals(""))) {
@@ -198,6 +202,7 @@ public final class Namespace {
      * @param uri <code>String</code> URI of new <code>Namespace</code>.
      * @return <code>Namespace</code> - ready to use namespace.
      */
+    @Impure
     public static Namespace getNamespace(String uri) {
         return getNamespace("", uri);
     }
@@ -210,6 +215,7 @@ public final class Namespace {
      * @param prefix <code>String</code> prefix to map to this namespace.
      * @param uri <code>String</code> URI for namespace.
      */
+    @SideEffectFree
     private Namespace(String prefix, String uri) {
         this.prefix = prefix;
         this.uri = uri;
@@ -220,6 +226,7 @@ public final class Namespace {
      *
      * @return <code>String</code> - prefix for this <code>Namespace</code>.
      */
+    @Pure
     public String getPrefix() {
         return prefix;
     }
@@ -229,6 +236,7 @@ public final class Namespace {
      *
      * @return <code>String</code> - URI for this <code>Namespace</code>.
      */
+    @Pure
     public String getURI() {
         return uri;
     }
@@ -241,6 +249,7 @@ public final class Namespace {
      * @return <code>boolean</code> - whether the supplied object is equal to
      *         this <code>Namespace</code>.
      */
+    @Pure
     public boolean equals(Object ob) {
         if (this == ob) {
             return true;
@@ -257,6 +266,7 @@ public final class Namespace {
      *
      * @return <code>String</code> - information about this instance.
      */
+    @Pure
     public String toString() {
         return "[Namespace: prefix \"" + prefix + "\" is mapped to URI \"" + 
                uri + "\"]";
@@ -269,6 +279,7 @@ public final class Namespace {
      *
      * @return <code>int</code> - hash code for this <code>Namespace</code>.
      */
+    @Pure
     public int hashCode() {
         return uri.hashCode();
     }

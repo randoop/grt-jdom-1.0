@@ -56,6 +56,7 @@
 
 package org.jdom;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.*;
 
 /**
@@ -83,6 +84,7 @@ public interface JDOMFactory {
      * @param name <code>String</code> name of <code>Attribute</code>.
      * @param value <code>String</code> value for new attribute.
      */
+    @Impure
     public Attribute attribute(String name, String value, Namespace namespace);
 
     /**
@@ -95,6 +97,7 @@ public interface JDOMFactory {
      * @param type <code>int</code> type for new attribute.
      * @param namespace <code>Namespace</code> namespace for new attribute.
      */
+    @Impure
     public Attribute attribute(String name, String value,
                                             int type, Namespace namespace);
 
@@ -111,6 +114,7 @@ public interface JDOMFactory {
      * @param name <code>String</code> name of <code>Attribute</code>.
      * @param value <code>String</code> value for new attribute.
      */
+    @Impure
     public Attribute attribute(String name, String value);
 
     /**
@@ -127,6 +131,7 @@ public interface JDOMFactory {
      * @param value <code>String</code> value for new attribute.
      * @param type <code>int</code> type for new attribute.
      */
+    @Impure
     public Attribute attribute(String name, String value, int type);
 
     // **** constructing CDATA ****
@@ -136,6 +141,7 @@ public interface JDOMFactory {
      *
      * @param str <code>String</code> content of CDATA.
      */
+    @Impure
     public CDATA cdata(String str);
 
     // **** constructing Text ****
@@ -145,6 +151,7 @@ public interface JDOMFactory {
      *
      * @param str <code>String</code> content of Text.
      */
+    @Impure
     public Text text(String str);
 
     // **** constructing Comment ****
@@ -154,6 +161,7 @@ public interface JDOMFactory {
      *
      * @param text <code>String</code> content of comment.
      */
+    @Impure
     public Comment comment(String text);
 
     // **** constructing DocType
@@ -170,6 +178,7 @@ public interface JDOMFactory {
      * @param systemID <code>String</code> system ID of
      *        referenced DTD
      */
+    @Impure
     public DocType docType(String elementName,
                            String publicID, String systemID);
 
@@ -183,6 +192,7 @@ public interface JDOMFactory {
      * @param systemID <code>String</code> system ID of
      *        referenced DTD
      */
+    @Impure
     public DocType docType(String elementName, String systemID);
 
     /**
@@ -192,6 +202,7 @@ public interface JDOMFactory {
      * @param elementName <code>String</code> name of
      *        element being constrained.
      */
+    @Impure
     public DocType docType(String elementName);
 
     // **** constructing Document
@@ -205,6 +216,7 @@ public interface JDOMFactory {
      * @param rootElement <code>Element</code> for document root.
      * @param docType     <code>DocType</code> declaration.
      */
+    @Impure
     public Document document(Element rootElement, DocType docType);
 
     /**
@@ -217,6 +229,7 @@ public interface JDOMFactory {
      * @param docType <code>DocType</code> declaration.
      * @param baseURI the URI from which this doucment was loaded.
      */
+    @Impure
     public Document document(Element rootElement, DocType docType, String baseURI);
 
     /**
@@ -227,6 +240,7 @@ public interface JDOMFactory {
      *
      * @param rootElement <code>Element</code> for document root
      */
+    @Impure
     public Document document(Element rootElement);
 
     // **** constructing Elements ****
@@ -239,6 +253,7 @@ public interface JDOMFactory {
      * @param name <code>String</code> name of element.
      * @param namespace <code>Namespace</code> to put element in.
          */
+    @Impure
     public Element element(String name, Namespace namespace);
 
     /**
@@ -247,6 +262,7 @@ public interface JDOMFactory {
      *
      * @param name <code>String</code> name of element.
      */
+    @Impure
     public Element element(String name);
 
     /**
@@ -260,6 +276,7 @@ public interface JDOMFactory {
      * @param uri <code>String</code> URI for <code>Namespace</code> element
      *        should be in.
      */
+    @Impure
     public Element element(String name, String uri);
 
     /**
@@ -272,6 +289,7 @@ public interface JDOMFactory {
      * @param uri <code>String</code> URI for <code>Namespace</code> element
      *        should be in.
      */
+    @Impure
     public Element element(String name, String prefix, String uri);
 
     // **** constructing ProcessingInstruction ****
@@ -284,6 +302,7 @@ public interface JDOMFactory {
      * @param data <code>Map</code> data for PI, in
      *             name/value pairs
      */
+    @Impure
     public ProcessingInstruction processingInstruction(String target,
                                                        Map data);
 
@@ -294,6 +313,7 @@ public interface JDOMFactory {
      * @param target <code>String</code> target of PI.
      * @param data <code>String</code> data for PI.
      */
+    @Impure
     public ProcessingInstruction processingInstruction(String target,
                                                        String data);
 
@@ -305,6 +325,7 @@ public interface JDOMFactory {
      *
      * @param name <code>String</code> name of element.
      */
+    @Impure
     public EntityRef entityRef(String name);
 
     /**
@@ -315,6 +336,7 @@ public interface JDOMFactory {
      * @param publicID <code>String</code> public ID of element.
      * @param systemID <code>String</code> system ID of element.
      */
+    @Impure
     public EntityRef entityRef(String name, String publicID, String systemID);
 
     /**
@@ -324,15 +346,19 @@ public interface JDOMFactory {
      * @param name <code>String</code> name of element.
      * @param systemID <code>String</code> system ID of element.
      */
+    @Impure
     public EntityRef entityRef(String name, String systemID);
 
     // =====================================================================
     // List manipulation
     // =====================================================================
 
+    @Impure
     public void addContent(Parent parent, Content content);
 
+    @Impure
     public void setAttribute(Element element, Attribute a);
 
+    @Impure
     public void addNamespaceDeclaration(Element element, Namespace additional);
 }

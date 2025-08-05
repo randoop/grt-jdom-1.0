@@ -56,6 +56,9 @@
 
 package org.jdom.output;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 import java.lang.reflect.Method;
 
 /**
@@ -85,6 +88,8 @@ public class Format implements Cloneable {
 
      * @return                     a Format with no whitespace changes
      */
+    @SideEffectFree
+    @Impure
     public static Format getRawFormat() {
         return new Format();
     }
@@ -99,6 +104,7 @@ public class Format implements Cloneable {
      *
      * @return                     a Format with whitespace beautification
      */
+    @Impure
     public static Format getPrettyFormat() {
         Format f = new Format();
         f.setIndent(STANDARD_INDENT);
@@ -115,6 +121,7 @@ public class Format implements Cloneable {
      *
      * @return                     a Format with whitespace normalization
      */
+    @Impure
     public static Format getCompactFormat() {
         Format f = new Format();
         f.setTextMode(TextMode.NORMALIZE);
@@ -165,6 +172,7 @@ public class Format implements Cloneable {
     /**
      * Creates a new Format instance with default (raw) behavior.
      */
+    @SideEffectFree
     private Format() { }
 
     /**
@@ -173,6 +181,7 @@ public class Format implements Cloneable {
      * @param strategy the EscapeStrategy to use
      * @return a pointer to this Format for chaining
      */
+    @Impure
     public Format setEscapeStrategy(EscapeStrategy strategy) {
         escapeStrategy = strategy;
         return this;
@@ -183,6 +192,7 @@ public class Format implements Cloneable {
      *
      * @return the current escape strategy
      */
+    @Pure
     public EscapeStrategy getEscapeStrategy() {
         return escapeStrategy;
     }
@@ -214,6 +224,7 @@ public class Format implements Cloneable {
      * @param separator <code>String</code> line separator to use.
      * @return a pointer to this Format for chaining
      */
+    @Impure
     public Format setLineSeparator(String separator) {
         this.lineSeparator = separator;
         return this;
@@ -224,6 +235,7 @@ public class Format implements Cloneable {
      *
      * @return the current line separator
      */
+    @Pure
     public String getLineSeparator() {
         return lineSeparator;
     }
@@ -239,6 +251,7 @@ public class Format implements Cloneable {
      *        the XML declaration should indicate the document encoding.
      * @return a pointer to this Format for chaining
      */
+    @Impure
     public Format setOmitEncoding(boolean omitEncoding) {
         this.omitEncoding = omitEncoding;
         return this;
@@ -249,6 +262,7 @@ public class Format implements Cloneable {
      *
      * @return whether the XML declaration encoding will be omitted
      */
+    @Pure
     public boolean getOmitEncoding() {
         return omitEncoding;
     }
@@ -263,6 +277,7 @@ public class Format implements Cloneable {
      *        the XML declaration should be omitted.
      * @return a pointer to this Format for chaining
      */
+    @Impure
     public Format setOmitDeclaration(boolean omitDeclaration) {
         this.omitDeclaration = omitDeclaration;
         return this;
@@ -273,6 +288,7 @@ public class Format implements Cloneable {
      *
      * @return whether the XML declaration will be omitted
      */
+    @Pure
     public boolean getOmitDeclaration() {
         return omitDeclaration;
     }
@@ -286,6 +302,7 @@ public class Format implements Cloneable {
      *        empty elements should be expanded.
      * @return a pointer to this Format for chaining
      */
+    @Impure
     public Format setExpandEmptyElements(boolean expandEmptyElements) {
         this.expandEmptyElements = expandEmptyElements;
         return this;
@@ -296,6 +313,7 @@ public class Format implements Cloneable {
      *
      * @return whether empty elements are expanded
      */
+    @Pure
     public boolean getExpandEmptyElements() {
         return expandEmptyElements;
     }
@@ -327,6 +345,7 @@ public class Format implements Cloneable {
      * @see javax.xml.transform.Result#PI_ENABLE_OUTPUT_ESCAPING
      * @see javax.xml.transform.Result#PI_DISABLE_OUTPUT_ESCAPING
      */
+    @Impure
     public void setIgnoreTrAXEscapingPIs(boolean ignoreTrAXEscapingPIs) {
         this.ignoreTrAXEscapingPIs = ignoreTrAXEscapingPIs;
     }
@@ -337,6 +356,7 @@ public class Format implements Cloneable {
      *
      * @return whether or not TrAX ouput escaping PIs are ignored.
      */
+    @Pure
     public boolean getIgnoreTrAXEscapingPIs() {
         return ignoreTrAXEscapingPIs;
     }
@@ -347,6 +367,7 @@ public class Format implements Cloneable {
      *
      * @return a pointer to this Format for chaining
      */
+    @Impure
     public Format setTextMode(Format.TextMode mode) {
         this.mode = mode;
         return this;
@@ -357,6 +378,7 @@ public class Format implements Cloneable {
      *
      * @return the current text output style
      */
+    @Pure
     public Format.TextMode getTextMode() {
         return mode;
     }
@@ -370,6 +392,7 @@ public class Format implements Cloneable {
      * @param indent <code>String</code> to use for indentation.
      * @return a pointer to this Format for chaining
      */
+    @Impure
     public Format setIndent(String indent) {
         // if passed the empty string, change it to null, for marginal
         // performance gains later (can compare to null first instead
@@ -386,6 +409,7 @@ public class Format implements Cloneable {
      *
      * @return the indent string in use
      */
+    @Pure
     public String getIndent() {
         return indent;
     }
@@ -398,6 +422,7 @@ public class Format implements Cloneable {
      *                 "UTF-8" or "ISO-8859-1" or "US-ASCII"
      * @return a pointer to this Format for chaining
      */
+    @Impure
     public Format setEncoding(String encoding) {
         this.encoding = encoding;
         escapeStrategy = new DefaultEscapeStrategy(encoding);
@@ -409,10 +434,12 @@ public class Format implements Cloneable {
      *
      * @return the output encoding
      */
+    @Pure
     public String getEncoding() {
         return encoding;
     }
 
+    @SideEffectFree
     protected Object clone() {
         Format format = null;
 
@@ -436,6 +463,7 @@ public class Format implements Cloneable {
         Object encoder;
         Method canEncode;
 
+        @Impure
         public DefaultEscapeStrategy(String encoding) {
             if ("UTF-8".equalsIgnoreCase(encoding) ||
                     "UTF-16".equalsIgnoreCase(encoding)) {
@@ -466,6 +494,7 @@ public class Format implements Cloneable {
             }
         }
 
+        @Impure
         public boolean shouldEscape(char ch) {
             if (bits == 16) {
                 return false;
@@ -597,10 +626,12 @@ public class Format implements Cloneable {
 
         private final String name;
 
+        @SideEffectFree
         private TextMode(String name) {
             this.name = name;
         }
 
+        @Pure
         public String toString() {
             return name;
         }

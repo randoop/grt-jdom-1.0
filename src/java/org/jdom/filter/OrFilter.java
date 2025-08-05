@@ -55,6 +55,8 @@
  */
 
 package org.jdom.filter;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 
 /**
  * Allow two filters to be chained together with a logical
@@ -81,6 +83,7 @@ final class OrFilter extends AbstractFilter {
      * @param right right side of logical <b>or</b>
      * @throws IllegalArgumentException if either supplied filter is null
      */
+    @Impure
     public OrFilter(Filter left, Filter right) {
         if ((left == null) || (right == null)) {
             throw new IllegalArgumentException("null filter not allowed");
@@ -89,10 +92,12 @@ final class OrFilter extends AbstractFilter {
         this.right = right;
     }
 
+    @Impure
     public boolean matches(Object obj) {
         return left.matches(obj) || right.matches(obj);
     }
 
+    @Pure
     public boolean equals(Object obj) {
         if (this == obj) {
             return true;
@@ -108,10 +113,12 @@ final class OrFilter extends AbstractFilter {
         return false;
     }
 
+    @Pure
     public int hashCode() {
         return (31 * left.hashCode()) + right.hashCode();
     }
 
+    @Impure
     public String toString() {
         return new StringBuffer(64)
                    .append("[OrFilter: ")

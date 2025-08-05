@@ -57,6 +57,9 @@
 
 package org.jdom.output;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.*;
 
 import org.jdom.*;
@@ -92,6 +95,7 @@ public class DOMOutputter {
      * a DOM implementation to use via JAXP, and if JAXP does not exist or
      * there's a problem, will fall back to the default parser.
      */
+    @SideEffectFree
     public DOMOutputter() {
         // nothing
     }
@@ -103,6 +107,7 @@ public class DOMOutputter {
      * @param adapterClass <code>String</code> name of class
      *                     to use for DOM output
      */
+    @SideEffectFree
     public DOMOutputter(String adapterClass) {
         this.adapterClass = adapterClass;
     }
@@ -116,6 +121,7 @@ public class DOMOutputter {
      * @param document <code>Document</code> to output.
      * @return an <code>org.w3c.dom.Document</code> version
      */
+    @Impure
     public org.w3c.dom.Document output(Document document)
                                        throws JDOMException {
         NamespaceStack namespaces = new NamespaceStack();
@@ -178,6 +184,7 @@ public class DOMOutputter {
         return domDoc;
     }
 
+    @Impure
     private org.w3c.dom.Document createDOMDocument(DocType dt)
                                        throws JDOMException {
         if (adapterClass != null) {
@@ -240,6 +247,7 @@ public class DOMOutputter {
         
     }
 
+    @Impure
     private org.w3c.dom.Element output(Element element,
                                          org.w3c.dom.Document domDoc,
                                          NamespaceStack namespaces)
@@ -385,6 +393,7 @@ public class DOMOutputter {
         }
     }
 
+    @Impure
     private org.w3c.dom.Attr output(Attribute attribute,
                                       org.w3c.dom.Document domDoc)
                                       throws JDOMException {
@@ -412,6 +421,8 @@ public class DOMOutputter {
      *
      * @param ns <code>Namespace</code> to add definition of
      */
+    @Pure
+    @Impure
     private static String getXmlnsTagFor(Namespace ns) {
         String attrName = "xmlns";
         if (!ns.getPrefix().equals("")) {

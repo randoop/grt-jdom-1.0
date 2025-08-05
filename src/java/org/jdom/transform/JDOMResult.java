@@ -56,6 +56,9 @@
 
 package org.jdom.transform;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.*;
 
 import javax.xml.transform.sax.*;
@@ -140,6 +143,7 @@ public class JDOMResult extends SAXResult {
   /**
    * Public default constructor.
    */
+  @Impure
   public JDOMResult() {
     // Allocate custom builder object...
     DocumentBuilder builder = new DocumentBuilder();
@@ -165,6 +169,7 @@ public class JDOMResult extends SAXResult {
    *
    * @see    #getResult
    */
+  @Impure
   public void setResult(List result) {
     this.result  = result;
     this.queried = false;
@@ -182,6 +187,7 @@ public class JDOMResult extends SAXResult {
    * @return the transformation result as a (possibly empty) list of
    *         JDOM nodes (Elements, Texts, Comments, PIs...).
    */
+  @Impure
   public List getResult() {
     List nodes = Collections.EMPTY_LIST;
 
@@ -224,6 +230,7 @@ public class JDOMResult extends SAXResult {
    * @see    #setResult
    * @see    #getDocument
    */
+  @Impure
   public void setDocument(Document document) {
     this.result  = document;
     this.queried = false;
@@ -249,6 +256,7 @@ public class JDOMResult extends SAXResult {
    *
    * @see    #getResult
    */
+  @Impure
   public Document getDocument() {
     Document doc = null;
 
@@ -292,6 +300,7 @@ public class JDOMResult extends SAXResult {
    *
    * @see    #getFactory
    */
+  @Impure
   public void setFactory(JDOMFactory factory) {
     this.factory = factory;
   }
@@ -306,6 +315,7 @@ public class JDOMResult extends SAXResult {
    *
    * @see    #setFactory
    */
+  @Pure
   public JDOMFactory getFactory() {
     return this.factory;
   }
@@ -314,6 +324,7 @@ public class JDOMResult extends SAXResult {
    * Checks whether a transformation result has been set and, if not,
    * retrieves the result tree being built by the document builder.
    */
+  @Impure
   private void retrieveResult() {
     if (result == null) {
       this.setResult(((DocumentBuilder)this.getHandler()).getResult());
@@ -329,6 +340,7 @@ public class JDOMResult extends SAXResult {
    *
    * @param handler Must be a non-null ContentHandler reference.
    */
+  @SideEffectFree
   public void setHandler(ContentHandler handler) { }
 
   /**
@@ -341,6 +353,7 @@ public class JDOMResult extends SAXResult {
    * @param handler A non-null LexicalHandler for
    *                handling lexical parse events.
    */
+  @SideEffectFree
   public void setLexicalHandler(LexicalHandler handler) { }
 
 
@@ -358,6 +371,7 @@ public class JDOMResult extends SAXResult {
     /**
      * Public constructor.
      */
+    @Impure
     public FragmentHandler(JDOMFactory factory) {
       super(factory);
 
@@ -373,6 +387,7 @@ public class JDOMResult extends SAXResult {
      * @return the transformation result as a (possibly empty) list of
      *         JDOM nodes (Elements, Texts, Comments, PIs...).
      */
+    @Impure
     public List getResult() {
       // Flush remaining text content in case the last text segment is
       // outside an element.
@@ -391,6 +406,7 @@ public class JDOMResult extends SAXResult {
      * @return a (possibly empty) list of JDOM nodes, detached from
      *         their parent.
      */
+    @Impure
     private List getDetachedContent(Element elt) {
       List content = elt.getContent();
       List nodes   = new ArrayList(content.size());
@@ -424,6 +440,7 @@ public class JDOMResult extends SAXResult {
     /**
      * Public default constructor.
      */
+    @Impure
     public DocumentBuilder() { }
 
     /**
@@ -434,6 +451,7 @@ public class JDOMResult extends SAXResult {
      *         <code>null</code> if no new transformation occurred
      *         since the result of the previous one was returned.
      */
+    @Impure
     public List getResult() {
       List result = null;
 
@@ -450,6 +468,7 @@ public class JDOMResult extends SAXResult {
       return result;
     }
 
+    @Impure
     private void ensureInitialization() throws SAXException {
       // Trigger document initialization if XSLT processor failed to
       // fire the startDocument event.
@@ -472,6 +491,7 @@ public class JDOMResult extends SAXResult {
      * @throws SAXException   if any error occurred while creating
      *                        the document builder.
      */
+    @Impure
     public void startDocument() throws SAXException {
       this.startDocumentReceived = true;
 
@@ -512,6 +532,7 @@ public class JDOMResult extends SAXResult {
      * @throws SAXException   if any error occurred while creating
      *                        the document builder.
      */
+    @Impure
     public void startElement(String nsURI, String localName, String qName,
                                            Attributes atts) throws SAXException
     {
@@ -523,6 +544,7 @@ public class JDOMResult extends SAXResult {
      * <i>[SAX ContentHandler interface support]</i> Begins the
      * scope of a prefix-URI Namespace mapping.
      */
+    @Impure
     public void startPrefixMapping(String prefix, String uri)
                                                         throws SAXException {
       this.ensureInitialization();
@@ -533,6 +555,7 @@ public class JDOMResult extends SAXResult {
      * <i>[SAX ContentHandler interface support]</i> Receives
      * notification of character data.
      */
+    @Impure
     public void characters(char ch[], int start, int length)
                                                         throws SAXException {
       this.ensureInitialization();
@@ -543,6 +566,7 @@ public class JDOMResult extends SAXResult {
      * <i>[SAX ContentHandler interface support]</i> Receives
      * notification of ignorable whitespace in element content.
      */
+    @Impure
     public void ignorableWhitespace(char ch[], int start, int length)
                                                         throws SAXException {
       this.ensureInitialization();
@@ -553,6 +577,7 @@ public class JDOMResult extends SAXResult {
      * <i>[SAX ContentHandler interface support]</i> Receives
      * notification of a processing instruction.
      */
+    @Impure
     public void processingInstruction(String target, String data)
                                                         throws SAXException {
       this.ensureInitialization();
@@ -563,6 +588,7 @@ public class JDOMResult extends SAXResult {
      * <i>[SAX ContentHandler interface support]</i> Receives
      * notification of a skipped entity.
      */
+    @Impure
     public void skippedEntity(String name) throws SAXException {
       this.ensureInitialization();
       super.skippedEntity(name);
@@ -586,6 +612,7 @@ public class JDOMResult extends SAXResult {
      *
      * @throws SAXException   The application may raise an exception.
      */
+    @Impure
     public void startDTD(String name, String publicId, String systemId)
                                         throws SAXException {
       this.ensureInitialization();
@@ -598,6 +625,7 @@ public class JDOMResult extends SAXResult {
      *
      * @throws SAXException   The application may raise an exception.
      */
+    @Impure
     public void endDTD() throws SAXException {
       this.saxHandler.endDTD();
     }
@@ -612,6 +640,7 @@ public class JDOMResult extends SAXResult {
      *
      * @throws SAXException   The application may raise an exception.
      */
+    @Impure
     public void startEntity(String name) throws SAXException {
       this.ensureInitialization();
       this.saxHandler.startEntity(name);
@@ -625,6 +654,7 @@ public class JDOMResult extends SAXResult {
      *
      * @throws SAXException   The application may raise an exception.
      */
+    @Impure
     public void endEntity(String name) throws SAXException {
       this.saxHandler.endEntity(name);
     }
@@ -635,6 +665,7 @@ public class JDOMResult extends SAXResult {
      *
      * @throws SAXException   The application may raise an exception.
      */
+    @Impure
     public void startCDATA() throws SAXException {
       this.ensureInitialization();
       this.saxHandler.startCDATA();
@@ -646,6 +677,7 @@ public class JDOMResult extends SAXResult {
      *
      * @throws SAXException   The application may raise an exception.
      */
+    @Impure
     public void endCDATA() throws SAXException {
       this.saxHandler.endCDATA();
     }
@@ -660,6 +692,7 @@ public class JDOMResult extends SAXResult {
      *
      * @throws SAXException   The application may raise an exception.
      */
+    @Impure
     public void comment(char ch[], int start, int length)
                                   throws SAXException {
       this.ensureInitialization();

@@ -56,6 +56,9 @@
 
 package org.jdom.input;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.jdom.*;
 import org.jdom.Document;
 import org.jdom.Element;
@@ -91,6 +94,7 @@ public class DOMBuilder {
      * a parser via JAXP, then will try to use a set of default parsers.
      * The underlying parser will not validate.
      */
+    @SideEffectFree
     public DOMBuilder() {
     }
 
@@ -102,6 +106,7 @@ public class DOMBuilder {
      * @param adapterClass <code>String</code> name of class
      *                     to use for DOM building.
      */
+    @SideEffectFree
     public DOMBuilder(String adapterClass) {
         this.adapterClass = adapterClass;
     }
@@ -112,6 +117,7 @@ public class DOMBuilder {
      *
      * @param factory <code>JDOMFactory</code> to use
      */
+    @Impure
     public void setFactory(JDOMFactory factory) {
         this.factory = factory;
     }
@@ -120,6 +126,7 @@ public class DOMBuilder {
      * Returns the current {@link org.jdom.JDOMFactory} in use.
      * @return the factory in use
      */
+    @Pure
     public JDOMFactory getFactory() {
         return factory;
     }
@@ -130,6 +137,7 @@ public class DOMBuilder {
      * @param domDocument <code>org.w3c.dom.Document</code> object
      * @return <code>Document</code> - JDOM document object.
      */
+    @Impure
     public Document build(org.w3c.dom.Document domDocument) {
         Document doc = factory.document(null);
         buildTree(domDocument, doc, null, true);
@@ -142,6 +150,7 @@ public class DOMBuilder {
      * @param domElement <code> org.w3c.dom.Element</code> object
      * @return <code>Element</code> - JDOM Element object
      */
+    @Impure
     public org.jdom.Element build(org.w3c.dom.Element domElement) {
         Document doc = factory.document(null);
         buildTree(domElement, doc, null, true);
@@ -158,6 +167,7 @@ public class DOMBuilder {
      * @param current <code>Element</code> that is current parent.
      * @param atRoot <code>boolean</code> indicating whether at root level.
      */
+    @Impure
     private void buildTree(Node node,
                            Document doc,
                            Element current,

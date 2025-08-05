@@ -56,6 +56,9 @@
 
 package org.jdom;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.*;
 import org.jdom.filter.*;
 
@@ -96,6 +99,7 @@ public class Document implements Parent {
      * throw an IllegalStateException if this document is accessed before a
      * root element is added.  This method is most useful for build tools.
      */
+    @SideEffectFree
     public Document() {}
 
     /**
@@ -112,6 +116,7 @@ public class Document implements Parent {
      *         is already attached to a document or the given
      *         rootElement already has a parent
      */
+    @Impure
     public Document(Element rootElement, DocType docType, String baseURI) {
         if (rootElement != null) {
             setRootElement(rootElement);
@@ -136,6 +141,7 @@ public class Document implements Parent {
      *         is already attached to a document or the given
      *         rootElement already has a parent
      */
+    @Impure
     public Document(Element rootElement, DocType docType) {
         this(rootElement, docType, null);
     }
@@ -150,6 +156,7 @@ public class Document implements Parent {
      * @throws IllegalAddException if the given rootElement already has
      *         a parent.
      */
+    @Impure
     public Document(Element rootElement) {
         this(rootElement, null, null);
     }
@@ -165,14 +172,17 @@ public class Document implements Parent {
      * @throws IllegalAddException if the List contains more than
      *         one Element or objects of illegal types.
      */
+    @Impure
     public Document(List content) {
         setContent(content);
     }
 
+    @Pure
     public int getContentSize() {
         return content.size();
     }
 
+    @Pure
     public int indexOf(Content child) {
         return content.indexOf(child);
     }
@@ -201,6 +211,8 @@ public class Document implements Parent {
      * @return <code>true</code> if this document has a root element,
      *         <code>false</code> otherwise.
      */
+    @Pure
+    @Impure
     public boolean hasRootElement() {
         return (content.indexOfFirstElement() < 0) ? false : true;
     }
@@ -212,6 +224,8 @@ public class Document implements Parent {
      * @return <code>Element</code> - the document's root element
      * @throws IllegalStateException if the root element hasn't been set
      */
+    @Pure
+    @Impure
     public Element getRootElement() {
         int index = content.indexOfFirstElement();
         if (index < 0) {
@@ -230,6 +244,7 @@ public class Document implements Parent {
      * @throws IllegalAddException if the given rootElement already has
      *         a parent.
      */
+    @Impure
     public Document setRootElement(Element rootElement) {
         int index = content.indexOfFirstElement();
         if (index < 0) {
@@ -246,6 +261,7 @@ public class Document implements Parent {
      *
      * @return removed root <code>Element</code>
      */
+    @Impure
     public Element detachRootElement() {
         int index = content.indexOfFirstElement();
         if (index < 0)
@@ -260,6 +276,8 @@ public class Document implements Parent {
      *
      * @return <code>DocType</code> - the DOCTYPE declaration.
      */
+    @Pure
+    @Impure
     public DocType getDocType() {
         int index = content.indexOfDocType();
         if (index < 0) {
@@ -283,6 +301,7 @@ public class Document implements Parent {
      * @throws IllegalAddException if the given docType is
      *   already attached to a Document.
      */
+    @Impure
     public Document setDocType(DocType docType) {
         if (docType == null) {
             // Remove any existing doctype
@@ -315,6 +334,7 @@ public class Document implements Parent {
      * @return        the document on which the method was called
      * @throws IllegalAddException if the given child already has a parent.
      */
+    @Impure
     public Document addContent(Content child) {
         content.add(child);
         return this;
@@ -331,6 +351,7 @@ public class Document implements Parent {
      * @throws IllegalAddException if any item in the collection
      *         already has a parent or is of an illegal type.
      */
+    @Impure
     public Document addContent(Collection c) {
         content.addAll(c);
         return this;
@@ -346,6 +367,7 @@ public class Document implements Parent {
      *         the current number of children
      * @throws IllegalAddException if the given child already has a parent.
      */
+    @Impure
     public Document addContent(int index, Content child) {
         content.add(index, child);
         return this;
@@ -365,11 +387,13 @@ public class Document implements Parent {
      * @throws IllegalAddException if any item in the collection
      *         already has a parent or is of an illegal type.
      */
+    @Impure
     public Document addContent(int index, Collection c) {
         content.addAll(index, c);
         return this;
     }
 
+    @Impure
     public List cloneContent() {
         int size = getContentSize();
         List list = new ArrayList(size);
@@ -380,6 +404,7 @@ public class Document implements Parent {
         return list;
     }
 
+    @Pure
     public Content getContent(int index) {
         return (Content) content.get(index);
     }
@@ -403,6 +428,8 @@ public class Document implements Parent {
      * @return <code>List</code> - all Document content
      * @throws IllegalStateException if the root element hasn't been set
      */
+    @Pure
+    @Impure
     public List getContent() {
         if (!hasRootElement())
             throw new IllegalStateException("Root element not set");
@@ -422,6 +449,8 @@ public class Document implements Parent {
      * @return <code>List</code> - filtered Document content
      * @throws IllegalStateException if the root element hasn't been set
      */
+    @SideEffectFree
+    @Impure
     public List getContent(Filter filter) {
         if (!hasRootElement())
             throw new IllegalStateException("Root element not set");
@@ -433,6 +462,7 @@ public class Document implements Parent {
      *
      * @return list of the old children detached from this parent
      */
+    @Impure
     public List removeContent() {
         List old = new ArrayList(content);
         content.clear();
@@ -445,6 +475,7 @@ public class Document implements Parent {
      * @param filter filter to select which content to remove
      * @return list of the old children detached from this parent
      */
+    @Impure
     public List removeContent(Filter filter) {
         List old = new ArrayList();
         Iterator itr = content.getView(filter).iterator();
@@ -490,6 +521,7 @@ public class Document implements Parent {
      * @throws IllegalAddException if the List contains objects of
      *         illegal types or with existing parentage.
      */
+    @Impure
     public Document setContent(Collection newContent) {
         content.clearAndSet(newContent);
         return this;
@@ -504,6 +536,7 @@ public class Document implements Parent {
      *
      * @param uri the base URI of this document
      */
+    @Impure
     public final void setBaseURI(String uri) {
         this.baseURI = uri;  // XXX We don't check the URI
     }
@@ -516,6 +549,7 @@ public class Document implements Parent {
      *
      * @return the base URI of this document
      */
+    @Pure
     public final String getBaseURI() {
         return baseURI;
     }
@@ -534,6 +568,7 @@ public class Document implements Parent {
      * @throws IndexOutOfBoundsException if index is negative or greater
      *         than the current number of children.
      */
+    @Impure
     public Document setContent(int index, Content child) {
         content.set(index, child);
         return this;
@@ -555,16 +590,19 @@ public class Document implements Parent {
      * @throws IndexOutOfBoundsException if index is negative or greater
      *         than the current number of children.
      */
+    @Impure
     public Document setContent(int index, Collection collection) {
         content.remove(index);
         content.addAll(index, collection);
         return this;
     }
 
+    @Impure
     public boolean removeContent(Content child) {
         return content.remove(child);
     }
 
+    @Impure
     public Content removeContent(int index) {
         return (Content) content.remove(index);
     }
@@ -596,6 +634,7 @@ public class Document implements Parent {
      * @throws IllegalAddException if the supplied child is already attached
      *                             or not legal content for this parent
      */
+    @Impure
     public Document setContent(Content child) {
         content.clear();
         content.add(child);
@@ -612,6 +651,7 @@ public class Document implements Parent {
      * @return <code>String</code> - information about the
      *         <code>Document</code>
      */
+    @Impure
     public String toString() {
         StringBuffer stringForm = new StringBuffer()
             .append("[Document: ");
@@ -645,6 +685,7 @@ public class Document implements Parent {
      * @return <code>boolean</code> whether the <code>Document</code> is
      *         equal to the supplied <code>Object</code>
      */
+    @Pure
     public final boolean equals(Object ob) {
         return (ob == this);
     }
@@ -654,6 +695,7 @@ public class Document implements Parent {
      *
      * @return <code>int</code> hash code
      */
+    @Pure
     public final int hashCode() {
         return super.hashCode();
     }
@@ -663,6 +705,7 @@ public class Document implements Parent {
      *
      * @return <code>Object</code> clone of this <code>Document</code>
      */
+    @Impure
     public Object clone() {
         Document doc = null;
 
@@ -707,6 +750,8 @@ public class Document implements Parent {
      *
      * @return an iterator to walk descendants
      */
+    @SideEffectFree
+    @Impure
     public Iterator getDescendants() {
         return new DescendantIterator(this);
     }
@@ -720,10 +765,13 @@ public class Document implements Parent {
      * @param filter filter to select which descendants to see
      * @return an iterator to walk descendants within a filter
      */
+    @SideEffectFree
+    @Impure
     public Iterator getDescendants(Filter filter) {
         return new FilterIterator(new DescendantIterator(this), filter);
     }
 
+    @Pure
     public Parent getParent() {
         return null;  // documents never have parents
     }
@@ -733,6 +781,7 @@ public class Document implements Parent {
     /**
      * @see org.jdom.Parent#getDocument()
      */
+    @Pure
     public Document getDocument() {
         return this;
     }
@@ -745,6 +794,7 @@ public class Document implements Parent {
      * @param id     the id of the stored object
      * @param value  the object to store
      */
+    @Impure
     public void setProperty(String id, Object value) {
         if (propertyMap == null) {
             propertyMap = new HashMap();
@@ -760,6 +810,7 @@ public class Document implements Parent {
      * @param id   the id of the stored object to return
      * @return     the object associated with the given id
      */
+    @Pure
     public Object getProperty(String id) {
         if (propertyMap == null) return null;
         return propertyMap.get(id);

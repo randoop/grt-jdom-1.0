@@ -56,6 +56,9 @@
 
 package org.jdom.input;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.*;
 import java.lang.reflect.*;
 import java.net.*;
@@ -145,6 +148,8 @@ public class SAXBuilder {
      * a parser via JAXP, then will try to use a set of default
      * SAX Drivers. The underlying parser will not validate.
      */
+    @SideEffectFree
+    @Impure
     public SAXBuilder() {
         this(false);
     }
@@ -158,6 +163,7 @@ public class SAXBuilder {
      * @param validate <code>boolean</code> indicating if
      *                 validation should occur.
      */
+    @SideEffectFree
     public SAXBuilder(boolean validate) {
         this.validate = validate;
     }
@@ -169,6 +175,8 @@ public class SAXBuilder {
      * @param saxDriverClass <code>String</code> name of SAX Driver
      *                       to use for parsing.
      */
+    @SideEffectFree
+    @Impure
     public SAXBuilder(String saxDriverClass) {
         this(saxDriverClass, false);
     }
@@ -183,6 +191,7 @@ public class SAXBuilder {
      * @param validate <code>boolean</code> indicating if
      *                 validation should occur.
      */
+    @SideEffectFree
     public SAXBuilder(String saxDriverClass, boolean validate) {
         this.saxDriverClass = saxDriverClass;
         this.validate = validate;
@@ -193,6 +202,7 @@ public class SAXBuilder {
      *
      * @return the driver class assigned in the constructor
      */
+    @Pure
     public String getDriverClass() {
         return saxDriverClass;
     }
@@ -201,6 +211,7 @@ public class SAXBuilder {
      * Returns the current {@link org.jdom.JDOMFactory} in use.
      * @return the factory in use
      */
+    @Pure
     public JDOMFactory getFactory() {
         return factory;
     }
@@ -211,6 +222,7 @@ public class SAXBuilder {
      *
      * @param factory <code>JDOMFactory</code> to use
      */
+    @Impure
     public void setFactory(JDOMFactory factory) {
         this.factory = factory;
     }
@@ -220,6 +232,7 @@ public class SAXBuilder {
      *
      * @return whether validation is to be performed during the build
      */
+    @Pure
     public boolean getValidation() {
         return validate;
     }
@@ -230,6 +243,7 @@ public class SAXBuilder {
      * @param validate <code>boolean</code> indicating whether validation
      * should occur.
      */
+    @Impure
     public void setValidation(boolean validate) {
         this.validate = validate;
     }
@@ -238,6 +252,7 @@ public class SAXBuilder {
      * Returns the {@link ErrorHandler} assigned, or null if none.
      * @return the ErrorHandler assigned, or null if none
      */
+    @Pure
     public ErrorHandler getErrorHandler() {
         return saxErrorHandler;
     }
@@ -247,6 +262,7 @@ public class SAXBuilder {
      *
      * @param errorHandler <code>ErrorHandler</code>
      */
+    @Impure
     public void setErrorHandler(ErrorHandler errorHandler) {
         saxErrorHandler = errorHandler;
     }
@@ -256,6 +272,7 @@ public class SAXBuilder {
      *
      * @return the EntityResolver assigned
      */
+    @Pure
     public EntityResolver getEntityResolver() {
         return saxEntityResolver;
     }
@@ -265,6 +282,7 @@ public class SAXBuilder {
      *
      * @param entityResolver <code>EntityResolver</code>
      */
+    @Impure
     public void setEntityResolver(EntityResolver entityResolver) {
         saxEntityResolver = entityResolver;
     }
@@ -274,6 +292,7 @@ public class SAXBuilder {
      *
      * @return the DTDHandler assigned
      */
+    @Pure
     public DTDHandler getDTDHandler() {
         return saxDTDHandler;
     }
@@ -283,6 +302,7 @@ public class SAXBuilder {
      *
      * @param dtdHandler <code>DTDHandler</code>
      */
+    @Impure
     public void setDTDHandler(DTDHandler dtdHandler) {
         saxDTDHandler = dtdHandler;
     }
@@ -292,6 +312,7 @@ public class SAXBuilder {
      *
      * @return the XMLFilter used during parsing
      */
+    @Pure
     public XMLFilter getXMLFilter() {
         return saxXMLFilter;
     }
@@ -301,6 +322,7 @@ public class SAXBuilder {
      *
      * @param xmlFilter the filter to use
      */
+    @Impure
     public void setXMLFilter(XMLFilter xmlFilter) {
         saxXMLFilter = xmlFilter;
     }
@@ -312,6 +334,7 @@ public class SAXBuilder {
      * @return whether element content whitespace is to be ignored during the
      * build
      */
+    @Pure
     public boolean getIgnoringElementContentWhitespace() {
         return ignoringWhite;
     }
@@ -327,6 +350,7 @@ public class SAXBuilder {
      *
      * @param ignoringWhite Whether to ignore ignorable whitespace
      */
+    @Impure
     public void setIgnoringElementContentWhitespace(boolean ignoringWhite) {
         this.ignoringWhite = ignoringWhite;
     }
@@ -338,6 +362,7 @@ public class SAXBuilder {
      * @return whether the contained SAX parser instance is reused across
      * multiple parses
      */
+    @Pure
     public boolean getReuseParser() {
         return reuseParser;
     }
@@ -354,6 +379,7 @@ public class SAXBuilder {
      *
      * @param reuseParser Whether to reuse the SAX parser.
      */
+    @Impure
     public void setReuseParser(boolean reuseParser) {
         this.reuseParser = reuseParser;
         this.saxParser   = null;
@@ -374,6 +400,7 @@ public class SAXBuilder {
      * @param name The feature name, which is a fully-qualified URI.
      * @param value The requested state of the feature (true or false).
      */
+    @Impure
     public void setFeature(String name, boolean value) {
         // Save the specified feature for later.
         features.put(name, new Boolean(value));
@@ -394,6 +421,7 @@ public class SAXBuilder {
      * @param name The property name, which is a fully-qualified URI.
      * @param value The requested value for the property.
      */
+    @Impure
     public void setProperty(String name, Object value) {
         // Save the specified property for later.
         properties.put(name, value);
@@ -409,6 +437,7 @@ public class SAXBuilder {
      * @throws IOException when an I/O error prevents a document
      *         from being fully parsed
      */
+    @Impure
     public Document build(InputSource in)
      throws JDOMException, IOException {
         SAXHandler contentHandler = null;
@@ -486,6 +515,7 @@ public class SAXBuilder {
      *
      * @return <code>SAXHandler</code> - resultant SAXHandler object.
      */
+    @Impure
     protected SAXHandler createContentHandler() {
         SAXHandler contentHandler = new SAXHandler(factory);
         return contentHandler;
@@ -499,6 +529,7 @@ public class SAXBuilder {
      * setIgnoringElementContentWhitespace().
      * </p>
      */
+    @Impure
     protected void configureContentHandler(SAXHandler contentHandler) {
         // Setup pass through behavior
         contentHandler.setExpandEntities(expand);
@@ -517,6 +548,7 @@ public class SAXBuilder {
      *
      * @return <code>XMLReader</code> - resultant XMLReader object.
      */
+    @Impure
     protected XMLReader createParser() throws JDOMException {
         XMLReader parser = null;
         if (saxDriverClass != null) {
@@ -597,6 +629,7 @@ public class SAXBuilder {
      *  behavior at your own risk.
      * </p>
      */
+    @Impure
     protected void configureParser(XMLReader parser, SAXHandler contentHandler)
         throws JDOMException {
 
@@ -660,6 +693,7 @@ public class SAXBuilder {
         }
     }
 
+    @Impure
     private void setFeaturesAndProperties(XMLReader parser,
                                           boolean coreFeatures)
                                                         throws JDOMException {
@@ -721,6 +755,7 @@ public class SAXBuilder {
      * Tries to set a feature on the parser. If the feature cannot be set,
      * throws a JDOMException describing the problem.
      */
+    @Impure
     private void internalSetFeature(XMLReader parser, String feature,
                     boolean value, String displayName) throws JDOMException {
         try {
@@ -740,6 +775,7 @@ public class SAXBuilder {
      * throws a JDOMException describing the problem.
      * </p>
      */
+    @Impure
     private void internalSetProperty(XMLReader parser, String property,
                     Object value, String displayName) throws JDOMException {
         try {
@@ -765,6 +801,7 @@ public class SAXBuilder {
      * @throws IOException when an I/O error prevents a document
      *         from being fully parsed.
      */
+    @Impure
     public Document build(InputStream in)
      throws JDOMException, IOException {
         return build(new InputSource(in));
@@ -782,6 +819,7 @@ public class SAXBuilder {
      * @throws IOException when an I/O error prevents a document
      *         from being fully parsed
      */
+    @Impure
     public Document build(File file)
         throws JDOMException, IOException {
         try {
@@ -804,6 +842,7 @@ public class SAXBuilder {
      * @throws IOException when an I/O error prevents a document
      *         from being fully parsed.
      */
+    @Impure
     public Document build(URL url)
         throws JDOMException, IOException {
         String systemID = url.toExternalForm();
@@ -823,6 +862,7 @@ public class SAXBuilder {
      * @throws IOException when an I/O error prevents a document
      *         from being fully parsed
      */
+    @Impure
     public Document build(InputStream in, String systemId)
         throws JDOMException, IOException {
 
@@ -846,6 +886,7 @@ public class SAXBuilder {
      * @throws IOException when an I/O error prevents a document
      *         from being fully parsed
      */
+    @Impure
     public Document build(Reader characterStream)
         throws JDOMException, IOException {
         return build(new InputSource(characterStream));
@@ -867,6 +908,7 @@ public class SAXBuilder {
      * @throws IOException when an I/O error prevents a document
      *         from being fully parsed
      */
+    @Impure
     public Document build(Reader characterStream, String systemId)
         throws JDOMException, IOException {
 
@@ -886,6 +928,7 @@ public class SAXBuilder {
      * @throws IOException when an I/O error prevents a document
      *         from being fully parsed
      */
+    @Impure
     public Document build(String systemId)
         throws JDOMException, IOException {
         return build(new InputSource(systemId));
@@ -920,6 +963,7 @@ public class SAXBuilder {
      * @return URL form of the file, with special characters handled
      * @throws MalformedURLException if there's a problem constructing a URL
      */
+    @Impure
     private static URL fileToURL(File file) throws MalformedURLException {
         StringBuffer buffer = new StringBuffer();
         String path = file.getAbsolutePath();
@@ -977,6 +1021,7 @@ public class SAXBuilder {
      *
      * @return whether entities are being expanded
      */
+    @Pure
     public boolean getExpandEntities() {
         return expand;
     }
@@ -1004,6 +1049,7 @@ public class SAXBuilder {
      * @param expand <code>boolean</code> indicating whether entity expansion
      * should occur.
      */
+    @Impure
     public void setExpandEntities(boolean expand) {
         this.expand = expand;
     }

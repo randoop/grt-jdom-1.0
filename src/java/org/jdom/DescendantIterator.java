@@ -56,6 +56,9 @@
 
 package org.jdom;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.*;
 import org.jdom.Content;
 import org.jdom.Element;
@@ -83,6 +86,8 @@ class DescendantIterator implements Iterator {
      *
      * @param parent document or element whose descendants will be iterated
      */
+    @SideEffectFree
+    @Impure
     DescendantIterator(Parent parent) {
         if (parent == null) {
             throw new IllegalArgumentException("parent parameter was null");
@@ -95,6 +100,8 @@ class DescendantIterator implements Iterator {
      *
      * @return true is the iterator has more descendants
      */
+    @Pure
+    @Impure
     public boolean hasNext() {
         if (iterator != null && iterator.hasNext()) return true;
         if (nextIterator != null && nextIterator.hasNext()) return true;
@@ -107,6 +114,7 @@ class DescendantIterator implements Iterator {
      *
      * @return the next descendant
      */
+    @Impure
     public Object next() {
         if (!hasNext()) {
             throw new NoSuchElementException();
@@ -144,10 +152,12 @@ class DescendantIterator implements Iterator {
      * iteration and all children, siblings, and any node following the
      * removed node (in document order) will be visited.
      */
+    @Impure
     public void remove() {
         iterator.remove();
     }
 
+    @Impure
     private Iterator pop() {
         int stackSize = stack.size();
         if (stackSize == 0) {
@@ -156,10 +166,12 @@ class DescendantIterator implements Iterator {
         return (Iterator) stack.remove(stackSize - 1);
     }
 
+    @Impure
     private void push(Iterator itr) {
         stack.add(itr);
     }
 
+    @Pure
     private boolean stackHasAnyNext() {
         int size = stack.size();
         for (int i = 0; i < size; i++) {

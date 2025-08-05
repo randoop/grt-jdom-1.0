@@ -55,6 +55,9 @@
  */
 
 package org.jdom;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 
 /**
  * An XML comment. Methods allow the user to get and set the text of the
@@ -75,6 +78,8 @@ public class Comment extends Content {
     /**
      * Default, no-args constructor for implementations to use if needed.
      */
+    @SideEffectFree
+    @Impure
     protected Comment() {}
 
     /**
@@ -82,6 +87,7 @@ public class Comment extends Content {
      *
      * @param text <code>String</code> content of comment.
      */
+    @Impure
     public Comment(String text) {
         setText(text);
     }
@@ -93,6 +99,7 @@ public class Comment extends Content {
      *
      * @return the text of this comment
      */
+    @Pure
     public String getValue() {
         return text;
     }
@@ -102,6 +109,7 @@ public class Comment extends Content {
      *
      * @return <code>String</code> - text of comment.
      */
+    @Pure
     public String getText() {
         return text;
     }
@@ -114,6 +122,7 @@ public class Comment extends Content {
      * @throws IllegalDataException if the given text is illegal for a
      *         Comment.
      */
+    @Impure
     public Comment setText(String text) {
         String reason;
         if ((reason = Verifier.checkCommentData(text)) != null) {
@@ -134,6 +143,7 @@ public class Comment extends Content {
      * @return <code>String</code> - information about the
      *         <code>Attribute</code>
      */
+    @Impure
     public String toString() {
         return new StringBuffer()
             .append("[Comment: ")

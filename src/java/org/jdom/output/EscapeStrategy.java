@@ -55,6 +55,7 @@
  */
 
 package org.jdom.output;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * Logic to determine which characters should be formatted as character
@@ -71,6 +72,7 @@ public interface EscapeStrategy {
      * Test whether the supplied character should be formatted literally
      * or as a character entity.
      */
+    @Impure
     public boolean shouldEscape(char ch);
 }
 

@@ -55,6 +55,8 @@
  */
 
 package org.jdom;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * An XML CDATA section. Represents character-based content within an XML
@@ -79,6 +81,8 @@ public class CDATA extends Text {
      * classes. It allows subclassers to get a raw instance with no
      * initialization.
      */
+    @SideEffectFree
+    @Impure
     protected CDATA() { }
 
     /**
@@ -91,6 +95,7 @@ public class CDATA extends Text {
      *          by {@link org.jdom.Verifier#checkCharacterData})
      *         or the CDATA end delimiter <code>]]&gt;</code>.
      */
+    @Impure
     public CDATA(String str) {
         setText(str);
     }
@@ -105,6 +110,7 @@ public class CDATA extends Text {
      *          by {@link org.jdom.Verifier#checkCharacterData})
      *         or the CDATA end delimiter <code>]]&gt;</code>.
      */
+    @Impure
     public Text setText(String str) {
         // Overrides Text.setText() because this needs to check CDATA
         // rules are enforced.  We could have a separate Verifier check
@@ -134,6 +140,7 @@ public class CDATA extends Text {
      *          by {@link org.jdom.Verifier#checkCharacterData})
      *         or the CDATA end delimiter <code>]]&gt;</code>.
      */
+    @Impure
     public void append(String str) {
         // Overrides Text.setText() because this needs to check CDATA
         // rules are enforced.  We could have a separate Verifier check
@@ -163,6 +170,7 @@ public class CDATA extends Text {
      *
      * @return <code>String</code> - information about this node.
      */
+    @Impure
     public String toString() {
         return new StringBuffer(64)
             .append("[CDATA: ")

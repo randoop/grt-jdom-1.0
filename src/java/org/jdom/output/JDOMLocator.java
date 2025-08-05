@@ -56,6 +56,8 @@
 
 package org.jdom.output;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.xml.sax.*;
 import org.xml.sax.helpers.*;
 
@@ -78,6 +80,7 @@ public class JDOMLocator extends LocatorImpl {
     /**
      * Default no-arg constructor.
      */
+    @Impure
     JDOMLocator() {                             // package protected
         super();
     }
@@ -88,6 +91,7 @@ public class JDOMLocator extends LocatorImpl {
      * @param locator <code>Locator</code> to copy location
      *                information from.
      */
+    @Impure
     JDOMLocator(Locator locator) {              // package protected
         super(locator);
 
@@ -101,6 +105,7 @@ public class JDOMLocator extends LocatorImpl {
      *
      * @return the JDOM node being processed by SAXOutputter.
      */
+    @Pure
     public Object getNode() {
         return this.node;
     }
@@ -111,6 +116,7 @@ public class JDOMLocator extends LocatorImpl {
      * @param node <code>Object</code> node currently processed
      *             by SAXOutputter.
      */
+    @Impure
     void setNode(Object node) {                 // package protected
         this.node = node;
     }

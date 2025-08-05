@@ -55,6 +55,9 @@
  */
 
 package org.jdom;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 
 /**
  * An XML entity reference. Methods allow the user to manage its name, public
@@ -82,6 +85,8 @@ public class EntityRef extends Content {
     /**
      * Default, no-args constructor for implementations to use if needed.
      */
+    @SideEffectFree
+    @Impure
     protected EntityRef() {}
 
     /**
@@ -91,6 +96,7 @@ public class EntityRef extends Content {
      * @throws IllegalNameException if the given name is not a legal
      *         XML name.
      */
+    @Impure
     public EntityRef(String name) {
         this(name, null, null);
     }
@@ -106,6 +112,7 @@ public class EntityRef extends Content {
      * @throws IllegalDataException if the given system ID is not a legal
      *         system literal.
      */
+    @Impure
     public EntityRef(String name, String systemID) {
         this(name, null, systemID);
     }
@@ -123,6 +130,7 @@ public class EntityRef extends Content {
      * @throws IllegalNameException if the given name is not a legal
      *         XML name.
      */
+    @Impure
     public EntityRef(String name, String publicID, String systemID) {
         setName(name);
         setPublicID(publicID);
@@ -134,6 +142,7 @@ public class EntityRef extends Content {
      *
      * @return <code>String</code> - entity name.
      */
+    @Pure
     public String getName() {
         return name;
     }
@@ -143,6 +152,7 @@ public class EntityRef extends Content {
      * 1.0 string value.
      * @return the empty string
      */
+    @Pure
     public String getValue() {
         return "";  // entity references don't have XPath string values
     }
@@ -153,6 +163,7 @@ public class EntityRef extends Content {
      *
      * @return public ID of this <code>EntityRef</code>
      */
+    @Pure
     public String getPublicID() {
         return publicID;
     }
@@ -163,6 +174,7 @@ public class EntityRef extends Content {
      *
      * @return system ID of this <code>EntityRef</code>
      */
+    @Pure
     public String getSystemID() {
         return systemID;
     }
@@ -175,6 +187,7 @@ public class EntityRef extends Content {
      * @throws IllegalNameException if the given name is not a legal
      *         XML name.
      */
+    @Impure
     public EntityRef setName(String name) {
         // This can contain a colon so we use checkXMLName()
         // instead of checkElementName()
@@ -194,6 +207,7 @@ public class EntityRef extends Content {
      * @throws IllegalDataException if the given public ID is not a legal
      *         public ID.
      */
+    @Impure
     public EntityRef setPublicID(String publicID) {
         String reason = Verifier.checkPublicID(publicID);
         if (reason != null) {
@@ -211,6 +225,7 @@ public class EntityRef extends Content {
      *         system literal.
      * @return this <code>EntityRef</code> modified.
      */
+    @Impure
     public EntityRef setSystemID(String systemID) {
         String reason = Verifier.checkSystemLiteral(systemID);
         if (reason != null) {
@@ -227,6 +242,7 @@ public class EntityRef extends Content {
      * @return <code>String</code> - information about the
      *         <code>EntityRef</code>
      */
+    @Impure
     public String toString() {
         return new StringBuffer()
             .append("[EntityRef: ")

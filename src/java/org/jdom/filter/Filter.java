@@ -55,6 +55,7 @@
  */
 
 package org.jdom.filter;
+import org.checkerframework.dataflow.qual.Impure;
 
 
 /**
@@ -72,5 +73,6 @@ public interface Filter extends java.io.Serializable {
      * @return <code>true</code> if the object matches a predfined 
      *           set of rules.
      */
+    @Impure
     public boolean matches(Object obj);
 }

@@ -56,6 +56,10 @@
 
 package org.jdom.output;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Deterministic;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.*;
 import java.lang.reflect.*;
 import java.util.*;
@@ -187,6 +191,7 @@ public class SAXOutputter {
      * registered handler.  The application is then responsible for
      * registering them using the <code>setXxxHandler()</code> methods.
      */
+    @SideEffectFree
     public SAXOutputter() {
     }
 
@@ -197,6 +202,8 @@ public class SAXOutputter {
      * @param contentHandler contains <code>ContentHandler</code>
      * callback methods
      */
+    @SideEffectFree
+    @Impure
     public SAXOutputter(ContentHandler contentHandler) {
         this(contentHandler, null, null, null, null);
     }
@@ -213,6 +220,8 @@ public class SAXOutputter {
      * @param entityResolver contains <code>EntityResolver</code>
      * callback methods
      */
+    @SideEffectFree
+    @Impure
     public SAXOutputter(ContentHandler contentHandler,
                         ErrorHandler   errorHandler,
                         DTDHandler     dtdHandler,
@@ -233,6 +242,7 @@ public class SAXOutputter {
      * callback methods
      * @param lexicalHandler contains <code>LexicalHandler</code> callbacks.
      */
+    @SideEffectFree
     public SAXOutputter(ContentHandler contentHandler,
                         ErrorHandler   errorHandler,
                         DTDHandler     dtdHandler,
@@ -251,6 +261,7 @@ public class SAXOutputter {
      * @param contentHandler contains <code>ContentHandler</code>
      * callback methods.
      */
+    @Impure
     public void setContentHandler(ContentHandler contentHandler) {
         this.contentHandler = contentHandler;
     }
@@ -261,6 +272,7 @@ public class SAXOutputter {
      * @return the current <code>ContentHandler</code> or
      * <code>null</code> if none was registered.
      */
+    @Pure
     public ContentHandler getContentHandler() {
         return this.contentHandler;
     }
@@ -270,6 +282,7 @@ public class SAXOutputter {
      *
      * @param errorHandler contains <code>ErrorHandler</code> callback methods.
      */
+    @Impure
     public void setErrorHandler(ErrorHandler errorHandler) {
         this.errorHandler = errorHandler;
     }
@@ -280,6 +293,7 @@ public class SAXOutputter {
      * @return the current <code>ErrorHandler</code> or
      * <code>null</code> if none was registered.
      */
+    @Pure
     public ErrorHandler getErrorHandler() {
         return this.errorHandler;
     }
@@ -289,6 +303,7 @@ public class SAXOutputter {
      *
      * @param dtdHandler contains <code>DTDHandler</code> callback methods.
      */
+    @Impure
     public void setDTDHandler(DTDHandler dtdHandler) {
         this.dtdHandler = dtdHandler;
     }
@@ -299,6 +314,7 @@ public class SAXOutputter {
      * @return the current <code>DTDHandler</code> or
      * <code>null</code> if none was registered.
      */
+    @Pure
     public DTDHandler getDTDHandler() {
         return this.dtdHandler;
     }
@@ -308,6 +324,7 @@ public class SAXOutputter {
      *
      * @param entityResolver contains EntityResolver callback methods.
      */
+    @Impure
     public void setEntityResolver(EntityResolver entityResolver) {
         this.entityResolver = entityResolver;
     }
@@ -318,6 +335,7 @@ public class SAXOutputter {
      * @return the current <code>EntityResolver</code> or
      * <code>null</code> if none was registered.
      */
+    @Pure
     public EntityResolver getEntityResolver() {
         return this.entityResolver;
     }
@@ -327,6 +345,7 @@ public class SAXOutputter {
      *
      * @param lexicalHandler contains lexical callback methods.
      */
+    @Impure
     public void setLexicalHandler(LexicalHandler lexicalHandler) {
         this.lexicalHandler = lexicalHandler;
     }
@@ -337,6 +356,7 @@ public class SAXOutputter {
      * @return the current <code>LexicalHandler</code> or
      * <code>null</code> if none was registered.
      */
+    @Pure
     public LexicalHandler getLexicalHandler() {
         return this.lexicalHandler;
     }
@@ -346,6 +366,7 @@ public class SAXOutputter {
      *
      * @param declHandler contains declaration callback methods.
      */
+    @Impure
     public void setDeclHandler(DeclHandler declHandler) {
         this.declHandler = declHandler;
     }
@@ -356,6 +377,7 @@ public class SAXOutputter {
      * @return the current <code>DeclHandler</code> or
      * <code>null</code> if none was registered.
      */
+    @Pure
     public DeclHandler getDeclHandler() {
         return this.declHandler;
     }
@@ -367,6 +389,7 @@ public class SAXOutputter {
      * @return whether attribute namespace declarations shall be reported as
      * "xmlns" attributes.
      */
+    @Pure
     public boolean getReportNamespaceDeclarations() {
         return declareNamespaces;
     }
@@ -379,6 +402,7 @@ public class SAXOutputter {
      * @param declareNamespaces whether attribute namespace declarations
      * shall be reported as "xmlns" attributes.
      */
+    @Impure
     public void setReportNamespaceDeclarations(boolean declareNamespaces) {
         this.declareNamespaces = declareNamespaces;
     }
@@ -388,6 +412,7 @@ public class SAXOutputter {
      *
      * @return whether DTD events will be reported
      */
+    @Pure
     public boolean getReportDTDEvents() {
         return reportDtdEvents;
     }
@@ -399,6 +424,7 @@ public class SAXOutputter {
      *
      * @param reportDtdEvents whether to notify DTD events.
      */
+    @Impure
     public void setReportDTDEvents(boolean reportDtdEvents) {
         this.reportDtdEvents = reportDtdEvents;
     }
@@ -441,6 +467,7 @@ public class SAXOutputter {
      * @throws SAXNotSupportedException  when SAXOutputter recognizes
      *         the feature name but cannot set the requested value.
      */
+    @Impure
     public void setFeature(String name, boolean value)
                 throws SAXNotRecognizedException, SAXNotSupportedException {
         if (NS_PREFIXES_SAX_FEATURE.equals(name)) {
@@ -481,6 +508,7 @@ public class SAXOutputter {
      * @throws SAXNotSupportedException  when SAXOutputter recognizes
      *         the feature name but determine its value at this time.
      */
+    @Deterministic
     public boolean getFeature(String name)
                 throws SAXNotRecognizedException, SAXNotSupportedException {
         if (NS_PREFIXES_SAX_FEATURE.equals(name)) {
@@ -536,6 +564,7 @@ public class SAXOutputter {
      * @throws SAXNotSupportedException  when SAXOutputter recognizes the
      *         property name but cannot set the requested value.
      */
+    @Impure
     public void setProperty(String name, Object value)
                 throws SAXNotRecognizedException, SAXNotSupportedException {
         if ((LEXICAL_HANDLER_SAX_PROPERTY.equals(name)) ||
@@ -565,6 +594,8 @@ public class SAXOutputter {
      * @throws SAXNotSupportedException  when SAXOutputter recognizes the
      *         property name but cannot determine its value at this time.
      */
+    @Deterministic
+    @Impure
     public Object getProperty(String name)
                 throws SAXNotRecognizedException, SAXNotSupportedException {
         if ((LEXICAL_HANDLER_SAX_PROPERTY.equals(name)) ||
@@ -591,6 +622,7 @@ public class SAXOutputter {
      *
      * @throws JDOMException if any error occurred.
      */
+    @Impure
     public void output(Document document) throws JDOMException {
         if (document == null) {
             return;
@@ -651,6 +683,7 @@ public class SAXOutputter {
      *
      * @see #output(org.jdom.Document)
      */
+    @Impure
     public void output(List nodes) throws JDOMException {
         if ((nodes == null) || (nodes.size() == 0)) {
             return;
@@ -677,6 +710,7 @@ public class SAXOutputter {
      *
      * @throws JDOMException if any error occurred.
      */
+    @Impure
     public void output(Element node) throws JDOMException {
         if (node == null) {
             return;
@@ -713,6 +747,7 @@ public class SAXOutputter {
      *
      * @see #outputFragment(org.jdom.Content)
      */
+    @Impure
     public void outputFragment(List nodes) throws JDOMException {
         if ((nodes == null) || (nodes.size() == 0)) {
             return;
@@ -740,6 +775,7 @@ public class SAXOutputter {
      *
      * @see #outputFragment(java.util.List)
      */
+    @Impure
     public void outputFragment(Content node) throws JDOMException {
         if (node == null) {
             return;
@@ -756,6 +792,7 @@ public class SAXOutputter {
      * @param document <code>JDOM Document</code> the DocType is to
      *                 process.
      */
+    @Impure
     private void dtdEvents(Document document) throws JDOMException {
         DocType docType = document.getDocType();
 
@@ -797,6 +834,7 @@ public class SAXOutputter {
      *
      * @param document JDOM <code>Document</code>.
      */
+    @Impure
     private void documentLocator(Document document) {
         locator = new JDOMLocator();
         String publicID = null;
@@ -823,6 +861,7 @@ public class SAXOutputter {
      * all handlers to be invoked (setDocumentLocator is always first).
      * </p>
      */
+    @Impure
     private void startDocument() throws JDOMException {
         try {
             contentHandler.startDocument();
@@ -838,6 +877,7 @@ public class SAXOutputter {
      * to be invoked.
      * </p>
      */
+    @Impure
     private void endDocument() throws JDOMException {
         try {
             contentHandler.endDocument();
@@ -858,6 +898,7 @@ public class SAXOutputter {
      *
      * @param pi <code>ProcessingInstruction</code> containing target and data.
      */
+    @Impure
     private void processingInstruction(ProcessingInstruction pi)
                            throws JDOMException {
         if (pi != null) {
@@ -882,6 +923,7 @@ public class SAXOutputter {
      * @param element <code>Element</code> used in callbacks.
      * @param namespaces <code>List</code> stack of Namespaces in scope.
      */
+    @Impure
     private void element(Element element, NamespaceStack namespaces)
                            throws JDOMException {
         // used to check endPrefixMapping
@@ -919,6 +961,7 @@ public class SAXOutputter {
      * @return <code>Attributes</code> declaring the namespaces local to
      * <code>element</code> or <code>null</code>.
      */
+    @Impure
     private Attributes startPrefixMapping(Element element,
                                           NamespaceStack namespaces)
                                                    throws JDOMException {
@@ -976,6 +1019,7 @@ public class SAXOutputter {
      * @param previouslyDeclaredNamespaces number of previously declared
      * namespaces
      */
+    @Impure
     private void endPrefixMapping(NamespaceStack namespaces,
                                   int previouslyDeclaredNamespaces)
                                                 throws JDOMException {
@@ -1000,6 +1044,7 @@ public class SAXOutputter {
      * @param nsAtts <code>List</code> of namespaces to declare with
      * the element or <code>null</code>.
      */
+    @Impure
     private void startElement(Element element, Attributes nsAtts)
                       throws JDOMException {
         String namespaceURI = element.getNamespaceURI();
@@ -1037,6 +1082,7 @@ public class SAXOutputter {
      *
      * @param element <code>Element</code> used in callbacks.
      */
+    @Impure
     private void endElement(Element element) throws JDOMException {
         String namespaceURI = element.getNamespaceURI();
         String localName = element.getName();
@@ -1058,6 +1104,7 @@ public class SAXOutputter {
      * @param content element content as a <code>List</code> of nodes.
      * @param namespaces <code>List</code> stack of Namespaces in scope.
      */
+    @Impure
     private void elementContent(List content, NamespaceStack namespaces)
                       throws JDOMException {
         for (Iterator i=content.iterator(); i.hasNext(); ) {
@@ -1084,6 +1131,7 @@ public class SAXOutputter {
      * @param node a <code>Content</code> node.
      * @param namespaces <code>List</code> stack of Namespaces in scope.
      */
+    @Impure
     private void elementContent(Content node, NamespaceStack namespaces)
                       throws JDOMException {
         // update locator
@@ -1126,6 +1174,7 @@ public class SAXOutputter {
      *
      * @param cdataText all text in the CDATA section, including whitespace.
      */
+    @Impure
     private void cdata(String cdataText) throws JDOMException {
         try {
             if (lexicalHandler != null) {
@@ -1149,6 +1198,7 @@ public class SAXOutputter {
      *
      * @param elementText all text in an element, including whitespace.
      */
+    @Impure
     private void characters(String elementText) throws JDOMException {
         char[] c = elementText.toCharArray();
         try {
@@ -1166,6 +1216,7 @@ public class SAXOutputter {
      *
      * @param commentText all text in a comment, including whitespace.
      */
+    @Impure
     private void comment(String commentText) throws JDOMException {
         if (lexicalHandler != null) {
             char[] c = commentText.toCharArray();
@@ -1185,6 +1236,7 @@ public class SAXOutputter {
      *
      * @param entity <code>EntityRef</code>.
      */
+    @Impure
     private void entityRef(EntityRef entity) throws JDOMException {
         if (entity != null) {
             try {
@@ -1210,6 +1262,7 @@ public class SAXOutputter {
      *
      * @return <code>AttributeImpl</code> the updated attribute list.
      */
+    @Impure
     private AttributesImpl addNsAttribute(AttributesImpl atts, Namespace ns) {
         if (this.declareNamespaces) {
             if (atts == null) {
@@ -1237,6 +1290,7 @@ public class SAXOutputter {
      * @see org.jdom.Attribute#getAttributeType
      * @see org.xml.sax.Attributes#getType
      */
+    @Pure
     private static String getAttributeTypeName(int type) {
         if ((type < 0) || (type >= attrTypeToNameMap.length)) {
             type = Attribute.UNDECLARED_TYPE;
@@ -1260,6 +1314,7 @@ public class SAXOutputter {
      *                       or if the error handler fired a
      *                       {@link SAXException}.
      */
+    @Impure
     private void handleError(JDOMException exception) throws JDOMException {
         if (errorHandler != null) {
             try {
@@ -1289,6 +1344,7 @@ public class SAXOutputter {
      *
      * @throws Exception if no parser can be created.
      */
+    @Impure
     protected XMLReader createParser() throws Exception {
         XMLReader parser = null;
 
@@ -1344,6 +1400,7 @@ public class SAXOutputter {
      *
      * @throws JDOMException if no parser can be created.
      */
+    @Impure
     private XMLReader createDTDParser() throws JDOMException {
         XMLReader parser = null;
 
@@ -1418,6 +1475,7 @@ public class SAXOutputter {
      *         being processed or <code>null</code> if no output
      *         operation is being performed.
      */
+    @Impure
     public JDOMLocator getLocator() {
         return (locator != null)? new JDOMLocator(locator): null;
     }

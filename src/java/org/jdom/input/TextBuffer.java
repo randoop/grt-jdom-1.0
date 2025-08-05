@@ -55,6 +55,9 @@
  */
 
 package org.jdom.input;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 
 /**
  * A non-public utility class similar to StringBuffer but optimized for XML
@@ -91,12 +94,14 @@ class TextBuffer {
     private int arraySize;
 
     /** Constructor */
+    @SideEffectFree
     TextBuffer() {
         array = new char[4096]; // initial capacity
         arraySize = 0;
     }
 
     /** Append the specified text to the text value of this buffer. */
+    @Impure
     void append(char[] source, int start, int count) {
         if (prefixString == null) {
             // This is the first chunk, so we'll store it in the prefix string
@@ -111,6 +116,7 @@ class TextBuffer {
     }
 
     /** Returns the size of the text value. */
+    @Pure
     int size() {
         if (prefixString == null) {
             return 0;
@@ -121,12 +127,14 @@ class TextBuffer {
     }
 
     /** Clears the text value and prepares the TextBuffer for reuse. */
+    @Impure
     void clear() {
         arraySize = 0;
         prefixString = null;
     }
 
     /** Returns the text value stored in the buffer. */
+    @Impure
     public String toString() {
         if (prefixString == null) {
             return "";
@@ -149,6 +157,7 @@ class TextBuffer {
     }
 
     // Ensure that the char array has room for at least "csize" characters.
+    @Impure
     private void ensureCapacity(int csize) {
         int capacity = array.length;
         if (csize > capacity) {

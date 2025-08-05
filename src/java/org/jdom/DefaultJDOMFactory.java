@@ -56,6 +56,8 @@
 
 package org.jdom;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.*;
 
 /**
@@ -72,98 +74,121 @@ public class DefaultJDOMFactory implements JDOMFactory {
     private static final String CVS_ID =
     "@(#) $RCSfile: DefaultJDOMFactory.java,v $ $Revision: 1.6 $ $Date: 2004/09/01 05:25:38 $ $Name: jdom_1_0 $";
 
+    @SideEffectFree
     public DefaultJDOMFactory() { }
 
     // Allow Javadocs to inherit from JDOMFactory
 
+    @Impure
     public Attribute attribute(String name, String value, Namespace namespace) {
         return new Attribute(name, value, namespace);
     }
 
+    @Impure
     public Attribute attribute(String name, String value,
                                             int type, Namespace namespace) {
         return new Attribute(name, value, type, namespace);
     }
 
+    @Impure
     public Attribute attribute(String name, String value) {
         return new Attribute(name, value);
     }
 
+    @Impure
     public Attribute attribute(String name, String value, int type) {
         return new Attribute(name, value, type);
     }
 
+    @Impure
     public CDATA cdata(String text) {
         return new CDATA(text);
     }
 
+    @Impure
     public Text text(String text) {
         return new Text(text);
     }
 
+    @Impure
     public Comment comment(String text) {
         return new Comment(text);
     }
 
+    @Impure
     public DocType docType(String elementName,
                            String publicID, String systemID) {
         return new DocType(elementName, publicID, systemID);
     }
 
+    @Impure
     public DocType docType(String elementName, String systemID) {
         return new DocType(elementName, systemID);
     }
 
+    @Impure
     public DocType docType(String elementName) {
         return new DocType(elementName);
     }
 
+    @Impure
     public Document document(Element rootElement, DocType docType) {
         return new Document(rootElement, docType);
     }
 
+    @Impure
     public Document document(Element rootElement, DocType docType, String baseURI) {
         return new Document(rootElement, docType, baseURI);
     }
 
+    @Impure
     public Document document(Element rootElement) {
         return new Document(rootElement);
     }
 
+    @Impure
     public Element element(String name, Namespace namespace) {
         return new Element(name, namespace);
     }
 
+    @Impure
     public Element element(String name) {
         return new Element(name);
     }
 
+    @Impure
     public Element element(String name, String uri) {
         return new Element(name, uri);
     }
 
+    @Impure
     public Element element(String name, String prefix, String uri) {
         return new Element(name, prefix, uri);
     }
 
+    @Impure
     public ProcessingInstruction processingInstruction(String target,
                                                        Map data) {
         return new ProcessingInstruction(target, data);
     }
 
+    @Impure
     public ProcessingInstruction processingInstruction(String target,
                                                        String data) {
         return new ProcessingInstruction(target, data);
     }
 
+    @Impure
     public EntityRef entityRef(String name) {
         return new EntityRef(name);
     }
 
+    @Impure
     public EntityRef entityRef(String name, String publicID, String systemID) {
         return new EntityRef(name, publicID, systemID);
     }
 
+    @Impure
     public EntityRef entityRef(String name, String systemID) {
         return new EntityRef(name, systemID);
     }
@@ -172,6 +197,7 @@ public class DefaultJDOMFactory implements JDOMFactory {
     // List manipulation
     // =====================================================================
 
+    @Impure
     public void addContent(Parent parent, Content child) {
         if (parent instanceof Document) {
             ((Document) parent).addContent(child);
@@ -181,10 +207,12 @@ public class DefaultJDOMFactory implements JDOMFactory {
         }
     }
 
+    @Impure
     public void setAttribute(Element parent, Attribute a) {
         parent.setAttribute(a);
     }
 
+    @Impure
     public void addNamespaceDeclaration(Element parent, Namespace additional) {
         parent.addNamespaceDeclaration(additional);
     }

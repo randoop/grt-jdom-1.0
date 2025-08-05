@@ -55,6 +55,8 @@
  */
 
 package org.jdom;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * Thrown when illegal text is supplied to a JDOM construct.
@@ -77,6 +79,7 @@ public class IllegalDataException extends IllegalArgumentException {
      * @param construct <code>String</code> construct that data is illegal for.
      * @param reason <code>String</code> message or reason data is illegal.
      */
+    @Impure
     IllegalDataException(String data, String construct, String reason) {
         super(new StringBuffer()
               .append("The data \"")
@@ -97,6 +100,7 @@ public class IllegalDataException extends IllegalArgumentException {
      * @param data <code>String</code> data that breaks rules.
      * @param construct <code>String</code> construct that data is illegal for.
      */
+    @Impure
     IllegalDataException(String data, String construct) {
         super(new StringBuffer()
               .append("The data \"")
@@ -112,6 +116,7 @@ public class IllegalDataException extends IllegalArgumentException {
      *
      * @param reason cause of the problem
      */
+    @SideEffectFree
     public IllegalDataException(String reason) {
         super(reason);
     }

@@ -56,6 +56,8 @@
 
 package org.jdom;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.*;
 import org.jdom.filter.*;
 
@@ -74,6 +76,7 @@ class FilterIterator implements Iterator {
     private static final String CVS_ID =
             "@(#) $RCSfile: FilterIterator.java,v $ $Revision: 1.5 $ $Date: 2004/08/31 19:36:12 $ $Name: jdom_1_0 $";
 
+    @SideEffectFree
     public FilterIterator(Iterator iterator, Filter filter) {
         if ((iterator == null) || (filter == null)) {
             throw new IllegalArgumentException("null parameter");
@@ -82,6 +85,7 @@ class FilterIterator implements Iterator {
         this.filter = filter;
     }
 
+    @Impure
     public boolean hasNext() {
         if (nextObject != null) {
             return true;
@@ -97,6 +101,7 @@ class FilterIterator implements Iterator {
         return false;
     }
 
+    @Impure
     public Object next() {
         if (!hasNext()) {
             throw new NoSuchElementException();
@@ -107,6 +112,7 @@ class FilterIterator implements Iterator {
         return obj;
     }
 
+    @Impure
     public void remove() {
         // XXX Could cause probs for sure if hasNext() is
         // called before the remove(), although that's unlikely.

@@ -56,6 +56,9 @@
 
 package org.jdom;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.Serializable;
 import java.util.*;
 import org.jdom.filter.Filter;
@@ -80,6 +83,7 @@ public interface Parent extends Cloneable, Serializable {
      *
      * @return number of children
      */
+    @Pure
     int getContentSize();
 
     /**
@@ -89,6 +93,7 @@ public interface Parent extends Cloneable, Serializable {
      * @param child  child to search for
      * @return       index of child, or -1 if not found
      */
+    @Pure
     int indexOf(Content child);
 
 //    /**
@@ -105,6 +110,7 @@ public interface Parent extends Cloneable, Serializable {
      *
      * @return list of cloned child content
      */
+    @Impure
     List cloneContent();
 
     /**
@@ -117,6 +123,7 @@ public interface Parent extends Cloneable, Serializable {
      * @throws IllegalStateException if parent is a Document
      *         and the root element is not set
      */
+    @Pure
     Content getContent(int index);
 
     /**
@@ -135,6 +142,8 @@ public interface Parent extends Cloneable, Serializable {
      * @throws IllegalStateException if parent is a Document
      *         and the root element is not set
      */
+    @Pure
+    @Impure
     List getContent();
 
     /**
@@ -154,6 +163,8 @@ public interface Parent extends Cloneable, Serializable {
      * @throws IllegalStateException if parent is a Document
      *         and the root element is not set
      */
+    @SideEffectFree
+    @Impure
     List getContent(Filter filter);
 
     /**
@@ -162,6 +173,7 @@ public interface Parent extends Cloneable, Serializable {
      *
      * @return list of the old content detached from this parent
      */
+    @Impure
     List removeContent();
 
     /**
@@ -171,6 +183,7 @@ public interface Parent extends Cloneable, Serializable {
      * @param  filter filter to apply
      * @return list of the detached children matching the filter
      */
+    @Impure
     List removeContent(Filter filter);
 
     /**
@@ -179,6 +192,7 @@ public interface Parent extends Cloneable, Serializable {
      * @param  child  child to remove
      * @return whether the removal occurred
      */
+    @Impure
     boolean removeContent(Content child);
 
     /**
@@ -190,6 +204,7 @@ public interface Parent extends Cloneable, Serializable {
      * @throws IndexOutOfBoundsException if index is negative or beyond
      *             the current number of children
      */
+    @Impure
     Content removeContent(int index);
 
     /**
@@ -197,6 +212,7 @@ public interface Parent extends Cloneable, Serializable {
      *
      * @return a deep copy of this parent and it's children.
      */
+    @Impure
     Object clone();
 
     /**
@@ -205,6 +221,8 @@ public interface Parent extends Cloneable, Serializable {
      *
      * @return an iterator to walk descendants
      */
+    @SideEffectFree
+    @Impure
     Iterator getDescendants();
 
     /**
@@ -217,6 +235,8 @@ public interface Parent extends Cloneable, Serializable {
      * @param filter filter to select which descendants to see
      * @return an iterator to walk descendants that match a filter
      */
+    @SideEffectFree
+    @Impure
     Iterator getDescendants(Filter filter);
 
     /**
@@ -226,6 +246,7 @@ public interface Parent extends Cloneable, Serializable {
      *
      * @return this parent's parent or null if none
      */
+    @Pure
     Parent getParent();
 
     /**
@@ -234,6 +255,7 @@ public interface Parent extends Cloneable, Serializable {
      *
      * @return this child's owning document or null if none
      */
+    @Pure
     Document getDocument();
 
 }

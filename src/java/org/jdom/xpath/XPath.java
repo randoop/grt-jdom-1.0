@@ -57,6 +57,8 @@
 package org.jdom.xpath;
 
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.io.*;
 import java.lang.reflect.*;
 import java.util.*;
@@ -110,6 +112,7 @@ public abstract class XPath implements Serializable {
     *
     * @throws JDOMException   if the XPath expression is invalid.
     */
+   @Impure
    public static XPath newInstance(String path) throws JDOMException {
       try {
          if (constructor == null) {
@@ -156,6 +159,7 @@ public abstract class XPath implements Serializable {
     *                                    not a concrete subclass
     *                                    of XPath.
     */
+   @Impure
    public static void setXPathClass(Class aClass) throws JDOMException {
       if (aClass == null) {
          throw new IllegalArgumentException("aClass");
@@ -197,6 +201,7 @@ public abstract class XPath implements Serializable {
      *                         expression on the specified context
      *                         failed.
      */
+   @Impure
    abstract public List selectNodes(Object context) throws JDOMException;
 
     /**
@@ -215,6 +220,7 @@ public abstract class XPath implements Serializable {
      *                         expression on the specified context
      *                         failed.
      */
+   @Impure
    abstract public Object selectSingleNode(Object context) throws JDOMException;
 
    /**
@@ -231,6 +237,7 @@ public abstract class XPath implements Serializable {
     *                         its evaluation on the specified context
     *                         failed.
     */
+   @Impure
    abstract public String valueOf(Object context) throws JDOMException;
 
    /**
@@ -251,6 +258,7 @@ public abstract class XPath implements Serializable {
     *                         its evaluation on the specified context
     *                         failed.
     */
+   @Impure
    abstract public Number numberValueOf(Object context) throws JDOMException;
 
    /**
@@ -265,6 +273,7 @@ public abstract class XPath implements Serializable {
     *                                    supported by the underlying
     *                                    implementation
     */
+   @Impure
    abstract public void setVariable(String name, Object value);
 
    /**
@@ -277,6 +286,7 @@ public abstract class XPath implements Serializable {
     *
     * @param  namespace   the namespace.
     */
+   @Impure
    abstract public void addNamespace(Namespace namespace);
 
    /**
@@ -294,6 +304,7 @@ public abstract class XPath implements Serializable {
     *                                empty strings or if they contain
     *                                illegal characters.
     */
+   @Impure
    public void addNamespace(String prefix, String uri) {
       addNamespace(Namespace.getNamespace(prefix, uri));
    }
@@ -303,6 +314,7 @@ public abstract class XPath implements Serializable {
     *
     * @return the wrapped XPath expression as a string.
     */
+   @SideEffectFree
    abstract public String getXPath();
 
 
@@ -332,6 +344,7 @@ public abstract class XPath implements Serializable {
     *                         its evaluation on the specified context
     *                         failed.
     */
+   @Impure
    public static List selectNodes(Object context, String path)
                                                         throws JDOMException {
       return newInstance(path).selectNodes(context);
@@ -363,6 +376,7 @@ public abstract class XPath implements Serializable {
     *                         its evaluation on the specified context
     *                         failed.
     */
+   @Impure
    public static Object selectSingleNode(Object context, String path)
                                                         throws JDOMException {
       return newInstance(path).selectSingleNode(context);
@@ -389,6 +403,8 @@ public abstract class XPath implements Serializable {
     *
     * @throws ObjectStreamException   never.
     */
+   @SideEffectFree
+   @Impure
    protected final Object writeReplace() throws ObjectStreamException {
       return new XPathString(this.getXPath());
    }
@@ -414,6 +430,7 @@ public abstract class XPath implements Serializable {
        *
        * @param  xpath   the XPath expression.
        */
+      @SideEffectFree
       public XPathString(String xpath) {
          super();
 
@@ -430,6 +447,7 @@ public abstract class XPath implements Serializable {
        * @throws ObjectStreamException   if no XPath could be built
        *                                 from the read object.
        */
+      @Impure
       private Object readResolve() throws ObjectStreamException {
          try {
             return XPath.newInstance(this.xPath);

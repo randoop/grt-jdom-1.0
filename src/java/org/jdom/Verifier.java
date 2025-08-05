@@ -56,6 +56,9 @@
 
 package org.jdom;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import java.util.*;
 
 /**
@@ -76,6 +79,7 @@ final public class Verifier {
     /**
      * Ensure instantation cannot occur.
      */
+    @SideEffectFree
     private Verifier() { }
 
     /**
@@ -86,6 +90,8 @@ final public class Verifier {
      * @return <code>String</code> reason name is illegal, or
      *         <code>null</code> if name is OK.
      */
+    @SideEffectFree
+    @Impure
     public static String checkElementName(String name) {
         // Check basic XML name rules first
         String reason;
@@ -110,6 +116,8 @@ final public class Verifier {
      * @return <code>String</code> reason name is illegal, or
      *         <code>null</code> if name is OK.
      */
+    @SideEffectFree
+    @Impure
     public static String checkAttributeName(String name) {
         // Check basic XML name rules first
         String reason;
@@ -150,6 +158,8 @@ final public class Verifier {
      * @return <code>String</code> reason name is illegal, or
      *         <code>null</code> if name is OK.
      */
+    @SideEffectFree
+    @Impure
     public static String checkCharacterData(String text) {
         if (text == null) {
             return "A null is not a legal XML value";
@@ -199,6 +209,8 @@ final public class Verifier {
      * @return <code>String</code> reason data is illegal, or
      *         <code>null</code> is name is OK.
      */
+    @SideEffectFree
+    @Impure
     public static String checkCDATASection(String data) {
         String reason = null;
         if ((reason = checkCharacterData(data)) != null) {
@@ -222,6 +234,8 @@ final public class Verifier {
      * @return <code>String</code> reason name is illegal, or
      *         <code>null</code> if name is OK.
      */
+    @SideEffectFree
+    @Impure
     public static String checkNamespacePrefix(String prefix) {
         // Manually do rules, since URIs can be null or empty
         if ((prefix == null) || (prefix.equals(""))) {
@@ -277,6 +291,7 @@ final public class Verifier {
      * @return <code>String</code> reason name is illegal, or
      *         <code>null</code> if name is OK.
      */
+    @Pure
     public static String checkNamespaceURI(String uri) {
         // Manually do rules, since URIs can be null or empty
         if ((uri == null) || (uri.equals(""))) {
@@ -309,6 +324,8 @@ final public class Verifier {
      * @return <code>String</code> reason for collision, or
      *         <code>null</code> if no collision.
      */
+    @Pure
+    @Impure
     public static String checkNamespaceCollision(Namespace namespace,
                                                  Namespace other) {
         String p1,p2,u1,u2,reason;
@@ -333,6 +350,7 @@ final public class Verifier {
      * @return <code>String</code> reason for collision, or
      *         <code>null</code> if no collision.
      */
+    @Impure
     public static String checkNamespaceCollision(Attribute attribute,
                                                  Element element) {
         Namespace namespace = attribute.getNamespace();
@@ -353,6 +371,7 @@ final public class Verifier {
      * @return <code>String</code> reason for collision, or
      *         <code>null</code> if no collision.
      */
+    @Impure
     public static String checkNamespaceCollision(Namespace namespace,
                                                  Element element) {
         String reason = checkNamespaceCollision(namespace,
@@ -384,6 +403,8 @@ final public class Verifier {
      * @return <code>String</code> reason for collision, or
      *         <code>null</code> if no collision.
      */
+    @Pure
+    @Impure
     public static String checkNamespaceCollision(Namespace namespace,
                                                  Attribute attribute) {
         String reason = checkNamespaceCollision(namespace,
@@ -403,6 +424,7 @@ final public class Verifier {
      * @return <code>String</code> reason for collision, or
      *         <code>null</code> if no collision.
      */
+    @Impure
     public static String checkNamespaceCollision(Namespace namespace,
                                                  List list) {
         if (list == null) {
@@ -438,6 +460,8 @@ final public class Verifier {
      * @return <code>String</code> reason target is illegal, or
      *         <code>null</code> if target is OK.
      */
+    @SideEffectFree
+    @Impure
     public static String checkProcessingInstructionTarget(String target) {
         // Check basic XML name rules first
         String reason;
@@ -474,6 +498,8 @@ final public class Verifier {
      * @return <code>String</code> reason data is illegal, or
      *         <code>null</code> if data is OK.
      */
+    @SideEffectFree
+    @Impure
     public static String checkProcessingInstructionData(String data) {
         // Check basic XML name rules first
         String reason = checkCharacterData(data);
@@ -496,6 +522,8 @@ final public class Verifier {
      * @return <code>String</code> reason data is illegal, or
      *         <code>null</code> if data is OK.
      */
+    @SideEffectFree
+    @Impure
     public static String checkCommentData(String data) {
         String reason = null;
         if ((reason = checkCharacterData(data)) != null) {
@@ -518,6 +546,7 @@ final public class Verifier {
 
     // [13] PubidChar ::= #x20 | #xD | #xA | [a-zA-Z0-9] |
     // [-'()+,./:=?;*#@$_%]
+    @Pure
     public static boolean isXMLPublicIDCharacter(char c) {
 
         if (c >= 'a' && c <= 'z') return true;
@@ -546,6 +575,8 @@ final public class Verifier {
      * @return <code>String</code> reason public ID is illegal, or
      *         <code>null</code> if public ID is OK.
      */
+    @Pure
+    @Impure
     public static String checkPublicID(String publicID) {
         String reason = null;
 
@@ -572,6 +603,8 @@ final public class Verifier {
      * @return <code>String</code> reason system literal is illegal, or
      *         <code>null</code> if system literal is OK.
      */
+    @SideEffectFree
+    @Impure
     public static String checkSystemLiteral(String systemLiteral) {
         String reason = null;
 
@@ -598,6 +631,8 @@ final public class Verifier {
      * @return <code>String</code> reason the name is illegal, or
      *         <code>null</code> if OK.
      */
+    @SideEffectFree
+    @Impure
     public static String checkXMLName(String name) {
         // Cannot be empty or null
         if ((name == null) || (name.length() == 0) 
@@ -634,6 +669,8 @@ final public class Verifier {
      * @return <code>String</code> reason the URI is illegal, or
      *         <code>null</code> if OK.
      */
+    @SideEffectFree
+    @Impure
     public static String checkURI(String uri) {
         // URIs can be null or empty
         if ((uri == null) || (uri.equals(""))) {
@@ -680,6 +717,7 @@ final public class Verifier {
      * @param c  to check for hex digit.
      * @return true if it's allowed, false otherwise.
      */
+    @Pure
     public static boolean isHexDigit(char c) {
 
     // I suspect most characters passed to this method will be
@@ -704,6 +742,7 @@ final public class Verifier {
      * @param c <code>char</code> to check for URI reference compliance.
      * @return true if it's allowed, false otherwise.
      */
+    @Pure
     public static boolean isURICharacter(char c) {
         if (c >= 'a' && c <= 'z') return true;
         if (c >= 'A' && c <= 'Z') return true;
@@ -740,6 +779,7 @@ final public class Verifier {
      * @return <code>boolean</code> true if it's a character, 
      *                                false otherwise
      */
+    @Pure
     public static boolean isXMLCharacter(int c) {
     
         if (c == '\n') return true;
@@ -763,6 +803,8 @@ final public class Verifier {
      * @return <code>boolean</code> true if it's a name character, 
      *                                false otherwise.
      */
+    @Pure
+    @Impure
     public static boolean isXMLNameCharacter(char c) {
     
       return (isXMLLetter(c) || isXMLDigit(c) || c == '.' || c == '-' 
@@ -781,6 +823,8 @@ final public class Verifier {
      * @return <code>boolean</code> true if it's a name start character, 
      *                                false otherwise.
      */
+    @Pure
+    @Impure
     public static boolean isXMLNameStartCharacter(char c) {
     
       return (isXMLLetter(c) || c == '_' || c ==':');
@@ -796,6 +840,8 @@ final public class Verifier {
      * @return <code>boolean</code> true if it's letter or digit, 
      *                                false otherwise.
      */
+    @Pure
+    @Impure
     public static boolean isXMLLetterOrDigit(char c) {
     
       return (isXMLLetter(c) || isXMLDigit(c));
@@ -809,6 +855,7 @@ final public class Verifier {
      * @param c <code>char</code> to check for XML name compliance.
      * @return <code>String</code> true if it's a letter, false otherwise.
      */
+    @Pure
     public static boolean isXMLLetter(char c) {
         // Note that order is very important here.  The search proceeds 
         // from lowest to highest values, so that no searching occurs 
@@ -1034,6 +1081,7 @@ final public class Verifier {
      * @return <code>boolean</code> true if it's a combining character,
      *         false otherwise.
      */
+    @Pure
     public static boolean isXMLCombiningChar(char c) {
         // CombiningChar
         if (c < 0x0300) return false;  if (c <= 0x0345) return true;
@@ -1168,6 +1216,7 @@ final public class Verifier {
      * @param c <code>char</code> to check.
      * @return <code>String</code> true if it's an extender, false otherwise.
      */
+    @Pure
     public static boolean isXMLExtender(char c) {
 
         if (c < 0x00B6) return false;  // quick short circuit
@@ -1198,6 +1247,7 @@ final public class Verifier {
      * @param c <code>char</code> to check for XML digit compliance
      * @return <code>boolean</code> true if it's a digit, false otherwise
      */
+    @Pure
     public static boolean isXMLDigit(char c) {
       
         if (c < 0x0030) return false;  if (c <= 0x0039) return true;

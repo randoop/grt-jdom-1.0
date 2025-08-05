@@ -56,6 +56,8 @@
 
 package org.jdom.filter;
 
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import org.jdom.*;
 
 /**
@@ -117,6 +119,7 @@ public class ContentFilter extends AbstractFilter {
     /**
      * Default constructor that allows any legal JDOM objects.
      */
+    @Impure
     public ContentFilter() {
         setDefaultMask();
     }
@@ -127,6 +130,7 @@ public class ContentFilter extends AbstractFilter {
      * @param allVisible <code>true</code> all JDOM objects are visible,
      *                   <code>false</code> all JDOM objects are hidden.
      */
+    @Impure
     public ContentFilter(boolean allVisible) {
         if (allVisible) {
             setDefaultMask();
@@ -141,6 +145,7 @@ public class ContentFilter extends AbstractFilter {
      *
      * @param mask Mask of JDOM objects to allow.
      */
+    @Impure
     public ContentFilter(int mask) {
         setFilterMask(mask);
     }
@@ -150,6 +155,7 @@ public class ContentFilter extends AbstractFilter {
      *
      * @return the current filtering mask
      */
+    @Pure
     public int getFilterMask() {
         return filterMask;
     }
@@ -159,6 +165,7 @@ public class ContentFilter extends AbstractFilter {
      *
      * @param mask the new filtering mask
      */
+    @Impure
     public void setFilterMask(int mask) {
         setDefaultMask();
         filterMask &= mask;
@@ -167,6 +174,7 @@ public class ContentFilter extends AbstractFilter {
     /**
      * Set this filter to allow all legal JDOM objects.
      */
+    @Impure
     public void setDefaultMask() {
         filterMask = ELEMENT | CDATA | TEXT | COMMENT |
                      PI | ENTITYREF | DOCUMENT | DOCTYPE;
@@ -176,6 +184,7 @@ public class ContentFilter extends AbstractFilter {
      * Set filter to match only JDOM objects that are legal
      * document content.
      */
+    @Impure
     public void setDocumentContent() {
         filterMask = ELEMENT | COMMENT | PI | DOCTYPE;
     }
@@ -184,6 +193,7 @@ public class ContentFilter extends AbstractFilter {
      * Set filter to match only JDOM objects that are legal
      * element content.
      */
+    @Impure
     public void setElementContent() {
         filterMask = ELEMENT | CDATA | TEXT |
                      COMMENT | PI | ENTITYREF;
@@ -195,6 +205,7 @@ public class ContentFilter extends AbstractFilter {
      * @param visible whether Elements are visible, <code>true</code>
      *        if yes, <code>false</code> if not
      */
+    @Impure
     public void setElementVisible(boolean visible) {
         if (visible) {
             filterMask |= ELEMENT;
@@ -210,6 +221,7 @@ public class ContentFilter extends AbstractFilter {
      * @param visible whether CDATA nodes are visible, <code>true</code>
      *        if yes, <code>false</code> if not
      */
+    @Impure
     public void setCDATAVisible(boolean visible) {
         if (visible) {
             filterMask |= CDATA;
@@ -225,6 +237,7 @@ public class ContentFilter extends AbstractFilter {
      * @param visible whether Text nodes are visible, <code>true</code>
      *        if yes, <code>false</code> if not
      */
+    @Impure
     public void setTextVisible(boolean visible) {
         if (visible) {
             filterMask |= TEXT;
@@ -240,6 +253,7 @@ public class ContentFilter extends AbstractFilter {
      * @param visible whether Comments are visible, <code>true</code>
      *        if yes, <code>false</code> if not
      */
+    @Impure
     public void setCommentVisible(boolean visible) {
         if (visible) {
             filterMask |= COMMENT;
@@ -255,6 +269,7 @@ public class ContentFilter extends AbstractFilter {
      * @param visible whether ProcessingInstructions are visible,
      *        <code>true</code> if yes, <code>false</code> if not
      */
+    @Impure
     public void setPIVisible(boolean visible) {
         if (visible) {
             filterMask |= PI;
@@ -270,6 +285,7 @@ public class ContentFilter extends AbstractFilter {
      * @param visible whether EntityRefs are visible, <code>true</code>
      *        if yes, <code>false</code> if not
      */
+    @Impure
     public void setEntityRefVisible(boolean visible) {
         if (visible) {
             filterMask |= ENTITYREF;
@@ -285,6 +301,7 @@ public class ContentFilter extends AbstractFilter {
      * @param visible whether the DocType is visible, <code>true</code>
      *        if yes, <code>false</code> if not
      */
+    @Impure
     public void setDocTypeVisible(boolean visible) {
         if (visible) {
             filterMask |= DOCTYPE;
@@ -301,6 +318,7 @@ public class ContentFilter extends AbstractFilter {
      * @return <code>true</code> if the objected matched a predfined
      *           set of rules.
      */
+    @Pure
     public boolean matches(Object obj) {
         if (obj instanceof Element) {
             return (filterMask & ELEMENT) != 0;
@@ -337,6 +355,7 @@ public class ContentFilter extends AbstractFilter {
      * @param  obj                 the object to compare against
      * @return                     whether the two filters are equal
      */
+    @Pure
     public boolean equals(Object obj) {
         // Generated by IntelliJ
         if (this == obj) return true;
@@ -349,6 +368,7 @@ public class ContentFilter extends AbstractFilter {
         return true;
     }
 
+    @Pure
     public int hashCode() {
         // Generated by IntelliJ
         return filterMask;

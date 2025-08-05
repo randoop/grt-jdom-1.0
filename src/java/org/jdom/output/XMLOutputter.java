@@ -56,6 +56,9 @@
 
 package org.jdom.output;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.*;
 import java.util.*;
 
@@ -137,6 +140,7 @@ public class XMLOutputter implements Cloneable {
      * This will create an <code>XMLOutputter</code> with the default
      * {@link Format} matching {@link Format#getRawFormat}.
      */
+    @SideEffectFree
     public XMLOutputter() {
     }
 
@@ -145,6 +149,7 @@ public class XMLOutputter implements Cloneable {
      * format characteristics.  Note the format object is cloned internally
      * before use.
      */
+    @SideEffectFree
     public XMLOutputter(Format format) {
         userFormat = (Format) format.clone();
         currentFormat = userFormat;
@@ -158,6 +163,7 @@ public class XMLOutputter implements Cloneable {
      *
      * @param that the XMLOutputter to clone
      */
+    @SideEffectFree
     public XMLOutputter(XMLOutputter that) {
         this.userFormat = (Format) that.userFormat.clone();
         currentFormat = userFormat;
@@ -172,6 +178,7 @@ public class XMLOutputter implements Cloneable {
      *
      * @param newFormat the format to use for output
      */
+    @Impure
     public void setFormat(Format newFormat) {
         this.userFormat = (Format) newFormat.clone();
         this.currentFormat = userFormat;
@@ -181,6 +188,7 @@ public class XMLOutputter implements Cloneable {
      * Returns the current format in use by the outputter.  Note the 
      * Format object returned is a clone of the one used internally.
      */
+    @SideEffectFree
     public Format getFormat() {
         return (Format) userFormat.clone();
     }
@@ -197,6 +205,7 @@ public class XMLOutputter implements Cloneable {
      * @param out <code>OutputStream</code> to use.
      * @throws IOException - if there's any problem writing.
      */
+    @Impure
     public void output(Document doc, OutputStream out)
                     throws IOException {
         Writer writer = makeWriter(out);
@@ -209,6 +218,7 @@ public class XMLOutputter implements Cloneable {
      * @param doctype <code>DocType</code> to output.
      * @param out <code>OutputStream</code> to use.
      */
+    @Impure
     public void output(DocType doctype, OutputStream out) throws IOException {
         Writer writer = makeWriter(out);
         output(doctype, writer);  // output() flushes
@@ -222,6 +232,7 @@ public class XMLOutputter implements Cloneable {
      * @param element <code>Element</code> to output.
      * @param out <code>Writer</code> to use.
      */
+    @Impure
     public void output(Element element, OutputStream out) throws IOException {
         Writer writer = makeWriter(out);
         output(element, writer);  // output() flushes
@@ -237,6 +248,7 @@ public class XMLOutputter implements Cloneable {
      * @param element <code>Element</code> to output.
      * @param out <code>OutputStream</code> to use.
      */
+    @Impure
     public void outputElementContent(Element element, OutputStream out)
                     throws IOException {
         Writer writer = makeWriter(out);
@@ -252,6 +264,7 @@ public class XMLOutputter implements Cloneable {
      * @param list <code>List</code> of nodes.
      * @param out <code>OutputStream</code> to use.
      */
+    @Impure
     public void output(List list, OutputStream out)
                     throws IOException {
         Writer writer = makeWriter(out);
@@ -264,6 +277,7 @@ public class XMLOutputter implements Cloneable {
      * @param cdata <code>CDATA</code> to output.
      * @param out <code>OutputStream</code> to use.
      */
+    @Impure
     public void output(CDATA cdata, OutputStream out) throws IOException {
         Writer writer = makeWriter(out);
         output(cdata, writer);  // output() flushes
@@ -276,6 +290,7 @@ public class XMLOutputter implements Cloneable {
      * @param text <code>Text</code> to output.
      * @param out <code>OutputStream</code> to use.
      */
+    @Impure
     public void output(Text text, OutputStream out) throws IOException {
         Writer writer = makeWriter(out);
         output(text, writer);  // output() flushes
@@ -287,6 +302,7 @@ public class XMLOutputter implements Cloneable {
      * @param comment <code>Comment</code> to output.
      * @param out <code>OutputStream</code> to use.
      */
+    @Impure
     public void output(Comment comment, OutputStream out) throws IOException {
         Writer writer = makeWriter(out);
         output(comment, writer);  // output() flushes
@@ -298,6 +314,7 @@ public class XMLOutputter implements Cloneable {
      * @param pi <code>ProcessingInstruction</code> to output.
      * @param out <code>OutputStream</code> to use.
      */
+    @Impure
     public void output(ProcessingInstruction pi, OutputStream out)
                                  throws IOException {
         Writer writer = makeWriter(out);
@@ -310,6 +327,7 @@ public class XMLOutputter implements Cloneable {
      * @param entity <code>EntityRef</code> to output.
      * @param out <code>OutputStream</code> to use.
      */
+    @Impure
     public void output(EntityRef entity, OutputStream out) throws IOException {
         Writer writer = makeWriter(out);
         output(entity, writer);  // output() flushes
@@ -319,6 +337,7 @@ public class XMLOutputter implements Cloneable {
      * Get an OutputStreamWriter, using prefered encoding
      * (see {@link Format#setEncoding}).
      */
+    @Impure
     private Writer makeWriter(OutputStream out)
                          throws java.io.UnsupportedEncodingException {
         return makeWriter(out, userFormat.encoding);
@@ -327,6 +346,7 @@ public class XMLOutputter implements Cloneable {
     /**
      * Get an OutputStreamWriter, use specified encoding.
      */
+    @Impure
     private static Writer makeWriter(OutputStream out, String enc)
                          throws java.io.UnsupportedEncodingException {
         // "UTF-8" is not recognized before JDK 1.1.6, so we'll translate
@@ -359,6 +379,7 @@ public class XMLOutputter implements Cloneable {
      * @param out <code>Writer</code> to use.
      * @throws IOException - if there's any problem writing.
      */
+    @Impure
     public void output(Document doc, Writer out) throws IOException {
 
         printDeclaration(out, doc, userFormat.encoding);
@@ -409,6 +430,7 @@ public class XMLOutputter implements Cloneable {
      * @param doctype <code>DocType</code> to output.
      * @param out <code>Writer</code> to use.
      */
+    @Impure
     public void output(DocType doctype, Writer out) throws IOException {
         printDocType(out, doctype);
         out.flush();
@@ -422,6 +444,7 @@ public class XMLOutputter implements Cloneable {
      * @param element <code>Element</code> to output.
      * @param out <code>Writer</code> to use.
      */
+    @Impure
     public void output(Element element, Writer out) throws IOException {
         // If this is the root element we could pre-initialize the
         // namespace stack with the namespaces
@@ -439,6 +462,7 @@ public class XMLOutputter implements Cloneable {
      * @param element <code>Element</code> to output.
      * @param out <code>Writer</code> to use.
      */
+    @Impure
     public void outputElementContent(Element element, Writer out)
                     throws IOException {
         List content = element.getContent();
@@ -456,6 +480,7 @@ public class XMLOutputter implements Cloneable {
      * @param list <code>List</code> of nodes.
      * @param out <code>Writer</code> to use.
      */
+    @Impure
     public void output(List list, Writer out)
                     throws IOException {
         printContentRange(out, list, 0, list.size(),
@@ -469,6 +494,7 @@ public class XMLOutputter implements Cloneable {
      * @param cdata <code>CDATA</code> to output.
      * @param out <code>Writer</code> to use.
      */
+    @Impure
     public void output(CDATA cdata, Writer out) throws IOException {
         printCDATA(out, cdata);
         out.flush();
@@ -481,6 +507,7 @@ public class XMLOutputter implements Cloneable {
      * @param text <code>Text</code> to output.
      * @param out <code>Writer</code> to use.
      */
+    @Impure
     public void output(Text text, Writer out) throws IOException {
         printText(out, text);
         out.flush();
@@ -492,6 +519,7 @@ public class XMLOutputter implements Cloneable {
      * @param comment <code>Comment</code> to output.
      * @param out <code>Writer</code> to use.
      */
+    @Impure
     public void output(Comment comment, Writer out) throws IOException {
         printComment(out, comment);
         out.flush();
@@ -503,6 +531,7 @@ public class XMLOutputter implements Cloneable {
      * @param pi <code>ProcessingInstruction</code> to output.
      * @param out <code>Writer</code> to use.
      */
+    @Impure
     public void output(ProcessingInstruction pi, Writer out)
                                  throws IOException {
         boolean currentEscapingPolicy = currentFormat.ignoreTrAXEscapingPIs;
@@ -521,6 +550,7 @@ public class XMLOutputter implements Cloneable {
      * @param entity <code>EntityRef</code> to output.
      * @param out <code>Writer</code> to use.
      */
+    @Impure
     public void output(EntityRef entity, Writer out) throws IOException {
         printEntityRef(out, entity);
         out.flush();
@@ -536,6 +566,7 @@ public class XMLOutputter implements Cloneable {
      *
      * @param doc <code>Document</code> to format.
      */
+    @Impure
     public String outputString(Document doc) {
         StringWriter out = new StringWriter();
         try {
@@ -551,6 +582,7 @@ public class XMLOutputter implements Cloneable {
      *
      * @param doctype <code>DocType</code> to format.
      */
+    @Impure
     public String outputString(DocType doctype) {
         StringWriter out = new StringWriter();
         try {
@@ -566,6 +598,7 @@ public class XMLOutputter implements Cloneable {
      *
      * @param element <code>Element</code> to format.
      */
+    @Impure
     public String outputString(Element element) {
         StringWriter out = new StringWriter();
         try {
@@ -580,6 +613,7 @@ public class XMLOutputter implements Cloneable {
      *
      * @param list <code>List</code> to format.
      */
+    @Impure
     public String outputString(List list) {
         StringWriter out = new StringWriter();
         try {
@@ -595,6 +629,7 @@ public class XMLOutputter implements Cloneable {
      *
      * @param cdata <code>CDATA</code> to format.
      */
+    @Impure
     public String outputString(CDATA cdata) {
         StringWriter out = new StringWriter();
         try {
@@ -610,6 +645,7 @@ public class XMLOutputter implements Cloneable {
      *
      * @param text <code>Text</code> to format.
      */
+    @Impure
     public String outputString(Text text) {
         StringWriter out = new StringWriter();
         try {
@@ -626,6 +662,7 @@ public class XMLOutputter implements Cloneable {
      *
      * @param comment <code>Comment</code> to format.
      */
+    @Impure
     public String outputString(Comment comment) {
         StringWriter out = new StringWriter();
         try {
@@ -641,6 +678,7 @@ public class XMLOutputter implements Cloneable {
      *
      * @param pi <code>ProcessingInstruction</code> to format.
      */
+    @Impure
     public String outputString(ProcessingInstruction pi) {
         StringWriter out = new StringWriter();
         try {
@@ -656,6 +694,7 @@ public class XMLOutputter implements Cloneable {
      *
      * @param entity <code>EntityRef</code> to format.
      */
+    @Impure
     public String outputString(EntityRef entity) {
         StringWriter out = new StringWriter();
         try {
@@ -675,6 +714,7 @@ public class XMLOutputter implements Cloneable {
      * @param out <code>Writer</code> to use.
      * @param encoding The encoding to add to the declaration
      */
+    @Impure
     protected void printDeclaration(Writer out, Document doc,
                                     String encoding) throws IOException {
 
@@ -700,6 +740,7 @@ public class XMLOutputter implements Cloneable {
      * @param docType <code>Document</code> whose declaration to write.
      * @param out <code>Writer</code> to use.
      */
+    @Impure
     protected void printDocType(Writer out, DocType docType)
                         throws IOException {
 
@@ -739,6 +780,7 @@ public class XMLOutputter implements Cloneable {
      * @param comment <code>Comment</code> to write.
      * @param out <code>Writer</code> to use.
      */
+    @Impure
     protected void printComment(Writer out, Comment comment)
                        throws IOException {
         out.write("<!--");
@@ -752,6 +794,7 @@ public class XMLOutputter implements Cloneable {
      * @param pi <code>ProcessingInstruction</code> to write.
      * @param out <code>Writer</code> to use.
      */
+    @Impure
     protected void printProcessingInstruction(Writer out, ProcessingInstruction pi
                                               ) throws IOException {
         String target = pi.getTarget();
@@ -794,6 +837,7 @@ public class XMLOutputter implements Cloneable {
      *
      * @param entity <code>EntityRef</code> to output.
      * @param out <code>Writer</code> to use.  */
+    @Impure
     protected void printEntityRef(Writer out, EntityRef entity)
                        throws IOException {
         out.write("&");
@@ -807,6 +851,7 @@ public class XMLOutputter implements Cloneable {
      * @param cdata <code>CDATA</code> to output.
      * @param out <code>Writer</code> to use.
      */
+    @Impure
     protected void printCDATA(Writer out, CDATA cdata) throws IOException {
         String str = (currentFormat.mode == Format.TextMode.NORMALIZE)
                      ? cdata.getTextNormalize()
@@ -823,6 +868,7 @@ public class XMLOutputter implements Cloneable {
      * @param text <code>Text</code> to write.
      * @param out <code>Writer</code> to use.
      */
+    @Impure
     protected void printText(Writer out, Text text) throws IOException {
         String str = (currentFormat.mode == Format.TextMode.NORMALIZE)
                      ? text.getTextNormalize()
@@ -835,6 +881,7 @@ public class XMLOutputter implements Cloneable {
      * This will handle printing a string.  Escapes the element entities,
      * trims interior whitespace, etc. if necessary.
      */
+    @Impure
     private void printString(Writer out, String str) throws IOException {
         if (currentFormat.mode == Format.TextMode.NORMALIZE) {
             str = Text.normalizeString(str);
@@ -855,6 +902,7 @@ public class XMLOutputter implements Cloneable {
      * @param level <code>int</code> level of indention.
      * @param namespaces <code>List</code> stack of Namespaces in scope.
      */
+    @Impure
     protected void printElement(Writer out, Element element,
                                 int level, NamespaceStack namespaces)
                        throws IOException {
@@ -960,6 +1008,7 @@ public class XMLOutputter implements Cloneable {
      * @param level <code>int</code> level of indentation.
      * @param namespaces <code>List</code> stack of Namespaces in scope.
      */
+    @Impure
     private void printContentRange(Writer out, List content,
                                      int start, int end, int level,
                                      NamespaceStack namespaces)
@@ -1029,6 +1078,7 @@ public class XMLOutputter implements Cloneable {
      * @param end index of last content node (exclusive).
      * @param out <code>Writer</code> to use.
      */
+    @Impure
     private void printTextRange(Writer out, List content, int start, int end
                                   ) throws IOException {
         String previous; // Previous text printed
@@ -1101,6 +1151,7 @@ public class XMLOutputter implements Cloneable {
      * @param ns <code>Namespace</code> to print definition of
      * @param out <code>Writer</code> to use.
      */
+    @Impure
     private void printNamespace(Writer out, Namespace ns,
                                 NamespaceStack namespaces)
                      throws IOException {
@@ -1129,6 +1180,7 @@ public class XMLOutputter implements Cloneable {
      * @param attributes <code>List</code> of Attribute objcts
      * @param out <code>Writer</code> to use
      */
+    @Impure
     protected void printAttributes(Writer out, List attributes, Element parent,
                                    NamespaceStack namespaces)
                        throws IOException {
@@ -1156,6 +1208,7 @@ public class XMLOutputter implements Cloneable {
         }
     }
 
+    @Impure
     private void printElementNamespace(Writer out, Element element,
                                        NamespaceStack namespaces)
                              throws IOException {
@@ -1173,6 +1226,7 @@ public class XMLOutputter implements Cloneable {
         }
     }
 
+    @Impure
     private void printAdditionalNamespaces(Writer out, Element element,
                                            NamespaceStack namespaces)
                                 throws IOException {
@@ -1194,6 +1248,7 @@ public class XMLOutputter implements Cloneable {
      *
      * @param out <code>Writer</code> to use
      */
+    @Impure
     private void newline(Writer out) throws IOException {
         if (currentFormat.indent != null) {
             out.write(currentFormat.lineSeparator);
@@ -1207,6 +1262,7 @@ public class XMLOutputter implements Cloneable {
      * @param out <code>Writer</code> to use
      * @param level current indent level (number of tabs)
      */
+    @Impure
     private void indent(Writer out, int level) throws IOException {
         if (currentFormat.indent == null ||
             currentFormat.indent.equals("")) {
@@ -1222,6 +1278,8 @@ public class XMLOutputter implements Cloneable {
     // index = content.size() is returned if content contains
     // all whitespace.
     // @param start index to begin search (inclusive)
+    @Pure
+    @Impure
     private int skipLeadingWhite(List content, int start) {
         if (start < 0) {
             start = 0;
@@ -1246,6 +1304,8 @@ public class XMLOutputter implements Cloneable {
     // Text node,  index < 0 is returned
     // if content contains all whitespace.
     // @param start index to begin search (exclusive)
+    @Pure
+    @Impure
     private int skipTrailingWhite(List content, int start) {
         int size = content.size();
         if (start > size) {
@@ -1269,6 +1329,7 @@ public class XMLOutputter implements Cloneable {
     // index = content.size() is returned if there is no more non-CDATA,
     // non-Text, or non-EntiryRef nodes
     // @param start index to begin search (inclusive)
+    @Pure
     private static int nextNonText(List content, int start) {
         if (start < 0) {
             start = 0;
@@ -1287,6 +1348,8 @@ public class XMLOutputter implements Cloneable {
     }
 
     // Determine if a Object is all whitespace
+    @Pure
+    @Impure
     private boolean isAllWhitespace(Object obj) {
         String str = null;
 
@@ -1311,6 +1374,8 @@ public class XMLOutputter implements Cloneable {
     }
 
     // Determine if a string starts with a XML whitespace.
+    @Pure
+    @Impure
     private boolean startsWithWhite(String str) {
         if ((str != null) &&
             (str.length() > 0) &&
@@ -1321,6 +1386,8 @@ public class XMLOutputter implements Cloneable {
     }
 
     // Determine if a string ends with a XML whitespace.
+    @Pure
+    @Impure
     private boolean endsWithWhite(String str) {
         if ((str != null) &&
             (str.length() > 0) &&
@@ -1332,6 +1399,7 @@ public class XMLOutputter implements Cloneable {
 
     // Determine if a character is a XML whitespace.
     // XXX should this method be in Verifier
+    @Pure
     private static boolean isWhitespace(char c) {
         if (c==' ' || c=='\n' || c=='\t' || c=='\r' ){
             return true;
@@ -1349,6 +1417,7 @@ public class XMLOutputter implements Cloneable {
      * @param str <code>String</code> input to escape.
      * @return <code>String</code> with escaped content.
      */
+    @Impure
     public String escapeAttributeEntities(String str) {
         StringBuffer buffer;
         char ch;
@@ -1431,6 +1500,7 @@ public class XMLOutputter implements Cloneable {
      * @param str <code>String</code> input to escape.
      * @return <code>String</code> with escaped content.
      */
+    @Impure
     public String escapeElementEntities(String str) {
         if (escapeOutput == false) return str;
 
@@ -1497,6 +1567,7 @@ public class XMLOutputter implements Cloneable {
     /**
      * Returns a copy of this XMLOutputter.
      */
+    @SideEffectFree
     public Object clone() {
         // Implementation notes: Since all state of an XMLOutputter is
         // embodied in simple private instance variables, Object.clone
@@ -1521,6 +1592,7 @@ public class XMLOutputter implements Cloneable {
      *
      * @return a string listing the settings for this XMLOutputter instance
      */
+    @Impure
     public String toString() {
         StringBuffer buffer = new StringBuffer();
         for (int i = 0; i < userFormat.lineSeparator.length(); i++) {
@@ -1554,6 +1626,7 @@ public class XMLOutputter implements Cloneable {
      * NamespaceStack, as a way to make NamespaceStack "friendly" toward
      * subclassers.
      */
+    @Impure
     private NamespaceStack createNamespaceStack() {
        // actually returns a XMLOutputter.NamespaceStack (see below)
        return new NamespaceStack();
@@ -1573,6 +1646,7 @@ public class XMLOutputter implements Cloneable {
 
     // Support method to print a name without using elt.getQualifiedName()
     // and thus avoiding a StringBuffer creation and memory churn
+    @Impure
     private void printQualifiedName(Writer out, Element e) throws IOException {
         if (e.getNamespace().getPrefix().length() == 0) {
             out.write(e.getName());
@@ -1586,6 +1660,7 @@ public class XMLOutputter implements Cloneable {
 
     // Support method to print a name without using att.getQualifiedName()
     // and thus avoiding a StringBuffer creation and memory churn
+    @Impure
     private void printQualifiedName(Writer out, Attribute a) throws IOException {
         String prefix = a.getNamespace().getPrefix();
         if ((prefix != null) && (!prefix.equals(""))) {

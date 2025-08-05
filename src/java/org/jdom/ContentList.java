@@ -56,6 +56,9 @@
 
 package org.jdom;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.*;
 
 import org.jdom.filter.*;
@@ -106,6 +109,7 @@ final class ContentList extends AbstractList implements java.io.Serializable {
     private Parent parent;
 
     /** Force either a Document or Element parent */
+    @SideEffectFree
     ContentList(Parent parent) {
         this.parent = parent;
     }
@@ -116,6 +120,7 @@ final class ContentList extends AbstractList implements java.io.Serializable {
      *
      * @param c content to add without any checks
      */
+    @Impure
     final void uncheckedAddContent(Content c) {
         c.parent = parent;
         ensureCapacity(size + 1);
@@ -132,6 +137,7 @@ final class ContentList extends AbstractList implements java.io.Serializable {
      * @param obj The object to insert into the list.
      * throws IndexOutOfBoundsException if index < 0 || index > size()
      */
+    @Impure
     public void add(int index, Object obj) {
         if (obj == null) {
             throw new IllegalAddException("Cannot add null object");
@@ -148,6 +154,8 @@ final class ContentList extends AbstractList implements java.io.Serializable {
     /**
      * @see org.jdom.ContentList#add(int, org.jdom.Content)
      */
+    @SideEffectFree
+    @Impure
     private void documentCanContain(int index, Content child) throws IllegalAddException {
         if (child instanceof Element) {
             if (indexOfFirstElement() >= 0) {
@@ -183,6 +191,8 @@ final class ContentList extends AbstractList implements java.io.Serializable {
         }
     }
 
+    @SideEffectFree
+    @Impure
     private static void elementCanContain(int index, Content child) throws IllegalAddException {
         if (child instanceof DocType) {
             throw new IllegalAddException(
@@ -197,6 +207,7 @@ final class ContentList extends AbstractList implements java.io.Serializable {
      * @param index index where to add <code>Element</code>
      * @param child <code>Element</code> to add
      */
+    @Impure
     void add(int index, Content child) {
         if (child == null) {
             throw new IllegalAddException("Cannot add null object");
@@ -258,6 +269,7 @@ final class ContentList extends AbstractList implements java.io.Serializable {
      * @return <code>true</code> if the list was modified as a result of
      *                           the add.
      */
+    @Impure
     public boolean addAll(Collection collection) {
         return addAll(size(), collection);
     }
@@ -273,6 +285,7 @@ final class ContentList extends AbstractList implements java.io.Serializable {
      *                           the add.
      * throws IndexOutOfBoundsException if index < 0 || index > size()
      */
+    @Impure
     public boolean addAll(int index, Collection collection) {
         if (index<0 || index>size) {
             throw new IndexOutOfBoundsException("Index: " + index +
@@ -306,6 +319,7 @@ final class ContentList extends AbstractList implements java.io.Serializable {
     /**
      * Clear the current list.
      */
+    @Impure
     public void clear() {
         if (elementData != null) {
             for (int i = 0; i < size; i++) {
@@ -325,6 +339,7 @@ final class ContentList extends AbstractList implements java.io.Serializable {
      *
      * @param collection The collection to use.
      */
+    @Impure
     void clearAndSet(Collection collection) {
         Content[] old = elementData;
         int oldSize = size;
@@ -359,6 +374,7 @@ final class ContentList extends AbstractList implements java.io.Serializable {
      *
      * @param minCapacity the desired minimum capacity.
      */
+    @Impure
     void ensureCapacity(int minCapacity) {
         if( elementData==null ) {
             elementData = new Content[Math.max(minCapacity, INITIAL_ARRAY_SIZE)];
@@ -381,6 +397,7 @@ final class ContentList extends AbstractList implements java.io.Serializable {
      * @param index The offset of the object.
      * @return The Object which was returned.
      */
+    @Pure
     public Object get(int index) {
         if (index<0 || index>=size) {
             throw new IndexOutOfBoundsException("Index: " + index +
@@ -395,6 +412,8 @@ final class ContentList extends AbstractList implements java.io.Serializable {
      * @param filter <code>Filter</code> for this view.
      * @return a list representing the rules of the <code>Filter</code>.
      */
+    @SideEffectFree
+    @Impure
     List getView(Filter filter) {
         return new FilterList(filter);
     }
@@ -406,6 +425,7 @@ final class ContentList extends AbstractList implements java.io.Serializable {
      *
      * @return index of first element, or -1 if one doesn't exist
      */
+    @Pure
     int indexOfFirstElement() {
         if( elementData!=null ) {
             for (int i = 0; i < size; i++) {
@@ -424,6 +444,7 @@ final class ContentList extends AbstractList implements java.io.Serializable {
      * @return                     index of the DocType, or -1 if it doesn't
      *                             exist
      */
+    @Pure
     int indexOfDocType() {
         if (elementData != null) {
             for (int i = 0; i < size; i++) {
@@ -441,6 +462,7 @@ final class ContentList extends AbstractList implements java.io.Serializable {
      * @param index The offset of the object.
      * @return The Object which was removed.
      */
+    @Impure
     public Object remove(int index) {
         if (index<0 || index>=size)
             throw new IndexOutOfBoundsException("Index: " + index +
@@ -458,6 +480,7 @@ final class ContentList extends AbstractList implements java.io.Serializable {
 
 
     /** Remove the parent of a Object */
+    @Impure
     private static void removeParent(Content c) {
         c.setParent(null);
     }
@@ -471,6 +494,7 @@ final class ContentList extends AbstractList implements java.io.Serializable {
      * @return The object which was replaced.
      * throws IndexOutOfBoundsException if index < 0 || index >= size()
      */
+    @Impure
     public Object set(int index, Object obj) {
         if (index<0 || index>=size)
             throw new IndexOutOfBoundsException("Index: " + index +
@@ -508,6 +532,7 @@ final class ContentList extends AbstractList implements java.io.Serializable {
      *
      * @return The number of items in this list.
      */
+    @Pure
     public int size() {
         return size;
     }
@@ -517,11 +542,13 @@ final class ContentList extends AbstractList implements java.io.Serializable {
      *
      * @return The number of items in this list.
      */
+    @SideEffectFree
     public String toString() {
         return super.toString();
     }
 
     /** Give access of ContentList.modCount to FilterList */
+    @Pure
     private int getModCount() {
         return modCount;
     }
@@ -555,6 +582,7 @@ final class ContentList extends AbstractList implements java.io.Serializable {
         /**
          * Create a new instance of the FilterList with the specified Filter.
          */
+        @SideEffectFree
         FilterList(Filter filter) {
             this.filter = filter;
         }
@@ -568,6 +596,7 @@ final class ContentList extends AbstractList implements java.io.Serializable {
          * @param obj The object to insert into the list.
          * throws IndexOutOfBoundsException if index < 0 || index > size()
          */
+        @Impure
         public void add(int index, Object obj) {
             if (filter.matches(obj)) {
                 int adjusted = getAdjustedIndex(index);
@@ -586,19 +615,23 @@ final class ContentList extends AbstractList implements java.io.Serializable {
          * @param index The offset of the object.
          * @return The Object which was returned.
          */
+        @Impure
         public Object get(int index) {
             int adjusted = getAdjustedIndex(index);
             return ContentList.this.get(adjusted);
         }
 
+        @Impure
         public Iterator iterator() {
             return new FilterListIterator(filter, 0);
         }
 
+        @Impure
         public ListIterator listIterator() {
             return new FilterListIterator(filter, 0);
         }
 
+        @Impure
         public ListIterator listIterator(int index) {
             return new FilterListIterator(filter,  index);
         }
@@ -609,6 +642,7 @@ final class ContentList extends AbstractList implements java.io.Serializable {
          * @param index The offset of the object.
          * @return The Object which was removed.
          */
+        @Impure
         public Object remove(int index) {
             int adjusted = getAdjustedIndex(index);
             Object old = ContentList.this.get(adjusted);
@@ -635,6 +669,7 @@ final class ContentList extends AbstractList implements java.io.Serializable {
          * @return The object which was replaced.
          * throws IndexOutOfBoundsException if index < 0 || index >= size()
          */
+        @Impure
         public Object set(int index, Object obj) {
             Object old = null;
             if (filter.matches(obj)) {
@@ -662,6 +697,7 @@ final class ContentList extends AbstractList implements java.io.Serializable {
          *
          * @return The number of items in this list.
          */
+        @Impure
         public int size() {
             // Implementation Note: Directly after size() is called, expected
             //       is sync'd with ContentList.modCount and count provides
@@ -691,6 +727,7 @@ final class ContentList extends AbstractList implements java.io.Serializable {
          * @param index Index of in this view.
          * @return True index in backing list
          */
+        @Impure
         final private int getAdjustedIndex(int index) {
             int adjusted = 0;
             for (int i = 0; i < ContentList.this.size; i++) {
@@ -737,6 +774,7 @@ final class ContentList extends AbstractList implements java.io.Serializable {
         /**
          * Default constructor
          */
+        @Impure
         FilterListIterator(Filter filter, int start) {
             this.filter = filter;
             initialCursor = initializeCursor(start);
@@ -748,6 +786,7 @@ final class ContentList extends AbstractList implements java.io.Serializable {
         /**
          * Returns <code>true</code> if this list iterator has a next element.
          */
+        @Impure
         public boolean hasNext() {
             checkConcurrentModification();
 
@@ -777,6 +816,7 @@ final class ContentList extends AbstractList implements java.io.Serializable {
         /**
          * Returns the next element in the list.
          */
+        @Impure
         public Object next() {
             checkConcurrentModification();
 
@@ -796,6 +836,7 @@ final class ContentList extends AbstractList implements java.io.Serializable {
          * Returns <code>true</code> if this list iterator has more
          * elements when traversing the list in the reverse direction.
          */
+        @Impure
         public boolean hasPrevious() {
             checkConcurrentModification();
 
@@ -828,6 +869,7 @@ final class ContentList extends AbstractList implements java.io.Serializable {
         /**
          * Returns the previous element in the list.
          */
+        @Impure
         public Object previous() {
             checkConcurrentModification();
 
@@ -847,6 +889,7 @@ final class ContentList extends AbstractList implements java.io.Serializable {
          * Returns the index of the element that would be returned by a
          * subsequent call to <code>next</code>.
          */
+        @Impure
         public int nextIndex() {
             checkConcurrentModification();
             hasNext();
@@ -869,6 +912,7 @@ final class ContentList extends AbstractList implements java.io.Serializable {
          * subsequent call to <code>previous</code>. (Returns -1 if the
          * list iterator is at the beginning of the list.)
          */
+        @Impure
         public int previousIndex() {
             checkConcurrentModification();
 
@@ -889,6 +933,7 @@ final class ContentList extends AbstractList implements java.io.Serializable {
         /**
          * Inserts the specified element into the list.
          */
+        @Impure
         public void add(Object obj) {
             checkConcurrentModification();
 
@@ -909,6 +954,7 @@ final class ContentList extends AbstractList implements java.io.Serializable {
          * <code>next</code> or <code>previous</code>.
          * the last call to <code>next</code> or <code>previous</code>.
          */
+        @Impure
         public void remove() {
             checkConcurrentModification();
 
@@ -938,6 +984,7 @@ final class ContentList extends AbstractList implements java.io.Serializable {
          * Replaces the last element returned by <code>next</code> or
          * <code>previous</code> with the specified element.
          */
+        @Impure
         public void set(Object obj) {
             checkConcurrentModification();
 
@@ -974,6 +1021,7 @@ final class ContentList extends AbstractList implements java.io.Serializable {
          * Returns index in the backing list by moving forward start
          * objects that match our filter.
          */
+        @Impure
         private int initializeCursor(int start) {
             if (start < 0) {
                 throw new IndexOutOfBoundsException("Index: " + start);
@@ -1002,6 +1050,7 @@ final class ContentList extends AbstractList implements java.io.Serializable {
          * Returns index in the backing list of the next object matching
          * our filter, starting at the given index and moving forwards.
          */
+        @Impure
         private int moveForward(int start) {
             if (start < 0) {
                 start = 0;
@@ -1019,6 +1068,7 @@ final class ContentList extends AbstractList implements java.io.Serializable {
          * Returns index in the backing list of the next object matching
          * our filter, starting at the given index and moving backwards.
          */
+        @Impure
         private int moveBackward(int start) {
             if (start >= ContentList.this.size()) {
                 start = ContentList.this.size() - 1;
@@ -1036,6 +1086,7 @@ final class ContentList extends AbstractList implements java.io.Serializable {
         /**
          * Check if are backing list is being modified by someone else.
          */
+        @Impure
         private void checkConcurrentModification() {
             if (expected != ContentList.this.getModCount()) {
                 throw new ConcurrentModificationException();

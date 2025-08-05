@@ -56,6 +56,9 @@
 
 package org.jdom.transform;
 
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
 import java.io.*;
 import java.util.*;
 
@@ -134,6 +137,7 @@ public class JDOMSource extends SAXSource {
    * @throws IllegalArgumentException   if <code>source</code> is
    *                                    <code>null</code>.
    */
+  @Impure
   public JDOMSource(Document source) {
     setDocument(source);
   }
@@ -147,6 +151,7 @@ public class JDOMSource extends SAXSource {
    * @throws IllegalArgumentException   if <code>source</code> is
    *                                    <code>null</code>.
    */
+  @Impure
   public JDOMSource(List source) {
     setNodes(source);
   }
@@ -160,6 +165,7 @@ public class JDOMSource extends SAXSource {
    * @throws IllegalArgumentException   if <code>source</code> is
    *                                    <code>null</code>.
    */
+  @Impure
   public JDOMSource(Element source) {
     List nodes = new ArrayList();
     nodes.add(source);
@@ -178,6 +184,7 @@ public class JDOMSource extends SAXSource {
    *
    * @see    #getDocument
    */
+  @Impure
   public void setDocument(Document source) {
     super.setInputSource(new JDOMInputSource(source));
   }
@@ -190,6 +197,7 @@ public class JDOMSource extends SAXSource {
    *
    * @see    #setDocument
    */
+  @Impure
   public Document getDocument() {
     Object   src = ((JDOMInputSource)getInputSource()).getSource();
     Document doc = null;
@@ -211,6 +219,7 @@ public class JDOMSource extends SAXSource {
    *
    * @see    #getNodes
    */
+  @Impure
   public void setNodes(List source) {
     super.setInputSource(new JDOMInputSource(source));
   }
@@ -223,6 +232,7 @@ public class JDOMSource extends SAXSource {
    *
    * @see    #setDocument
    */
+  @Impure
   public List getNodes() {
     Object   src   = ((JDOMInputSource)getInputSource()).getSource();
     List     nodes = null;
@@ -250,6 +260,7 @@ public class JDOMSource extends SAXSource {
    *
    * @throws UnsupportedOperationException   always!
    */
+  @SideEffectFree
   public void setInputSource(InputSource inputSource)
                                   throws UnsupportedOperationException {
     throw new UnsupportedOperationException();
@@ -272,6 +283,7 @@ public class JDOMSource extends SAXSource {
    *                                         {@link XMLFilter}.
    * @see    #getXMLReader
    */
+  @Impure
   public void setXMLReader(XMLReader reader)
                               throws UnsupportedOperationException {
     if (reader instanceof XMLFilter) {
@@ -300,6 +312,7 @@ public class JDOMSource extends SAXSource {
    * @return an XMLReader reading the XML data from the source
    *         JDOM document.
    */
+  @Impure
   public XMLReader getXMLReader() {
     if (this.xmlReader == null) {
       this.xmlReader = new DocumentReader();
@@ -332,6 +345,7 @@ public class JDOMSource extends SAXSource {
      *
      * @param  document   the source document.
      */
+    @SideEffectFree
     public JDOMInputSource(Document document) {
       this.source = document;
     }
@@ -341,6 +355,7 @@ public class JDOMSource extends SAXSource {
      *
      * @param  nodes   the source JDOM nodes.
      */
+    @SideEffectFree
     public JDOMInputSource(List nodes) {
       this.source = nodes;
     }
@@ -350,6 +365,7 @@ public class JDOMSource extends SAXSource {
      *
      * @return the source as a JDOM document or a list of JDOM nodes.
      */
+    @Pure
     public Object getSource() {
       return source;
     }
@@ -371,6 +387,7 @@ public class JDOMSource extends SAXSource {
      *
      * @throws UnsupportedOperationException  always!
      */
+    @SideEffectFree
     public void setCharacterStream(Reader characterStream)
                                       throws UnsupportedOperationException {
       throw new UnsupportedOperationException();
@@ -389,6 +406,7 @@ public class JDOMSource extends SAXSource {
      * @return a Reader to a string representation of the
      *         source JDOM document.
      */
+    @Impure
     public Reader getCharacterStream() {
       Object src    = this.getSource();
       Reader reader = null;
@@ -427,6 +445,8 @@ public class JDOMSource extends SAXSource {
     /**
      * Public default constructor.
      */
+    @SideEffectFree
+    @Impure
     public DocumentReader() {
       super();
     }
@@ -447,6 +467,7 @@ public class JDOMSource extends SAXSource {
      *
      * @throws SAXNotSupportedException   always!
      */
+    @Impure
     public void parse(String systemId) throws SAXNotSupportedException {
       throw new SAXNotSupportedException(
                        "Only JDOM Documents are supported as input");
@@ -468,6 +489,7 @@ public class JDOMSource extends SAXSource {
      * @throws SAXNotSupportedException   if the input source does
      *                                    not wrap a JDOM document.
      */
+    @Impure
     public void parse(InputSource input) throws SAXException {
       if (input instanceof JDOMInputSource) {
         try {

@@ -56,6 +56,9 @@
 
 package org.jdom.input;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import org.jdom.*;
 import org.xml.sax.*;
 
@@ -87,6 +90,8 @@ public class JDOMParseException extends JDOMException {
      * @param cause <code>Throwable</code> that caused this
      *              to be thrown.
      */
+    @SideEffectFree
+    @Impure
     public JDOMParseException(String message, Throwable cause)  {
         this(message, cause, null);
     }
@@ -104,6 +109,8 @@ public class JDOMParseException extends JDOMException {
      *                        the input XML document that was
      *                        successfully built.
      */
+    @SideEffectFree
+    @Impure
     public JDOMParseException(String message, Throwable cause,
                               Document partialDocument)  {
         super(message, cause);
@@ -116,6 +123,7 @@ public class JDOMParseException extends JDOMException {
      *
      * @return the partial document or null if none.
      */
+    @Pure
     public Document getPartialDocument() {
         return partialDocument;
     }
@@ -127,6 +135,7 @@ public class JDOMParseException extends JDOMException {
      * @return a string containing the public identifier, or
      *         <code>null</code> if the information is not available.
      */
+    @Impure
     public String getPublicId() {
         return (getCause() instanceof SAXParseException)?
                         ((SAXParseException)getCause()).getPublicId(): null;
@@ -139,6 +148,7 @@ public class JDOMParseException extends JDOMException {
      * @return a string containing the system identifier, or
      *         <code>null</code> if the information is not available.
      */
+    @Impure
     public String getSystemId() {
         return (getCause() instanceof SAXParseException)?
                         ((SAXParseException)getCause()).getSystemId(): null;
@@ -153,6 +163,7 @@ public class JDOMParseException extends JDOMException {
      * @return an integer representing the line number, or -1
      *         if the information is not available.
      */
+    @Impure
     public int getLineNumber() {
         return (getCause() instanceof SAXParseException)?
                         ((SAXParseException)getCause()).getLineNumber(): -1;
@@ -167,6 +178,7 @@ public class JDOMParseException extends JDOMException {
      * @return an integer representing the column number, or -1
      *         if the information is not available.
      */
+    @Impure
     public int getColumnNumber() {
         return (getCause() instanceof SAXParseException)?
                         ((SAXParseException)getCause()).getColumnNumber(): -1;

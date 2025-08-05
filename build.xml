@@ -170,7 +170,11 @@ For instructions on how to build JDOM, please view the README.txt file.
 
       <exclude name="**/Jaxen*" unless="jaxen.present"/>
 
-      <classpath refid="compile.class.path"/>
+      <classpath>
+        <path refid="compile.class.path"/>
+        <pathelement
+                location="../../../scripts/build/checker-framework/checker/dist/checker-qual.jar"/>
+      </classpath>
     </javac>
   </target>
 

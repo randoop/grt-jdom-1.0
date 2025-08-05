@@ -56,6 +56,9 @@
 
 package org.jdom;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Pure;
+import org.checkerframework.dataflow.qual.Impure;
 import java.util.*;
 
 /**
@@ -90,6 +93,7 @@ class AttributeList extends AbstractList
     private Element parent;
 
     /** Force an Element parent */
+    @SideEffectFree
     private AttributeList() {}
 
     /**
@@ -98,6 +102,7 @@ class AttributeList extends AbstractList
      *
      * @param parent element whose attributes are to be held
      */
+    @SideEffectFree
     AttributeList(Element parent) {
         this.parent = parent;
     }
@@ -108,6 +113,7 @@ class AttributeList extends AbstractList
      *
      * @param a attribute to add without any checks
      */ 
+    @Impure
     final void uncheckedAddAttribute(Attribute a) {
         a.parent = parent;
         ensureCapacity(size + 1);
@@ -123,6 +129,7 @@ class AttributeList extends AbstractList
      * @return true (as per the general contract of Collection.add).
      * @throws IndexOutOfBoundsException if index < 0 || index > size()
      */
+    @Impure
     public boolean add(Object obj) {
         if (obj instanceof Attribute) {
             Attribute attribute = (Attribute) obj;
@@ -154,6 +161,7 @@ class AttributeList extends AbstractList
      * @param obj The object to insert into the list.
      * throws IndexOutOfBoundsException if index < 0 || index > size()
      */
+    @Impure
     public void add(int index, Object obj) {
         if (obj instanceof Attribute) {
             Attribute attribute = (Attribute) obj;
@@ -182,6 +190,7 @@ class AttributeList extends AbstractList
      * @param index index where to add <code>Attribute</code>
      * @param attribute <code>Attribute</code> to add
      */
+    @Impure
     void add(int index, Attribute attribute) {
         if (attribute.getParent() != null) {
             throw new IllegalAddException(
@@ -219,6 +228,7 @@ class AttributeList extends AbstractList
      * @return <code>true</code> if the list was modified as a result of
      * the add.
      */
+    @Impure
     public boolean addAll(Collection collection) {
         return addAll(size(), collection);
     }
@@ -234,6 +244,7 @@ class AttributeList extends AbstractList
      *                           the add.
      * throws IndexOutOfBoundsException if index < 0 || index > size()
      */
+    @Impure
     public boolean addAll(int index, Collection collection) {
         if (index<0 || index>size) {
             throw new IndexOutOfBoundsException("Index: " + index +
@@ -268,6 +279,7 @@ class AttributeList extends AbstractList
     /**
      * Clear the current list.
      */
+    @Impure
     public void clear() {
         if (elementData != null) {
             for (int i = 0; i < size; i++) {
@@ -287,6 +299,7 @@ class AttributeList extends AbstractList
      *
      * @param collection The collection to use.
      */
+    @Impure
     void clearAndSet(Collection collection) {
         Attribute[] old = elementData;
         int oldSize = size;
@@ -322,6 +335,7 @@ class AttributeList extends AbstractList
      *
      * @param minCapacity the desired minimum capacity.
      */
+    @Impure
     private void ensureCapacity(int minCapacity) {
         if (elementData == null) {
             elementData = new Attribute[Math.max(minCapacity, INITIAL_ARRAY_SIZE)];
@@ -345,6 +359,7 @@ class AttributeList extends AbstractList
      * @param index The offset of the object.
      * @return The Object which was returned.
      */
+    @Pure
     public Object get(int index) {
         if (index<0 || index>=size) {
             throw new IndexOutOfBoundsException("Index: " + index +
@@ -362,6 +377,8 @@ class AttributeList extends AbstractList
      * @param namespace <code>Namespace</code> to match
      * @return the <code>Attribute</code>, or null if one doesn't exist.
      */
+    @Pure
+    @Impure
     Object get(String name, Namespace namespace) {
         int index = indexOf(name, namespace);
         if (index < 0) {
@@ -374,6 +391,8 @@ class AttributeList extends AbstractList
      * Return index of the <code>Attribute</code> with the
      * given name and uri.
      */
+    @Pure
+    @Impure
     int indexOf(String name, Namespace namespace) {
         String uri = namespace.getURI();
         if (elementData != null) {
@@ -395,6 +414,7 @@ class AttributeList extends AbstractList
      * @param index The offset of the object.
      * @return The Object which was removed.
      */
+    @Impure
     public Object remove(int index) {
         if (index<0 || index>=size)
             throw new IndexOutOfBoundsException("Index: " + index +
@@ -418,6 +438,7 @@ class AttributeList extends AbstractList
      * @return the <code>true</code> if attribute was removed,
      *             <code>false</code> otherwise
      */
+    @Impure
     boolean remove(String name, Namespace namespace) {
         int index = indexOf(name, namespace);
         if (index < 0) {
@@ -436,6 +457,7 @@ class AttributeList extends AbstractList
      * @return The object which was replaced.
      * throws IndexOutOfBoundsException if index < 0 || index >= size()
      */
+    @Impure
     public Object set(int index, Object obj) {
         if (obj instanceof Attribute) {
             Attribute attribute = (Attribute) obj;
@@ -464,6 +486,7 @@ class AttributeList extends AbstractList
      * @return The object which was replaced.
      * throws IndexOutOfBoundsException if index < 0 || index >= size()
      */
+    @Impure
     Object set(int index, Attribute attribute) {
         if (index < 0 || index >= size)
             throw new IndexOutOfBoundsException("Index: " + index +
@@ -492,6 +515,8 @@ class AttributeList extends AbstractList
      * Return index of attribute with same name and Namespace, or
      * -1 if one doesn't exist
      */
+    @Pure
+    @Impure
     private int indexOfDuplicate(Attribute attribute) {
         int duplicate = -1;
         String name = attribute.getName();
@@ -505,6 +530,7 @@ class AttributeList extends AbstractList
      *
      * @return The number of items in this list.
      */
+    @Pure
     public int size() {
         return size;
     }
@@ -512,6 +538,7 @@ class AttributeList extends AbstractList
     /**
      * Return this list as a <code>String</code>
      */
+    @SideEffectFree
     public String toString() {
         return super.toString();
     }

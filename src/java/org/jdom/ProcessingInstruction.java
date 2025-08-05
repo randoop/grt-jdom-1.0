@@ -56,6 +56,9 @@
 
 package org.jdom;
 
+import org.checkerframework.dataflow.qual.SideEffectFree;
+import org.checkerframework.dataflow.qual.Impure;
+import org.checkerframework.dataflow.qual.Pure;
 import java.util.*;
 
 /**
@@ -88,6 +91,8 @@ public class ProcessingInstruction extends Content {
      * Default, no-args constructor for implementations
      * to use if needed.
      */
+    @SideEffectFree
+    @Impure
     protected ProcessingInstruction() { }
 
     /**
@@ -100,6 +105,7 @@ public class ProcessingInstruction extends Content {
      * @throws IllegalTargetException if the given target is illegal
      *         as a processing instruction name.
      */
+    @Impure
     public ProcessingInstruction(String target, Map data) {
         setTarget(target);
         setData(data);
@@ -114,6 +120,7 @@ public class ProcessingInstruction extends Content {
      * @throws IllegalTargetException if the given target is illegal
      *         as a processing instruction name.
      */
+    @Impure
     public ProcessingInstruction(String target, String data) {
         setTarget(target);
         setData(data);
@@ -125,6 +132,7 @@ public class ProcessingInstruction extends Content {
      * @param newTarget <code>String</code> new target of PI.
      * @return <code>ProcessingInstruction</code> - this PI modified.
      */
+    @Impure
     public ProcessingInstruction setTarget(String newTarget) {
         String reason;
         if ((reason = Verifier.checkProcessingInstructionTarget(newTarget))
@@ -142,6 +150,7 @@ public class ProcessingInstruction extends Content {
      *
      * @return the data of this PI
      */
+    @Pure
     public String getValue() {
         return rawData;
     }
@@ -152,6 +161,7 @@ public class ProcessingInstruction extends Content {
      *
      * @return <code>String</code> - target of PI.
      */
+    @Pure
     public String getTarget() {
         return target;
     }
@@ -161,6 +171,7 @@ public class ProcessingInstruction extends Content {
      *
      * @return <code>String</code> - data of PI.
      */
+    @Pure
     public String getData() {
         return rawData;
     }
@@ -172,6 +183,7 @@ public class ProcessingInstruction extends Content {
      * @return <code>List</code> - the <code>List</code> containing the
      *         "attribute" names.
      */
+    @Impure
     public List getPseudoAttributeNames() {
       Set mapDataSet = mapData.entrySet();
       List nameList = new ArrayList();
@@ -189,6 +201,7 @@ public class ProcessingInstruction extends Content {
      * @param data <code>String</code> data of PI.
      * @return <code>ProcessingInstruction</code> - this PI modified.
      */
+    @Impure
     public ProcessingInstruction setData(String data) {
         String reason = Verifier.checkProcessingInstructionData(data);
         if (reason != null) {
@@ -209,6 +222,7 @@ public class ProcessingInstruction extends Content {
      * @param data new map data to use
      * @return <code>ProcessingInstruction</code> - modified PI.
      */
+    @Impure
     public ProcessingInstruction setData(Map data) {
         String temp = toString(data);
 
@@ -232,6 +246,7 @@ public class ProcessingInstruction extends Content {
      *             to lookup value for.
      * @return <code>String</code> - value of name/value pair.
      */
+    @Pure
     public String getPseudoAttributeValue(String name) {
         return (String)mapData.get(name);
     }
@@ -245,6 +260,7 @@ public class ProcessingInstruction extends Content {
      * @param value <code>String</code> value for pair.
      * @return <code>ProcessingInstruction</code> this PI modified.
      */
+    @Impure
     public ProcessingInstruction setPseudoAttribute(String name, String value) {
         String reason = Verifier.checkProcessingInstructionData(name);
         if (reason != null) {
@@ -269,6 +285,7 @@ public class ProcessingInstruction extends Content {
      * @return <code>boolean</code> - whether the requested
      *         instruction was removed.
      */
+    @Impure
     public boolean removePseudoAttribute(String name) {
         if ((mapData.remove(name)) != null) {
             rawData = toString(mapData);
@@ -284,6 +301,7 @@ public class ProcessingInstruction extends Content {
      * @param mapData <code>Map</code> PI data to convert
      * @return a string representation of the Map as appropriate for a PI
      */
+    @Impure
     private String toString(Map mapData) {
         StringBuffer rawData = new StringBuffer();
 
@@ -308,6 +326,7 @@ public class ProcessingInstruction extends Content {
      * This will parse and load the instructions for the PI.
      * This is separated to allow it to occur once and then be reused.
      */
+    @Impure
     private Map parseData(String rawData) {
         // The parsing here is done largely "by hand" which means the code
         // gets a little tricky/messy.  The following conditions should
@@ -399,6 +418,7 @@ public class ProcessingInstruction extends Content {
      *         returned.
      * @see #parseData
      */
+    @Pure
     private static int[] extractQuotedString(String rawData) {
         // Remembers whether we're actually in a quoted string yet
         boolean inQuotes = false;
@@ -444,6 +464,7 @@ public class ProcessingInstruction extends Content {
      * @return <code>String</code> - information about the
      *         <code>ProcessingInstruction</code>
      */
+    @Impure
     public String toString() {
         return new StringBuffer()
             .append("[ProcessingInstruction: ")
@@ -458,6 +479,7 @@ public class ProcessingInstruction extends Content {
      * @return <code>Object</code> - clone of this
      * <code>ProcessingInstruction</code>.
      */
+    @Impure
     public Object clone() {
         ProcessingInstruction pi = (ProcessingInstruction) super.clone();
 

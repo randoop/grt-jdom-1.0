@@ -55,6 +55,7 @@
  */
 
 package org.jdom;
+import org.checkerframework.dataflow.qual.Impure;
 
 /**
  * Thrown when a data conversion from a string to value type fails, such as
@@ -76,6 +77,7 @@ public class DataConversionException extends JDOMException {
      * @param name name of the construct whose value failed conversion
      * @param dataType type the conversion was attempting to create
      */
+    @Impure
     public DataConversionException(String name, String dataType) {
         super(new StringBuffer()
               .append("The XML construct ")

@@ -56,6 +56,7 @@
 
 package org.jdom.adapters;
 
+import org.checkerframework.dataflow.qual.Impure;
 import java.io.*;
 import java.lang.reflect.*;
 
@@ -86,6 +87,7 @@ public class OracleV2DOMAdapter extends AbstractDOMAdapter {
      * @throws IOException when I/O error occurs.
      * @throws JDOMException when errors occur in parsing.
      */
+    @Impure
     public Document getDocument(InputStream in, boolean validate)
         throws IOException, JDOMException {
 
@@ -130,6 +132,7 @@ public class OracleV2DOMAdapter extends AbstractDOMAdapter {
      * @return <code>Document</code> - created DOM Document.
      * @throws JDOMException when errors occur.
      */
+    @Impure
     public Document createDocument() throws JDOMException {
         try {
             return
